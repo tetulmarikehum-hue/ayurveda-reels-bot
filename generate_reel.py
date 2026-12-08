@@ -9,6 +9,8 @@ import urllib.parse
 import requests
 import numpy as np
 from PIL import Image
+if not hasattr(Image, "ANTIALIAS"):
+    Image.ANTIALIAS = Image.Resampling.LANCZOS
 from rembg import remove
 from dotenv import load_dotenv
 import edge_tts
