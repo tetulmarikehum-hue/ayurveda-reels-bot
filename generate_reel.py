@@ -164,6 +164,7 @@ def call_llm_json(prompt: str) -> dict:
                         "model": model_id,
                         "messages": [{"role": "user", "content": prompt}],
                         "response_format": {"type": "json_object"},
+                        "temperature": 0.4,
                     },
                     timeout=60,
                 )
@@ -227,7 +228,9 @@ def generate_script_with_ai(topic: str) -> dict:
     Create a viral Hindi Ayurveda Q&A Reel script on the topic: "{topic}".
     It is a conversation between ONE questioner and Vaidya Ji. 4 to 6 dialogue lines, alternating,
     starting with the questioner. TOTAL spoken length 80-90 words (so the reel lasts 30+ seconds).
-    Each line max 22 words, Devanagari Hindi. Wrap 1-2 key words per line in *stars* to highlight them.
+    Each line max 18 words in simple, natural everyday spoken Hindi (Devanagari).
+    Use ONLY real, common household Ayurvedic remedies (like हल्दी दूध, तिल का तेल, अश्वगंधा, आंवला, त्रिफला, तुलसी, अदरक, अनुलोम-विलोम).
+    NEVER invent fake or awkward Sanskrit words. Wrap 1-2 key words per line in *stars* to highlight them.
     Pick questioner from: ramu (village man), priya (office woman), dadi (grandmother), rohan (gym boy),
     student (college boy), meera (woman), sharma (older man), dr_kavita (woman doctor).
     Return ONLY valid JSON:
@@ -250,10 +253,18 @@ def generate_script_with_ai(topic: str) -> dict:
 def ensure_transparent(img_path: str) -> str:
     img = Image.open(img_path).convert("RGBA")
     r, g, b, a = img.getpixel((5, 5))
+    changed = False
     if a > 200 and r > 235 and g > 235 and b > 235:
         from rembg import remove
         print(f"[INFO] Background hata rahe hain: {img_path}")
-        remove(img).save(img_path)
+        img = remove(img).convert("RGBA")
+        changed = True
+    bbox = img.getbbox()
+    if bbox and bbox != (0, 0, img.width, img.height):
+        img = img.crop(bbox)
+        changed = True
+    if changed:
+        img.save(img_path)
     return img_path
 
 
@@ -388,8 +399,8 @@ def build_segment(audio_path, char_img, bubble_img, bg_path, pad=PAUSE, extra_ho
     else:
         open_path = char_img
 
-    open_img = ImageClip(open_path).resize(height=1160).set_position(("center", 1920 - 1160))
-    closed_img = ImageClip(char_img).resize(height=1140).set_position(("center", 1920 - 1140))
+    open_img = ImageClip(open_path).resize(height=1220).set_position(("center", 1920 - 1220))
+    closed_img = ImageClip(char_img).resize(height=1200).set_position(("center", 1920 - 1200))
 
     samples = load_samples(audio_path)
     step = 0.14
