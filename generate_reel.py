@@ -11,8 +11,6 @@ import numpy as np
 from PIL import Image
 from rembg import remove
 from dotenv import load_dotenv
-from google import genai
-from google.genai import types
 import edge_tts
 from playwright.async_api import async_playwright
 from moviepy.editor import (
@@ -24,6 +22,7 @@ from moviepy.editor import (
 
 load_dotenv()
 
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
@@ -46,10 +45,6 @@ DEFAULT_TOPICS = [
 
 
 def generate_script(topic: str) -> dict:
-    if not GEMINI_API_KEY:
-        raise ValueError("GEMINI_API_KEY missing! GitHub Secrets mein apni Gemini API key daalein.")
-
-    client = genai.Client(api_key=GEMINI_API_KEY)
     prompt = f"""
     Create a 30-second viral Hindi Ayurveda Q&A Reel script on the topic: "{topic}".
     Pick the best questioner character for this topic (for example: ramu = village man, priya = office woman, dadi = grandmother, rohan = gym boy, student = college student).
@@ -66,22 +61,48 @@ def generate_script(topic: str) -> dict:
     - "highlight_word_v": 1-2 Hindi words from vaidya_line to highlight in red
     """
 
-    candidate_models = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
-    last_err = None
-    for model_id in candidate_models:
-        try:
-            res = client.models.generate_content(
-                model=model_id,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                ),
-            )
-            return json.loads(res.text)
-        except Exception as e:
-            last_err = e
-            continue
-    raise last_err
+    if GROQ_API_KEY:
+        last_err = None
+        for model_id in ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]:
+            try:
+                r = requests.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+                    json={
+                        "model": model_id,
+                        "messages": [{"role": "user", "content": prompt}],
+                        "response_format": {"type": "json_object"},
+                    },
+                    timeout=60,
+                )
+                r.raise_for_status()
+                return json.loads(r.json()["choices"][0]["message"]["content"])
+            except Exception as e:
+                last_err = e
+                continue
+        raise last_err
+
+    if GEMINI_API_KEY:
+        last_err = None
+        for model_id in ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={GEMINI_API_KEY}"
+                r = requests.post(
+                    url,
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"responseMimeType": "application/json"},
+                    },
+                    timeout=60,
+                )
+                r.raise_for_status()
+                return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as e:
+                last_err = e
+                continue
+        raise last_err
+
+    raise ValueError("GROQ_API_KEY ya GEMINI_API_KEY mein se koi ek GitHub Secrets mein daalein.")
 
 
 def ensure_transparent(img_path: str) -> str:
