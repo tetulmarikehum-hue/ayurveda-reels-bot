@@ -1,18 +1,21 @@
-name: Auto Ayurveda Reel
+name: Ayurveda Reel
 
 on:
-  schedule:
-    - cron: '30 3 * * *'
+  push:
+    paths:
+      - 'script.txt'
   workflow_dispatch:
     inputs:
       topic:
-        description: 'Reel Topic'
+        description: 'Reel Topic (khali chhodein to script.txt chalegi)'
         required: false
-        default: 'Raat ko neend na aane ka ayurvedic ilaj'
+        default: ''
 
 jobs:
   build-reel:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,10 +28,26 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install -r requirements.txt
-          playwright install chromium
+          playwright install --with-deps chromium
       - name: Generate Reel
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python generate_reel.py "${{ github.event.inputs.topic }}"
+        run: |
+          if [ -n "${{ github.event.inputs.topic }}" ]; then
+            python generate_reel.py "${{ github.event.inputs.topic }}"
+          else
+            python generate_reel.py script.txt
+          fi
+      - name: Save new assets to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          git diff --staged --quiet || (git commit -m "Auto-save new assets [skip ci]" && git push)
+      - name: Save reel (download from Actions > Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: output/*.mp4
