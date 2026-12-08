@@ -59,7 +59,7 @@ def generate_script(topic: str) -> dict:
     - "questioner_prompt": short English visual description if new character needs to be generated (e.g. "curious Indian gym boy in t-shirt")
     - "questioner_line": questioner's dialogue in Devanagari Hindi (1 short sentence, max 16 words)
     - "highlight_word_q": 1-2 Hindi words from questioner_line to highlight in red
-    - "vaidya_line": Vaidya Ji's practical Ayurvedic answer in Devanagari Hindi (2 short sentences, max 30 words)
+    - "vaidya_line": Vaidya Ji's practical Ayurvedic answer in simple everyday spoken Hindi (Devanagari, 2 short sentences, max 22 words, NO difficult Sanskrit words)
     - "highlight_word_v": 1-2 Hindi words from vaidya_line to highlight in red
     """
 
@@ -219,17 +219,25 @@ def build_segment(audio_path: str, char_img: str, bubble_img: str):
     bg = ImageClip(bg_path).set_duration(duration).resize((1080, 1920))
     bubble = ImageClip(bubble_img).set_duration(duration).set_position(("center", 160))
 
-    step = 0.14
+    base, ext = os.path.splitext(char_img)
+    open_img = f"{base}_open{ext}"
+    has_open = os.path.exists(open_img)
+    if has_open:
+        ensure_transparent(open_img)
+
+    step = 0.12
     char_clips = []
     t = 0.0
     while t < duration:
         end = min(t + step, duration)
         chunk = audio.subclip(t, end).to_soundarray(fps=22050)
         vol = float(np.sqrt(np.mean(chunk ** 2))) if len(chunk) > 0 else 0.0
-        h = 985 if vol > 0.025 else 950
-        y_pos = 800 if vol > 0.025 else 820
+        is_talking = vol > 0.02
+        img_to_use = open_img if (has_open and is_talking) else char_img
+        h = 1140 if is_talking else 1120
+        y_pos = 1920 - h
         c = (
-            ImageClip(char_img)
+            ImageClip(img_to_use)
             .set_start(t)
             .set_duration(end - t)
             .resize(height=h)
