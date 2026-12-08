@@ -148,8 +148,20 @@ async def make_tts(text: str, out_path: str, gender: str, is_vaidya: bool = Fals
     else:
         voice = "hi-IN-MadhurNeural"
         pitch = "+10Hz"
-    communicate = edge_tts.Communicate(text, voice, pitch=pitch)
-    await communicate.save(out_path)
+
+    for attempt in range(3):
+        try:
+            use_pitch = pitch if attempt == 0 else "+0Hz"
+            communicate = edge_tts.Communicate(text, voice, pitch=use_pitch)
+            await communicate.save(out_path)
+            return
+        except Exception as e:
+            print(f"[WARN] edge-tts attempt {attempt + 1} failed: {e}")
+            await asyncio.sleep(2)
+
+    print("[INFO] edge-tts fail hua, gTTS fallback use kar rahe hain...")
+    from gtts import gTTS
+    gTTS(text=text, lang="hi").save(out_path)
 
 
 async def render_bubble(text: str, highlight: str, label: str, out_png: str):
@@ -235,6 +247,8 @@ def send_to_telegram(video_path: str, caption: str):
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendVideo"
     with open(video_path, "rb") as f:
         r = requests.post(url, data={"chat_id": TG_CHAT_ID, "caption": caption}, files={"video": f})
+    if not r.ok:
+        print("[TELEGRAM ERROR]", r.status_code, r.text)
     r.raise_for_status()
     print("[INFO] Video Telegram par bhej diya gaya!")
 
