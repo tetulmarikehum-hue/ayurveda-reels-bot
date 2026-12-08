@@ -54,12 +54,20 @@ def generate_script(topic: str) -> dict:
     - "vaidya_line": Vaidya Ji's practical Ayurvedic answer in Devanagari Hindi (2 short sentences, max 30 words)
     - "highlight_word_v": 1-2 Hindi words from vaidya_line to highlight in red
     """
-    res = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        response_format={"type": "json_object"},
-    )
-    return json.loads(res.choices[0].message.content)
+    candidate_models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+    last_err = None
+    for model_id in candidate_models:
+        try:
+            res = client.chat.completions.create(
+                model=model_id,
+                messages=[{"role": "user", "content": prompt}],
+                response_format={"type": "json_object"},
+            )
+            return json.loads(res.choices[0].message.content)
+        except Exception as e:
+            last_err = e
+            continue
+    raise last_err
 
 
 def ensure_transparent(img_path: str) -> str:
@@ -181,13 +189,24 @@ def send_to_telegram(video_path: str, caption: str):
     print("[INFO] Video Telegram par bhej diya gaya!")
 
 
+DEFAULT_TOPICS = [
+    "Raat ko neend na aane ka ayurvedic ilaj",
+    "Subah khali pet amla khane ke fayde",
+    "Ashwagandha kab aur kaise lena chahiye",
+    "Pet ki gas aur acidity ka gharelu ayurvedic upay",
+    "Baalon ka jhadna rokne ke liye bhringraj aur nariyal tel",
+    "Thakan aur kamzori door karne ka ayurvedic nuskha",
+]
+
 async def main():
-    if len(sys.argv) > 1:
-        topic = " ".join(sys.argv[1:])
+    import random
+    arg_topic = " ".join(sys.argv[1:]).strip() if len(sys.argv) > 1 else ""
+    if arg_topic:
+        topic = arg_topic
+    elif os.getenv("GITHUB_ACTIONS") == "true" or not sys.stdin.isatty():
+        topic = random.choice(DEFAULT_TOPICS)
     else:
-        topic = input("Reel ka topic likhein (Enter dabayein default ke liye): ").strip()
-        if not topic:
-            topic = "Raat ko neend na aane ka ayurvedic ilaj"
+        topic = input("Reel ka topic likhein (Enter dabayein auto-topic ke liye): ").strip() or random.choice(DEFAULT_TOPICS)
 
     print(f"[1/5] Script generate ho rahi hai: {topic}")
     script = generate_script(topic)
