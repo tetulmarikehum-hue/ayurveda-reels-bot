@@ -3,6 +3,7 @@ import io
 import sys
 import json
 import time
+import random
 import asyncio
 import urllib.parse
 import requests
@@ -10,7 +11,8 @@ import numpy as np
 from PIL import Image
 from rembg import remove
 from dotenv import load_dotenv
-from groq import Groq
+from google import genai
+from google.genai import types
 import edge_tts
 from playwright.async_api import async_playwright
 from moviepy.editor import (
@@ -22,7 +24,7 @@ from moviepy.editor import (
 
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TG_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
@@ -33,12 +35,21 @@ os.makedirs(ASSETS_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(TEMP_DIR, exist_ok=True)
 
+DEFAULT_TOPICS = [
+    "Raat ko neend na aane ka ayurvedic ilaj",
+    "Subah khali pet amla khane ke fayde",
+    "Ashwagandha kab aur kaise lena chahiye",
+    "Pet ki gas aur acidity ka gharelu ayurvedic upay",
+    "Baalon ka jhadna rokne ke liye bhringraj aur nariyal tel",
+    "Thakan aur kamzori door karne ka ayurvedic nuskha",
+]
+
 
 def generate_script(topic: str) -> dict:
-    if not GROQ_API_KEY:
-        raise ValueError("GROQ_API_KEY missing! .env file mein apni Groq API key daalein.")
+    if not GEMINI_API_KEY:
+        raise ValueError("GEMINI_API_KEY missing! GitHub Secrets mein apni Gemini API key daalein.")
 
-    client = Groq(api_key=GROQ_API_KEY)
+    client = genai.Client(api_key=GEMINI_API_KEY)
     prompt = f"""
     Create a 30-second viral Hindi Ayurveda Q&A Reel script on the topic: "{topic}".
     Pick the best questioner character for this topic (for example: ramu = village man, priya = office woman, dadi = grandmother, rohan = gym boy, student = college student).
@@ -54,16 +65,19 @@ def generate_script(topic: str) -> dict:
     - "vaidya_line": Vaidya Ji's practical Ayurvedic answer in Devanagari Hindi (2 short sentences, max 30 words)
     - "highlight_word_v": 1-2 Hindi words from vaidya_line to highlight in red
     """
-    candidate_models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+
+    candidate_models = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
     last_err = None
     for model_id in candidate_models:
         try:
-            res = client.chat.completions.create(
+            res = client.models.generate_content(
                 model=model_id,
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"},
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                ),
             )
-            return json.loads(res.choices[0].message.content)
+            return json.loads(res.text)
         except Exception as e:
             last_err = e
             continue
@@ -71,9 +85,7 @@ def generate_script(topic: str) -> dict:
 
 
 def ensure_transparent(img_path: str) -> str:
-    """Agar image ka background white hai toh rembg se transparent PNG bana deta hai."""
     img = Image.open(img_path).convert("RGBA")
-    # Check top-left corner pixel
     r, g, b, a = img.getpixel((5, 5))
     if a > 200 and r > 235 and g > 235 and b > 235:
         print(f"[INFO] Background hata rahe hain: {img_path}")
@@ -149,14 +161,29 @@ async def render_bubble(text: str, highlight: str, label: str, out_png: str):
         await browser.close()
 
 
+def get_or_create_bg() -> str:
+    bg_path = os.path.join(ASSETS_DIR, "bg.png")
+    if os.path.exists(bg_path):
+        return bg_path
+    print("[INFO] bg.png nahi mila, AI se generate kar rahe hain...")
+    prompt = (
+        "2D flat vector cartoon illustration of a cozy traditional Indian Ayurvedic clinic interior, "
+        "wooden shelves with glass jars of herbs, warm cream and earthy brown tones, minimal background, no text"
+    )
+    url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}?width=1080&height=1920&nologo=true"
+    resp = requests.get(url, timeout=90)
+    resp.raise_for_status()
+    Image.open(io.BytesIO(resp.content)).convert("RGB").resize((1080, 1920)).save(bg_path)
+    return bg_path
+
+
 def build_segment(audio_path: str, char_img: str, bubble_img: str):
     audio = AudioFileClip(audio_path)
     duration = audio.duration
-    bg_path = os.path.join(ASSETS_DIR, "bg.png")
+    bg_path = get_or_create_bg()
     bg = ImageClip(bg_path).set_duration(duration).resize((1080, 1920))
     bubble = ImageClip(bubble_img).set_duration(duration).set_position(("center", 160))
 
-    # Audio amplitude ke hisaab se subtle talking bounce animation
     step = 0.14
     char_clips = []
     t = 0.0
@@ -189,17 +216,7 @@ def send_to_telegram(video_path: str, caption: str):
     print("[INFO] Video Telegram par bhej diya gaya!")
 
 
-DEFAULT_TOPICS = [
-    "Raat ko neend na aane ka ayurvedic ilaj",
-    "Subah khali pet amla khane ke fayde",
-    "Ashwagandha kab aur kaise lena chahiye",
-    "Pet ki gas aur acidity ka gharelu ayurvedic upay",
-    "Baalon ka jhadna rokne ke liye bhringraj aur nariyal tel",
-    "Thakan aur kamzori door karne ka ayurvedic nuskha",
-]
-
 async def main():
-    import random
     arg_topic = " ".join(sys.argv[1:]).strip() if len(sys.argv) > 1 else ""
     if arg_topic:
         topic = arg_topic
