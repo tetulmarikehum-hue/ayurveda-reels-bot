@@ -5,5 +5,5 @@ moviepy==1.0.3
 requests
 numpy
 pillow
-rembg
+rembg[cpu]
 python-dotenv
