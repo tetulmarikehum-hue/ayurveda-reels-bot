@@ -1,0 +1,9 @@
+groq
+edge-tts
+playwright
+moviepy==1.0.3
+requests
+numpy
+pillow
+rembg
+python-dotenv
