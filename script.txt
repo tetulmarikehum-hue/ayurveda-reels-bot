@@ -1,0 +1,14 @@
+# ===== AAJ KI SCRIPT =====
+# Format:  naam: dialogue
+# Naam in mein se: vaidya, ramu, rohan, sharma, student, priya, meera, dadi, dr_kavita
+# *star* ke andar ka word bubble mein laal dikhega.
+# Hindi (Devanagari) mein likhna best hai. Lagbhag 80-90 words = 30+ second.
+
+TITLE: Subah khali pet amla
+
+ramu: वैद्य जी, मैंने सुना है सुबह खाली पेट *आंवला* खाना बहुत फायदेमंद होता है। क्या ये सच है?
+vaidya: हाँ रामू, आंवला विटामिन सी का खज़ाना है। रोज़ सुबह एक ताज़ा आंवला खाने से *रोग प्रतिरोधक क्षमता* बढ़ती है।
+ramu: लेकिन वैद्य जी, मुझे तो खट्टा बहुत लगता है। क्या इसे किसी और तरीके से ले सकते हैं?
+vaidya: बिल्कुल! आप आंवले का रस पानी में मिलाकर पी सकते हैं, या एक चम्मच *आंवला चूर्ण* गुनगुने पानी के साथ लें।
+ramu: और इसका असर कितने दिन में दिखता है?
+vaidya: लगातार एक महीना लेने पर पाचन सुधरता है, *बाल और त्वचा* भी चमकने लगते हैं। पर पेट में ज़्यादा एसिडिटी हो तो पहले वैद्य से सलाह ज़रूर लें।
