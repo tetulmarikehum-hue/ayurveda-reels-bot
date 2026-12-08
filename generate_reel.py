@@ -433,6 +433,10 @@ async def main():
             sys.exit("Topic likhein: python generate_reel.py --topic \"Amla ke fayde\"")
         print(f"[1/6] AI se script ban rahi hai: {topic}")
         script = generate_script_with_ai(topic)
+    elif args and not os.path.exists(args[0]) and not args[0].endswith(".txt"):
+        topic = " ".join(args).strip()
+        print(f"[1/6] AI se script ban rahi hai: {topic}")
+        script = generate_script_with_ai(topic)
     else:
         path = args[0] if args else "script.txt"
         if not os.path.exists(path):
