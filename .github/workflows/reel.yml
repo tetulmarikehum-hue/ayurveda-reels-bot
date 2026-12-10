@@ -1,53 +1,71 @@
-name: Ayurveda Reel
+name: Ayurveda Reel (manual)
 
 on:
-  push:
-    paths:
-      - 'script.txt'
   workflow_dispatch:
     inputs:
-      topic:
-        description: 'Reel Topic (khali chhodein to script.txt chalegi)'
+      mode:
+        description: "rotate = ek yog, ek gyan, ek tip baari baari se"
+        default: "rotate"
+        type: choice
+        options: [rotate, yog, gyan, tips, random, next]
+      query:
+        description: "Optional: naam ya id (jaise अभयारिष्ट, yog_1_1, gyan_005). Khali = auto pick"
         required: false
-        default: ''
+        default: ""
+      count:
+        description: "Ek baar me kitni reels (1-5)"
+        default: "1"
+      send_telegram:
+        description: "Telegram par bhejna hai?"
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
 
 jobs:
-  build-reel:
+  reel:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Install FFmpeg & Hindi Fonts
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages (ffmpeg, Hindi font, text shaping)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
-      - name: Install Python dependencies
-        run: |
-          pip install -r requirements.txt
-          playwright install --with-deps chromium
-      - name: Generate Reel
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-noto-core libraqm0 fontconfig
+          fc-cache -f
+
+      - name: Python packages
+        run: pip install -r requirements.txt
+
+      - name: Make reel(s)
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [ -n "${{ github.event.inputs.topic }}" ]; then
-            python generate_reel.py "${{ github.event.inputs.topic }}"
-          else
-            python generate_reel.py script.txt
-          fi
-      - name: Save new assets to GitHub
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/
-          git diff --staged --quiet || (git commit -m "Auto-save new assets [skip ci]" && git push)
-      - name: Save reel (download from Actions > Artifacts)
+          MODE: ${{ inputs.mode }}
+          QUERY: ${{ inputs.query }}
+          COUNT: ${{ inputs.count }}
+          TELEGRAM_BOT_TOKEN: ${{ inputs.send_telegram && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ inputs.send_telegram && secrets.TELEGRAM_CHAT_ID || '' }}
+          PLAY_STORE_URL: ${{ vars.PLAY_STORE_URL }}
+        run: python main.py
+
+      - name: Upload reels (download from Actions > Artifacts)
         uses: actions/upload-artifact@v4
         with:
-          name: reel
-          path: output/*.mp4
+          name: reels
+          path: |
+            build/reel_*.mp4
+            build/reel_*.txt
+          retention-days: 14
+
+      - name: Save history (so topics do not repeat)
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add history.json
+          git diff --cached --quiet || (git commit -m "reel history" && git push)
