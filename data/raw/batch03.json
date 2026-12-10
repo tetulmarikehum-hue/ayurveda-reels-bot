@@ -1,0 +1,265 @@
+{
+  "batch": 3,
+  "source": "Ayurvedic Formulary of India, Part A, Chapter 1: Asava aur Arishta",
+  "formulations": [
+    {
+      "id": "1:19",
+      "name": "देवदार्वारिष्ट",
+      "ghatak_dravya": [
+        "देवदारु",
+        "वासा",
+        "मण्जिष्ठा",
+        "इन्द्रयव (कुटज)",
+        "दन्ती",
+        "तगर",
+        "हरिद्रा",
+        "दारुहरिद्रा",
+        "रास्ना",
+        "कृमिघ्न (विडङ्ग)",
+        "मुस्ता",
+        "शिरीष",
+        "खदिर",
+        "अर्जुन",
+        "यवानी",
+        "वत्सक (कुटज)",
+        "श्वेत चन्दन",
+        "गुडूची",
+        "रोहिणी (कटुका)",
+        "चित्रक",
+        "धातकी",
+        "माक्षिक (मधु)",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "त्वक",
+        "एला",
+        "पत्र (तेजपत्र)",
+        "प्रियङ्गु",
+        "नागकेशर"
+      ],
+      "therapeutic_uses": [
+        "प्रमेह (Urinary disorders)",
+        "वातरोग (Disease due to Vāta doṣa)",
+        "अर्श (Haemorrhoids)",
+        "मूत्रकृच्छ्र (Dysuria)",
+        "दद्रुकुष्ठ (Taeniasis)",
+        "ग्रहणी (Malabsorption syndrome)"
+      ]
+    },
+    {
+      "id": "1:20",
+      "name": "द्राक्षारिष्ट",
+      "ghatak_dravya": [
+        "द्राक्षा",
+        "गुड",
+        "त्वक",
+        "एला",
+        "पत्र (तेजपत्र)",
+        "केशर (नागकेशर)",
+        "प्रियङ्गु",
+        "मरिच",
+        "कृष्णा (पिप्पली)",
+        "विडङ्ग",
+        "धातकी"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "कास (Cough)",
+        "श्वास (Dyspnoea/Asthma)",
+        "उरंक्षत (Chest wound / injured chest/ disease of lungs)",
+        "क्षय (Pthisis)",
+        "मलशोधक (Laxative)",
+        "दौर्बल्य (Weakness)",
+        "गल रोग (Diseases of throat)"
+      ]
+    },
+    {
+      "id": "1:21",
+      "name": "पार्थ्याद्यरिष्ट (स्य्नोन्य्म: अर्जुनारिष्ट)",
+      "ghatak_dravya": [
+        "पार्थ (अर्जुन) त्वक",
+        "द्राक्षा",
+        "मधूक",
+        "धातकी",
+        "गुड"
+      ],
+      "therapeutic_uses": [
+        "हृद्रोग (Heart disease)",
+        "फुप्फुस रोग (Lung disorders)",
+        "बलक्षय (Loss of strength / immunity)",
+        "वीर्यक्षय (Azoospermia)"
+      ]
+    },
+    {
+      "id": "1:22",
+      "name": "पिप्पल्याद्यासव",
+      "ghatak_dravya": [
+        "पिप्पली",
+        "मरिच",
+        "चव्य",
+        "हरिद्रा",
+        "चित्रक",
+        "घन (मुस्ता)",
+        "विडङ्ग",
+        "क्रमुक (पूग)",
+        "लोध्र",
+        "पाठा",
+        "धात्री (आमलकी)",
+        "एलवालुक",
+        "उशीर",
+        "चन्दन (श्वेत चन्दन)",
+        "कुष्ठ",
+        "लवङ्ग",
+        "तगर",
+        "मांसी (जटामांसी)",
+        "त्वक",
+        "एला",
+        "पत्र (तेजपत्र)",
+        "प्रियङ्गु",
+        "नागकेशर",
+        "गुड",
+        "धातकी",
+        "द्राक्षा"
+      ],
+      "therapeutic_uses": [
+        "ग्रहणी (Malabsorption syndrome)",
+        "गुल्म (Abdominal lump)",
+        "कार्श्य (Emaciation)",
+        "क्षय (Pthisis)",
+        "अर्श (Haemorrhoids)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "पाण्डु (Anaemia)"
+      ]
+    },
+    {
+      "id": "1:23",
+      "name": "पुनर्नवासव",
+      "ghatak_dravya": [
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "दार्वी (दारुहरिद्रा)",
+        "श्वदंष्ट्रा (गोक्षुर)",
+        "बृहती",
+        "कण्टकारी",
+        "वासामूल (वासा)",
+        "एरण्डमूल (एरण्ड)",
+        "कटुका",
+        "गजपिप्पली",
+        "शोथघ्नी (पुनर्नवा)",
+        "पिचुमर्द (निम्ब)",
+        "गुडूची",
+        "शुष्क मूलक (मूलक)",
+        "दुरालभा",
+        "पटोल",
+        "धातकी",
+        "द्राक्षा",
+        "सिता (शर्करा)",
+        "माक्षिक (मधु)"
+      ],
+      "therapeutic_uses": [
+        "अम्लपित्त (Dyspepsia)",
+        "गुल्म (Abdominal lump)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "शोथ (Inflammation)",
+        "प्लीहा-यकृद्रोग (Disorder of Spleen and Liver)",
+        "सर्व कृच्छ्र साध्य रोग (All types of disorders with difficult prognosis)"
+      ]
+    },
+    {
+      "id": "1:24",
+      "name": "बलारिष्ट",
+      "ghatak_dravya": [
+        "बला",
+        "अश्वगन्धा",
+        "गुड",
+        "धातकी",
+        "पयस्या (क्षीरविदारी)",
+        "पञ्चाङ्गुल (एरण्ड)",
+        "रास्ना",
+        "एला",
+        "प्रसारिनी",
+        "देवपुष्पक (लवङ्ग)",
+        "उशीर",
+        "श्वदंष्ट्रा (गोक्षुर)"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "दौर्बल्य (Weakness)",
+        "वातजरोग (Disease due to Vāta doṣa)",
+        "कार्श्य (Emaciation)"
+      ]
+    },
+    {
+      "id": "1:25",
+      "name": "मधूकासव",
+      "ghatak_dravya": [
+        "मधूक",
+        "विडङ्ग",
+        "चित्रक",
+        "भल्लातक (शुद्ध)",
+        "मण्जिष्ठा",
+        "मधु",
+        "एला",
+        "मृणाल (कमल)",
+        "अगुरु",
+        "चन्दन (श्वेत चन्दन)"
+      ],
+      "therapeutic_uses": [
+        "ग्रहणी (Malabsorption syndrome)",
+        "पित्तविकार (Disorder of Pitta doṣa)",
+        "प्रमेह (Urinary disorders)",
+        "कुष्ठ (Diseases of skin)",
+        "किलास (Vitiligo)",
+        "रक्तविकार (Disorders of blood)",
+        "अग्निमान्द्य (Digestive impairment)",
+        "कार्श्य (Emaciation)",
+        "शोष (Cachexia)"
+      ]
+    },
+    {
+      "id": "1:26",
+      "name": "मुस्ताकारिष्ट",
+      "ghatak_dravya": [
+        "मुस्तक (मुस्ता)",
+        "गुड",
+        "धातकी",
+        "यवानी",
+        "विश्वभेषज (शुण्ठी)",
+        "मरिच",
+        "देवपुष्प (लवङ्ग)",
+        "मृथी",
+        "वह्नि (चित्रक)",
+        "जीरक (श्वेत जीरक)"
+      ],
+      "therapeutic_uses": [
+        "अजीर्ण (Dyspepsia)",
+        "अग्निमान्द्य (Digestive impairment)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "विषूचिका (Gastro-enteritis with piercing pain)"
+      ]
+    },
+    {
+      "id": "1:27",
+      "name": "मृगमदासव",
+      "ghatak_dravya": [
+        "मृतसञ्जीवनी सुरा",
+        "कस्तूरी (मृगमद)",
+        "मरिच",
+        "देवपुष्पक (लवङ्ग)",
+        "जातीफल",
+        "पिप्पली",
+        "त्वक"
+      ],
+      "therapeutic_uses": [
+        "विषूचिका (Gastro-enteritis with piercing pain)",
+        "हिक्का (Hiccup)",
+        "सन्निपात ज्वर (High grade fever due to vitiation of all Doṣa)"
+      ]
+    }
+  ],
+  "lang": "hi (Sanskrit in Devanagari, English in English)"
+}

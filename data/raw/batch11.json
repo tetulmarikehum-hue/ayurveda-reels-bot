@@ -1,0 +1,1456 @@
+{
+  "batch": 11,
+  "source": "Ayurvedic Formulary of India, Part A, Chapter 1: Asava aur Arishta",
+  "formulations": [
+    {
+      "id": "20:20",
+      "name": "त्रिभुवनकीर्ति रस",
+      "ghatak_dravya": [
+        "हिङ्गुल - शुद्ध",
+        "विष (वत्सनाभ) -शुद्ध",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "तङ्कण - शुद्ध",
+        "मागधीशिफा (पिप्पली)",
+        "सुरस (तुलसी) - स्वरस",
+        "आर्द्रक - स्वरस",
+        "हेम (धत्तूर) - स्वरस",
+        "निर्गुण्डी- स्वरस"
+      ],
+      "therapeutic_uses": [
+        "वात कफ ज्वर (Fever due to Vāta doṣa and Kapha doṣa)",
+        "सन्निपात ज्वर (High grade fever due to vitiation of all Doṣa)",
+        "तरुण ज्वर (Acute fever)"
+      ]
+    },
+    {
+      "id": "20:21",
+      "name": "नवरत्नराजमृगान्क रस",
+      "ghatak_dravya": [
+        "सूत (पारद) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "हेम (स्वर्ण) - भस्म",
+        "तार (रजत) - भस्म",
+        "रसक (खर्पर) - भस्म",
+        "वैक्रान्त - भस्म",
+        "कान्तायस (लौह) - भस्म",
+        "वङ्ग - भस्म",
+        "नाग - भस्म",
+        "पवि (हीरक) - भस्म",
+        "प्रवाल - भस्म",
+        "विमल - भस्म",
+        "माणिक्य - भस्म",
+        "गारूत्मक (पन्ना) -भस्म",
+        "ताप्य (माक्षिक) - भस्म",
+        "मौक्तिक (मुक्ता) - भस्म",
+        "पुष्पराग - भस्म",
+        "जलज (शङ्ख) - भस्म",
+        "वैडूर्यक - भस्म",
+        "शूल्वक (ताम्र) - भस्म",
+        "शुक्ति (मुक्ता शुक्ति) - भस्म",
+        "तालक (हरिताल) - शुद्ध",
+        "अभ्र (अभ्रक) - भस्म",
+        "हिङ्गुल - शुद्ध",
+        "शिला (मनंशिला) - शुद्ध",
+        "गोमेद - भस्म",
+        "नील - भस्म",
+        "गोक्षुर स्वरस",
+        "फणिवल्ली (नागवल्ली) - स्वरस",
+        "सिंह वदन (वासा) - स्वरस",
+        "मुण्डी - स्वरस",
+        "कणा द्रव (पिप्पली) - क्वाथ",
+        "चित्रक - क्वाथ",
+        "इक्षु - द्रव - रस",
+        "छिन्नरुहा द्रव (गुडूची) - स्वरस",
+        "हरप्रिय (धत्तुर) - स्वरस",
+        "जया द्रव (अग्निमन्थ) - स्वरस",
+        "द्राक्षा - द्रव -रस",
+        "वरी द्रव (सतावरी)",
+        "शोफघ्नी जल (रक्तपुनर्नवा) - रस",
+        "शतपत्रिका - जल",
+        "मधु (यष्टी)",
+        "शाल्मली - द्रव",
+        "धाटकी - जल",
+        "जातीसस्य जल (जातीफल)",
+        "बला - द्रव",
+        "नागबला - द्रव",
+        "अतिबला - द्रव",
+        "महाबला - द्रव",
+        "जल द्रव (ह्रीव®र)",
+        "त्वक द्रव",
+        "देवपुष्प (लवङ्ग) द्रव",
+        "कङ्कोल - जल",
+        "मद (मृगमद) जल",
+        "नागकेशर जल",
+        "शीतल (कर्पुर) रज",
+        "कस्तूरीका (मृगमद)"
+      ],
+      "therapeutic_uses": [
+        "शूल (Colicky Pain)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "वातोदर (Distention of abdomen due to gases)",
+        "पाण्डु (Anaemia)",
+        "हलीमक (Chronic obstructive Jaundice/Chlorosis/Advanced stage of Jaundice)",
+        "मेह (Excessive flow of urine)",
+        "सर्व ज्वर (All types of fevers)",
+        "क्षय (Pthisis)",
+        "वात व्याधि (Disease due to Vāta doṣa)",
+        "अपस्मार (Epilepsy)",
+        "श्वास (Dyspnoea/Asthma)",
+        "वातरक्त (Gout)",
+        "शोथ (Inflammation)",
+        "आध्मान (Flatulance with gurgling sound)",
+        "अरुचि (Tastelessness)",
+        "अग्निमान्द्य (Digestive impairment)",
+        "कास (Cough)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "धातुशोष (Cachexia)",
+        "गिवेन as रसायन and वाजीकरण also (Nutrient to body and mind with adapto-immuno-neuro-endocrino-modulator properties and Aphrodisiac)"
+      ]
+    },
+    {
+      "id": "20:22",
+      "name": "नागवल्लभ रस",
+      "ghatak_dravya": [
+        "मृगमद",
+        "चोच (त्वक)",
+        "तङ्कणक (तङ्कण) - शुद्ध",
+        "काश्मीर जन्म (कुङ्कुम)",
+        "दरद (हिङ्गुल) - शुद्ध",
+        "पिप्पली",
+        "आकारकरभ",
+        "जातीफल",
+        "जातीपत्रि (जातीफल)",
+        "विष (वत्सनाभ) - शुद्ध",
+        "अहिवल्ली दल रस (नागवल्ली)"
+      ],
+      "therapeutic_uses": [
+        "कास (Cough)",
+        "क्षय (Pthisis)",
+        "प्रमेह (Urinary disorders)",
+        "वातरोग (Disease due to Vāta doṣa)"
+      ]
+    },
+    {
+      "id": "20:23",
+      "name": "प्रभाकर रस",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्ध - शुद्ध (गन्धक)",
+        "कृशाणु (चित्रक) रस",
+        "वह्नि रस (चित्रक)",
+        "मत्स्य पित्त",
+        "मयूरपित्त",
+        "छाग पित्त",
+        "माहिष पित्त",
+        "वाराह पित्त"
+      ],
+      "therapeutic_uses": [
+        "सन्निपात ज्वर (High grade fever due to vitiation of all Doṣa)"
+      ]
+    },
+    {
+      "id": "20:24",
+      "name": "बृहत कस्तूरीभैरव रस",
+      "ghatak_dravya": [
+        "मृगमद",
+        "शशि (कर्पूर)",
+        "सूर्य (ताम्र) भस्म",
+        "धाटकी",
+        "शूकशिम्बी (आत्मगुप्ता)",
+        "कनक (स्वर्ण) - भस्म",
+        "रजत - भस्म",
+        "मुक्ता - भस्म",
+        "विद्रुम (प्रवाल) भस्म",
+        "लोह भस्म (लौह)",
+        "पाठा",
+        "कृमिरिपु (विडङ्ग)",
+        "घन (मुस्ता)",
+        "विश्वा (शुण्ठी)",
+        "वारि (ह्रीवेर)",
+        "ताल (हरिताल) - शुद्ध",
+        "अभ्र (अभ्रक) - भस्म",
+        "धात्री रस (आमलकी)",
+        "रवि दल रस (अर्क)"
+      ],
+      "therapeutic_uses": [
+        "आमातीसार (Diarrhoea due to indigestion/ Āma)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "कास (Cough)",
+        "ज्वर (Fever)",
+        "सन्निपात ज्वर (High grade fever due to vitiation of all Doṣa)",
+        "सर्व ज्वर (All types of fevers)",
+        "विषमज्वर (Intermittent fever)",
+        "ज्वरातीसार (Diarrhoea with fever)",
+        "अग्निमान्द्य (Digestive impairment)",
+        "मेह (Excessive flow of urine)",
+        "हलीमक (Chronic obstructive Jaundice/Chlorosis/Advanced stage of Jaundice)",
+        "जीर्णज्वर (Chronic fever)"
+      ]
+    },
+    {
+      "id": "20:25",
+      "name": "बृहत नृपवल्लभ रस",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "लौह भस्म",
+        "अभ्रक भस्म",
+        "नाग भस्म",
+        "चित्र (चित्रक)",
+        "अब्द (मुस्ता)",
+        "तङ्क - शुद्ध (तङ्कण)",
+        "जातीफल",
+        "हिङ्गु",
+        "त्वक",
+        "एला (सूक्ष्मैला)",
+        "त्रिवृत",
+        "लवङ्ग",
+        "तेजपत्र",
+        "अजाजी (श्वेत जीरक)",
+        "यमानी (यवानी)",
+        "विश्वा (शुण्ठी)",
+        "सैन्धव लवण",
+        "मरिच",
+        "तार भस्म (रजत)",
+        "आर्द्रक रस",
+        "धात्री स्वरस (आमलकी)"
+      ],
+      "therapeutic_uses": [
+        "अजीर्ण (Dyspepsia)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "अर्श (Haemorrhoids)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "आमाजीर्न (Indigestion due to Āma)",
+        "अग्निमान्द्य (Digestive impairment)"
+      ]
+    },
+    {
+      "id": "20:26",
+      "name": "बृहत वातचिन्तामणि रस",
+      "ghatak_dravya": [
+        "स्वर्ण भस्म",
+        "रौप्य भस्म (रजत)",
+        "अभ्रक भस्म",
+        "लौह भस्म",
+        "प्रवाल भस्म",
+        "मौक्तिक भस्म (मुक्ता)",
+        "सूत भस्म - रस सिन्दूर (पारद)",
+        "कन्य (कुमारी) रस"
+      ],
+      "therapeutic_uses": [
+        "वात पित्तज रोग (Disease due to Vātadoṣa and Pitta doṣa)",
+        "भ्रम (Vertigo)",
+        "प्रलाप (Delirious speech)"
+      ]
+    },
+    {
+      "id": "20:27",
+      "name": "महा लक्ष्मीविलास रस",
+      "ghatak_dravya": [
+        "वज्राभ्र चूर्न - भस्म (अभ्रक)",
+        "गन्धक - शुद्ध",
+        "वङ्ग भस्म",
+        "पारद - शुद्ध",
+        "हरिताल - शुद्ध",
+        "ताम्र भस्म",
+        "कर्पूर",
+        "जातिकोष (जातिफल)",
+        "जातीफल",
+        "वृद्धदरुक बीज (वृद्धदारु)",
+        "स्वर्ण",
+        "मृत स्वर्ण (स्वर्ण) भस्म"
+      ],
+      "therapeutic_uses": [
+        "कास (Cough)",
+        "पीनस (Chronic rhinitis/sinusitis)",
+        "राजयक्ष्मा (Tuberculosis)",
+        "स्थौल्य (Obesity)",
+        "आमवात (Rheumatism)",
+        "वाजीकरण (Aphrodisiac)",
+        "गल रोग (Diseases of throat)",
+        "आन्त्र वृद्धि (Hernia)",
+        "कुष्ठ (Diseases of skin)",
+        "अतीसार (Diarrhoea)",
+        "प्रमेह (Urinary disorders)",
+        "श्लीपद (Filariasis)",
+        "व्रण (Ulcer)",
+        "नाडीव्रण (Fistula)",
+        "भगन्दर (Fistula-in-ano)",
+        "अर्श (Haemorrhoids)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "रक्तविकार (Disorders of blood)",
+        "स्त्रीरोग (Gynaecological disorders)",
+        "त्वग्रोग (Skin disease)",
+        "नासा रोग (Disease of nose)",
+        "नेत्ररोग (Eye disorder)",
+        "मुख रोग (Disease of mouth)",
+        "शूल (Colicky Pain)"
+      ]
+    },
+    {
+      "id": "20:28",
+      "name": "महा वातगजाङ्कुश रस",
+      "ghatak_dravya": [
+        "मृताभ्र (अभ्रक) - भस्म",
+        "मृत तीक्ष्ण (लौह) भस्म",
+        "मृत ताम्र - भस्म (ताम्र)",
+        "मृत सुत - रस सिन्दूर (पारद)",
+        "मृत तालक (हरिताल) भस्म (रसमनिक्य)",
+        "गन्धक - शुद्ध",
+        "भार्ङ्गी",
+        "शुण्ठी",
+        "बला",
+        "धान्य (धान्यक)",
+        "कट्फल",
+        "अभया (हरीतकी)",
+        "विष (वत्सनाभ) - शुद्ध",
+        "चपला द्रव (पिप्पली) - क्वाथ"
+      ],
+      "therapeutic_uses": [
+        "वात कफज रोग (Disease due to Vāta doṣa and Kapha doṣa)"
+      ]
+    },
+    {
+      "id": "20:29",
+      "name": "मुक्तापंचामृत रस",
+      "ghatak_dravya": [
+        "मुक्ता - भस्म",
+        "प्रवाल - भस्म",
+        "खुरबङ्गक (वङ्ग) भस्म",
+        "कम्बु (शङ्ख) भस्म",
+        "शुक्ति - भस्म",
+        "इक्षु रस",
+        "सुरभीपय (गोदुग्ध)",
+        "विदारी रस",
+        "कन्य रस(कुमारी)",
+        "वरी (शतावरी) रस",
+        "सुरसा रस (तुलसी)",
+        "हंसपदी रस"
+      ],
+      "therapeutic_uses": [
+        "कास (Cough)",
+        "जीर्णज्वर (Chronic fever)",
+        "राजयक्ष्मा (Tuberculosis)",
+        "क्षय (Pthisis)"
+      ]
+    },
+    {
+      "id": "20:30",
+      "name": "मृत्युंजय रस",
+      "ghatak_dravya": [
+        "विष (वत्सनाभ) गो मूत्र शोधित",
+        "मरिच",
+        "पिप्पली (कणा,) (पिप्पली)",
+        "गन्धक - शुद्ध",
+        "तङ्कण - शुद्ध",
+        "हिङ्गुल - जम्बीर रस शोधित"
+      ],
+      "therapeutic_uses": [
+        "सर्व ज्वर (All types of fevers)",
+        "विषमज्वर (Intermittent fever)",
+        "जीर्णज्वर (Chronic fever)"
+      ]
+    },
+    {
+      "id": "20:31",
+      "name": "योगेन्द्र रस",
+      "ghatak_dravya": [
+        "रस सिन्दूर (पारद)",
+        "कुमारी रस"
+      ],
+      "therapeutic_uses": [
+        "बहुमूत्र (Polyuria)",
+        "प्रमेह (Urinary disorders)",
+        "वातरोग (Disease due to Vāta doṣa)",
+        "अपस्मार (Epilepsy)",
+        "पक्षाघात (Paralysis/Hemiplegia)",
+        "भगन्दर (Fistula-in- ano)",
+        "अर्श (Haemorrhoids)",
+        "वातपित्त रोग (Disease due to Vāta doṣa and Pitta doṣa)",
+        "मूत्राघात (Urinary obstruction)",
+        "गुद रोग (Anorectal disease)",
+        "मूर्च्छा (Syncope)",
+        "उन्माद (Mania/Psychosis)",
+        "यक्ष्मा (Tuberculosis)",
+        "क्षीणेन्द्रिय (Impaired senses)",
+        "शूल (Colicky Pain)",
+        "अम्लपित्त (Dyspepsia)"
+      ]
+    },
+    {
+      "id": "20:32",
+      "name": "रत्नगिरि रस",
+      "ghatak_dravya": [
+        "शुद्ध सूत (पारद)",
+        "गन्ध (गन्धक) - शुद्ध",
+        "मृत ताम्र (ताम्र) - भस्म",
+        "मृत अभ्र (अभ्रक) - भस्म",
+        "मृत हाटक (स्वर्ण) - भस्म",
+        "भृङ्गराज द्रव (भृङ्गराज)",
+        "शिग्रु - द्रव- रस",
+        "वासक (वासा) द्रव",
+        "निर्गुण्डी - द्रव",
+        "वचा - द्रव",
+        "अग्नि द्रव (चित्रक)",
+        "भृङ्ग द्रव (भृङ्गराज)",
+        "मुण्डीक- द्रव (मूण्डीतिका)",
+        "द्राक्षा - द्रव",
+        "अमृता द्रव (गुडूची)",
+        "जयन्ती द्रव",
+        "मुनि द्रव (अगस्त्य)",
+        "ब्राह्मी - द्रव",
+        "सुतिक्तक द्रव (कटुका)",
+        "कन्या द्रव (कुमारी)"
+      ],
+      "therapeutic_uses": [
+        "नवज्वर (Acute fever)"
+      ]
+    },
+    {
+      "id": "20:33",
+      "name": "रसमाणिक्य",
+      "ghatak_dravya": [
+        "ताल - शुद्ध (हरताल)"
+      ],
+      "therapeutic_uses": [
+        "वातश्लेष्म ज्वर (Fever due to Vāta doṣa and Śleṣma doṣa)",
+        "श्वास (Dyspnoea/Asthma)"
+      ]
+    },
+    {
+      "id": "20:34",
+      "name": "रसराज रस",
+      "ghatak_dravya": [
+        "मूर्च्छित सूत - रस सिन्धूर (पारद)",
+        "व्योम सत्त्व (अभ्रक) - भस्म",
+        "सुवर्ण (स्वर्ण) - भस्म",
+        "कन्या रस (कुमारी)",
+        "मृत लौह (लौह) भस्म",
+        "मृत रूप्य (रजत) - भस्म",
+        "मृत वङ्ग (वङ्ग) भस्म",
+        "वाजिगन्धा (अश्वगन्धा)",
+        "लवङ्गक (लवङ्ग)",
+        "जातीकोष (जातीफल)",
+        "क्षीरकाकोली",
+        "काकमाची रस"
+      ],
+      "therapeutic_uses": [
+        "पक्षाघात (Paralysis/Hemiplegia)",
+        "अर्दित (Facial palsy)",
+        "अपतन्त्रक (Hysteria with loss of consciousness)",
+        "अपतानक (Tetanic convulsions)",
+        "हनुस्तम्भ (Lock jaw)",
+        "बाधिर्य (Deafness)",
+        "मस्तक भ्रम (Vertigo)",
+        "वातरोग (Disease due to Vāta doṣa)",
+        "दौर्बल्य (Weakness)",
+        "शुक्रक्षय (Oligospermia)"
+      ]
+    },
+    {
+      "id": "20:35",
+      "name": "राजमृगाङ्क रस",
+      "ghatak_dravya": [
+        "रस भस्म (पारद) - रस सिन्दूर",
+        "हेम (स्वर्ण) भस्म",
+        "मृत तार (रजत) भस्म",
+        "शिला (मनंशिला) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "तालक (हरिताल) -शुद्ध",
+        "वराटिका (कपर्दिक) -शुद्ध",
+        "तङ्कण - शुद्ध"
+      ],
+      "therapeutic_uses": [
+        "वातश्लेष्मजक्षय (Pthisis due to Vāta doṣa and Śleṣma doṣa)"
+      ]
+    },
+    {
+      "id": "20:36",
+      "name": "लघु मालिनीवसन्त रस",
+      "ghatak_dravya": [
+        "रसक (खर्पर) - भस्म",
+        "वल्लिज निस्तुष (मरिच)",
+        "मृक्षण (नवनीत)",
+        "निम्बू नीर (निम्बू)"
+      ],
+      "therapeutic_uses": [
+        "पित्तविकार (Disorder of Pitta doṣa)",
+        "रक्तविकार (Disorders of blood)",
+        "ज्वर (Fever)",
+        "क्षय (Pthisis)",
+        "प्रदर (Excessive vaginal discharge)",
+        "गर्भिणी रोग (Disorders during Pregnancy)",
+        "अर्श (Haemorrhoids)",
+        "जीर्णज्वर (Chronic fever)",
+        "धातुगत अतीसार (Diarrhoea resulting in tissue wasting)",
+        "नेत्ररोग (Eye disorder)",
+        "रक्तार्श (Bleeding haemorrhoids)",
+        "विषमज्वर (Intermittent fever)"
+      ]
+    },
+    {
+      "id": "20:37",
+      "name": "लघ्वानन्द रस",
+      "ghatak_dravya": [
+        "पारद - शुद्ध",
+        "गन्धक - शुद्ध",
+        "लौह भस्म",
+        "विष (वत्सनाभ) - शुद्ध",
+        "अभ्रक भस्म",
+        "मरिच",
+        "तङ्गण - शुद्ध (तङ्कण) भस्म",
+        "भृङ्गराज",
+        "अम्लवेतस"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "वात कफ रोग (Disease due to Vāta doṣa and Kapha doṣa)",
+        "पाण्डु (Anaemia)",
+        "ज्वर (Fever)",
+        "भ्रम (Vertigo)",
+        "प्रदर (Excessive vaginal discharge)",
+        "अरुचि (Tastelessness)",
+        "गुल्म (Abdominal lump)"
+      ]
+    },
+    {
+      "id": "20:38",
+      "name": "लक्ष्मीनारायण रस",
+      "ghatak_dravya": [
+        "गन्धक - शुद्ध",
+        "तङ्कण - शुद्ध",
+        "विष (वत्सनाभ) - शुद्ध",
+        "हिङ्गुल-शुद्ध",
+        "रोहिणी (कटुका)",
+        "अतिविषा - शुद्ध",
+        "कृष्ना (पिप्पली)",
+        "वत्सक (कुटज)",
+        "अभ्रक भस्म",
+        "सैन्धव लवण",
+        "दन्ती द्रव",
+        "हरीतकी",
+        "आमलकी",
+        "बिभीतक"
+      ],
+      "therapeutic_uses": [
+        "प्रसूतवात (Puerperal disorder)",
+        "वातरोग (Disease due to Vāta doṣa)",
+        "ज्वर (Fever)",
+        "सूतिकारोग (Post partum disorder puerperal disorders)",
+        "सन्निपात रोग (Disease due to vitiation of all Doṣa)",
+        "विषमज्वर (Intermittent fever)",
+        "विषूची (Gastro-enteritis with piercing pain)",
+        "अतीसार (Diarrhoea)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "रक्तातीसार (Diarrhoea with Bleeding )",
+        "आमातीसार (Diarrhoea due to indigestion/ Āma)",
+        "मेह (Excessive flow of urine)",
+        "शूल (Colicky Pain)"
+      ]
+    },
+    {
+      "id": "20:39",
+      "name": "लक्ष्मीविलास रस (नारदीय)",
+      "ghatak_dravya": [
+        "कृष्णाभ्र (अभ्रक) भस्म",
+        "रस (पारद) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "चन्द्र (कर्पूर)",
+        "जातिकोश (जातीफल)",
+        "जातीफल",
+        "वृद्धदारक (वृद्धदारुक)",
+        "धुस्तूरक (धत्तूर)",
+        "त्रैलोक्य विजया (विजया) -बीज (भङ्ग)",
+        "विदारी मूल",
+        "नारायणी (शतवरि)",
+        "नागबला",
+        "अतिबला",
+        "गोक्षुरक (गोक्षुर)",
+        "निचुल - बीज",
+        "पर्ण पत्र (नागवल्ली)"
+      ],
+      "therapeutic_uses": [
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "प्रमेह (Urinary disorders)",
+        "धातु क्षय (Tissue wasting)",
+        "ऊर्ध्वाङ्ग रोग (Disordrs of Head and brain)",
+        "नाडीव्रण (Fistula)",
+        "कुष्ठ (Diseases of skin)",
+        "व्रण (Ulcer)",
+        "गुद रोग (Anorectal disease)",
+        "भगन्दर (Fistula-in-ano)",
+        "All किन्द्स of श्लीपद (Filariasis)",
+        "गलशोष (Dryness in throat)",
+        "आन्त्र वृद्धि (Hernia)",
+        "अतीसार (Diarrhoea)",
+        "आमवात (Rheumatism)",
+        "जिह्वास्तम्भ (Glossal palsy)",
+        "गलग्रह (Difficulty in swallowing)",
+        "मुख-कऋण-नास-अक्षि विकृति (Disorders of Mouth, Ear, Nose and Eyes)",
+        "कास (Cough)",
+        "पीनस (Chronic rhinitis/sinusitis)",
+        "यक्ष्मा (Tuberculosis)",
+        "अर्श (Haemorrhoids)",
+        "स्थौल्य (Obesity)"
+      ]
+    },
+    {
+      "id": "20:40",
+      "name": "लोकनाथ रस",
+      "ghatak_dravya": [
+        "पारद-शुद्ध",
+        "गन्धक - शुद्ध",
+        "मृताभ्र (अभ्रक) - भस्म",
+        "लोह भस्म",
+        "ताम्रक (ताम्र) - भस्म",
+        "वराटिका (कपर्दिका) भस्म",
+        "नागवल्ली रस"
+      ],
+      "therapeutic_uses": [
+        "यकृत्प्लीहोदर (Disease of liver and spleen)",
+        "गुल्म (Abdominal lump)",
+        "शोथ (Inflammation)"
+      ]
+    },
+    {
+      "id": "20:41",
+      "name": "वसन्त मालती रस",
+      "ghatak_dravya": [
+        "स्वर्ण - भस्म",
+        "मुक्ता भस्म",
+        "दरद (हिङ्गुल) -शुद्ध",
+        "मरिच",
+        "खर्पर भस्म",
+        "निम्बुक (निम्बू) स्वरस"
+      ],
+      "therapeutic_uses": [
+        "जीर्ण कास (Chronic cough)",
+        "विषमज्वर (Intermittent fever)",
+        "जीर्णज्वर (Chronic fever)"
+      ]
+    },
+    {
+      "id": "20:42",
+      "name": "वसन्तकुसुमाकर रस",
+      "ghatak_dravya": [
+        "हाटक (स्वर्ण) भस्म",
+        "चन्द्र (रजत) भस्म",
+        "वङ्ग भस्म",
+        "अहि (नाग) भस्म",
+        "काङ्तक (लौह) भस्म",
+        "अभ्र भस्म (अभ्रक)",
+        "प्रवाल भस्म",
+        "मौक्तिक (मुक्ता) भस्म",
+        "गव्यदुग्ध (गोदुग्ध)",
+        "इक्षु",
+        "वासा",
+        "लाक्षा",
+        "उदीच्य",
+        "रम्भा कन्द (कदली)",
+        "शत पत्र (शतपत्रिका)",
+        "मालती (जाती)"
+      ],
+      "therapeutic_uses": [
+        "मेह (Excessive flow of urine)",
+        "वली पलित (Wrinkles in skin and graying of hair)",
+        "स्मृति भ्रंश (Impairment of memory)",
+        "क्षय (Pthisis)",
+        "सोमरोग (Polyuria in females)",
+        "कार्श्य (Emaciation)"
+      ]
+    },
+    {
+      "id": "20:43",
+      "name": "वातकुलान्तक रस",
+      "ghatak_dravya": [
+        "मृग नाभि (मृगमद)",
+        "शिला (मनह्शिला) - शुद्ध",
+        "नागक®शर",
+        "कलि वृक्ष (बिभीतक)",
+        "पारद-शुद्ध",
+        "गन्धक - शुद्ध",
+        "जातीफल",
+        "एला (सूक्ष्मैला)",
+        "लवङ्गक (लवङ्ग)",
+        "जल"
+      ],
+      "therapeutic_uses": [
+        "अपस्मार (Epilepsy)",
+        "मूर्च्छा (Syncope)",
+        "वातरोग (Disease due to Vāta doṣa)"
+      ]
+    },
+    {
+      "id": "20:44",
+      "name": "वातरक्तान्तक रस",
+      "ghatak_dravya": [
+        "पारद-शुद्ध",
+        "गन्धक - शुद्ध",
+        "लौह भस्म",
+        "घन (अभ्रक) भस्म",
+        "ताल (हरिताल) - शुद्ध",
+        "मनह्शिला - शुद्ध",
+        "शिलाजतु शुद्ध",
+        "पुर - शुद्ध (गुग्गुलु)",
+        "विडङ्ग",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "अब्धिफ®न (समुद्रफ®न)",
+        "पुनर्नवा (रक्त पुनर्नवा)",
+        "देवदारु",
+        "चित्रक",
+        "दार्वी (दारुहरिद्रा)",
+        "श्वेतापराजित (अपराजिता)",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "भृङ्गराज"
+      ],
+      "therapeutic_uses": [
+        "वातरक्त (Gout)",
+        "वातरोग (Disease due to Vāta doṣa)"
+      ]
+    },
+    {
+      "id": "20:45",
+      "name": "वातविध्वÊ सन रस",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "नाग भस्म",
+        "वङ्ग भस्म",
+        "लोह भस्म",
+        "ताम्र भस्म",
+        "निस्चन्द्र व्योम भस्म (अभ्रक)",
+        "कणा (पिप्पली)",
+        "तङ्कण - शुद्ध",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "नागर (शुण्थी)",
+        "व्योष",
+        "वरा क्वाथ",
+        "चित्रक - रस",
+        "मार्कव (भृङ्गराज)",
+        "कुष्ठ",
+        "निर्गुण्डी",
+        "भानु (अर्क) दुग्ध",
+        "महीधात्रिक (तामलकी)",
+        "चन्द्रिक - नीर (चन्द्रसूर)",
+        "निम्बु नीर (निम्बू)"
+      ],
+      "therapeutic_uses": [
+        "वातज शूल (Pain due to Vāta doṣa)",
+        "वातज ग्रहणी (Malabsorption due to Vāta doṣa)",
+        "कफरोग (Disease due to Kapha doṣa)",
+        "सूतिका वात (Neurological disorders of puerperium)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "सन्निपात रोग (Disease due to vitiation of all Doṣa)"
+      ]
+    },
+    {
+      "id": "20:46",
+      "name": "वातारि रस",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्ध - शुद्ध (गन्धक)",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "वह्नि (चित्रक)",
+        "गुग्गुलु-शुद्ध",
+        "रुबु (एरण्ड) तैल"
+      ],
+      "therapeutic_uses": [
+        "वातरोग (Disease due to Vāta doṣa)"
+      ]
+    },
+    {
+      "id": "20:47",
+      "name": "वारिशोषण रस",
+      "ghatak_dravya": [
+        "गन्ध - शुद्ध (गन्धक)",
+        "वङ्ग - भस्म",
+        "पारद-शुद्ध",
+        "कृष्नाभ्रक -भस्म (अभ्रक)",
+        "मृत लौह (लौह) भस्म",
+        "मृत ताम्र (ताम्र) भस्म",
+        "मृत हेम (स्वर्ण) भस्म",
+        "मृत रूप्य (रजत) भस्म",
+        "मृत हीर (हीरक) भस्म",
+        "माक्षिक भस्म",
+        "काशीशक (कासीस) भस्म",
+        "तुत्थक भस्म",
+        "तालक -शुद्ध (हरिताल)",
+        "शिला (मनह्शिला) - शुद्ध",
+        "शैलेय (शिलाजतु) -शुद्ध",
+        "मृत मोउक्तिक (मुक्ता)",
+        "सौभाग्य (तङ्कण) - शुद्ध",
+        "जम्बीर",
+        "बकुल बीज",
+        "कण्टकारी",
+        "बृहती",
+        "गुडूची",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "वृद्धदारु रस",
+        "गिरिकन्या रस (अपराजिता)",
+        "रोहित मत्स्य पित्त"
+      ],
+      "therapeutic_uses": [
+        "ग्रहणी (Malabsorption syndrome)",
+        "पाण्डु (Anaemia)",
+        "जलोदर (Ascites)",
+        "शोथ (Inflammation)",
+        "उरस्तोय (Pleural effusion/ Hydrothorax)",
+        "कुष्ठ (Diseases of skin)",
+        "अग्निमान्द्य (Digestive impairment)",
+        "प्लीहा रोग (Splenic disease)",
+        "शूलरोग (Gastric ulcer/Duodenal ulcer/Colic)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "दौर्बल्य (Weakness)",
+        "वैवर्ण्य (Discolouration)"
+      ]
+    },
+    {
+      "id": "20:48",
+      "name": "श्रीनृपतिवल्लभ रस",
+      "ghatak_dravya": [
+        "जातीफल",
+        "लवङ्ग",
+        "अब्द (मुस्ता)",
+        "त्वक",
+        "एला (सूक्ष्मैला)",
+        "तङ्ग (तङ्कण) -शुद्ध",
+        "रामठ (हिङ्गु) - शुद्ध",
+        "जीरक (श्वेत जीरक)",
+        "तेजपत्र",
+        "यमानी (यवानी)",
+        "विश्वा (शुण्ठी)",
+        "सैन्धव लवण",
+        "लौह भस्म",
+        "अभ्रक भस्म",
+        "रस (पारद) - शुद्ध",
+        "गन्ध - (गन्धक) शुद्ध",
+        "ताम्र भस्म",
+        "मरिच",
+        "धात्री (आमलकी) रस"
+      ],
+      "therapeutic_uses": [
+        "ग्रहणी (Malabsorption syndrome)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "गुल्म (Abdominal lump)",
+        "विषूचिका (Gastro-enteritis with piercing pain)",
+        "आमदोष (Products of impaired digestion and metabolism / consequences of Āma)",
+        "प्लीहा (Splenic disease)",
+        "पाण्डु (Anaemia)",
+        "कामला (Jaundice)",
+        "मन्दाग्नि (Impaired digestive fire)",
+        "अष्ठीला (Prostatic Hyperplasia)",
+        "यकृत रोग (Disease of liver)",
+        "हृत्शूल (Angina pectoris)",
+        "पार्श्व शूल (Intercostal neuralgia and pleurodynia)",
+        "पृष्ठ शूल (Backache)",
+        "कटि शूल (Lower backache)",
+        "शूल (Colicky Pain)",
+        "कुक्षिशूल (Pelvic pain)",
+        "आनाह (Distension of abdomen due to obstruction to passage of urine and stools)",
+        "कास (Cough)",
+        "श्वास (Dyspnoea/Asthma)",
+        "आमवात (Rheumatism)",
+        "श्लीपद (Filariasis)",
+        "शोथ (Inflammation)",
+        "अर्बुद (Tumor)",
+        "गलगण्ड (Goiter)",
+        "गण्डमाला (Cervical lymphadenitis)",
+        "अम्लपित्त (Dyspepsia)",
+        "गृध्रसी (Sciatica)",
+        "कृमि (Helminthiasis/Worm infestation)",
+        "कुष्ठ (Diseases of skin)",
+        "दद्रु (Taeniasis)",
+        "वातरक्त (Gout)",
+        "भगन्दर (Fistula-in-ano)",
+        "उपदंश (Syphilis/Soft chancre)",
+        "अतीसार (Diarrhoea)",
+        "अर्श (Haemorrhoids)",
+        "प्रमेह (Urinary disorders)",
+        "जीर्णज्वर (Chronic fever)",
+        "तन्द्रा (Lassitude)",
+        "आलस्य (Laziness)",
+        "भ्रम (Vertigo)",
+        "क्लम (Tiredness without exertion/Langour)",
+        "दाह (Burning sensation)",
+        "विद्रधि (Abscess)",
+        "हिक्का (Hiccup)",
+        "मूकता (Aphasia)",
+        "मोउढ्यम (Stupidity)",
+        "स्वरभेद (Hoarseness of voice)",
+        "ब्रध्न वृद्धी (Hernia)",
+        "विसर्प (Erysipelas)",
+        "नासा रोग (Disease of nose)",
+        "दौर्बल्य (Weakness)",
+        "पीनस (Chronic rhinitis/sinusitis)",
+        "शीतपित्त (Urticaria)",
+        "स्थावर विष (Poison of plant and mineral origin)",
+        "दन्तरोग (Dental disease)",
+        "वैवर्ण्य (Discolouration)",
+        "ऊरुस्तम्भ (Stiffness in thigh muscles)",
+        "रक्तपित्त (Bleeding disorder)",
+        "गुदभ्रंश (Prolapse of the rectum)",
+        "अरुचि (Tastelessness)",
+        "तृट (Thirst)",
+        "कर्ण रोग (Disease of ear)"
+      ]
+    },
+    {
+      "id": "20:49",
+      "name": "श्वासकुठार रस",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्ध (गन्धक) - शुद्ध",
+        "विष (वत्सनाभ) - शुद्ध",
+        "तङ्कण - शुद्ध",
+        "मनंशिला - शुद्ध",
+        "मरिच",
+        "शुण्ठी",
+        "पिप्पली"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "कास (Cough)",
+        "श्वास (Dyspnoea/Asthma)",
+        "वात कफज रोग (Disease due to Vāta doṣa and Kapha doṣa)",
+        "सन्निपात रोग (Disease due to vitiation of all Doṣa)",
+        "मूर्च्छा (Syncope)",
+        "अपस्मार (Epilepsy)",
+        "मेह (Excessive flow of urine)"
+      ]
+    },
+    {
+      "id": "20:50",
+      "name": "सिद्धप्राणेश्वररस",
+      "ghatak_dravya": [
+        "गन्ध- (गन्धक)शुद्ध",
+        "ईश -शुद्ध(पारद)",
+        "अभ्र (अभ्रक) भस्म",
+        "स्वर्जि (स्वर्जिका क्षार)",
+        "निर्मलीकृत तङ्ग - शुद्ध (तङ्कण)",
+        "यव क्षार (यव)",
+        "सौवर्चल लवण",
+        "सैन्धव लवण",
+        "विड लवण",
+        "औद्भिद लवण",
+        "सामुद्र लवण",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "इन्द्र बीज (कुटज)",
+        "श्वेत जीरक",
+        "कृष्ण जीरक",
+        "अग्नि (चित्रक)",
+        "यमानिका (यवानी)",
+        "हिङ्गु - शुद्ध",
+        "बीजसार (असन)",
+        "शतपुष्पा (शताह्वा)"
+      ],
+      "therapeutic_uses": [
+        "ग्रहणी (Malabsorption syndrome)",
+        "शूल (Colicky Pain)",
+        "ज्वर (Fever)",
+        "ज्वरातीसार (Diarrhoea with fever)",
+        "परिणाम शूल (Duodenal ulcer)"
+      ]
+    },
+    {
+      "id": "20:51",
+      "name": "स्वर्णभूपति रस",
+      "ghatak_dravya": [
+        "शुद्ध सूत (पारद)",
+        "गन्ध - शुद्ध (गन्धक)",
+        "मृत शूल्व (ताम्र भस्म)",
+        "अभ्र (अभ्रक) भस्म",
+        "लोहक (लौह) भस्म",
+        "कान्त (लौह) भस्म",
+        "सुवर्णज (स्वर्ण) भस्म",
+        "रजत भस्म",
+        "विष (वत्सनाभ) - शुद्ध",
+        "हंसपदी रस"
+      ],
+      "therapeutic_uses": [
+        "ग्रहणी (Malabsorption syndrome)",
+        "वातरोग (Disease due to Vāta doṣa)",
+        "आढ्यवात (Gout)",
+        "धनुर्वात (Tetanus / Plenosthotonus)",
+        "आमवात (Rheumatism)",
+        "शोथ (Inflammation)",
+        "सन्निपात रोग (Disease due to vitiation of all Doṣa)",
+        "क्षय (Pthisis)",
+        "अश्मरी (Calculus)",
+        "शृङ्खला वात (Neurological disorder)",
+        "पङ्गुवात (Paraplegia)",
+        "मन्दाग्नि (Impaired digestive fire)",
+        "कटिवात (Disorders of lumbo-sacral region due to vitiated Vāta doṣa)",
+        "सर्व शूल (All kinds of pain)",
+        "गुल्म (Abdominal lump)",
+        "शूल (Colicky Pain)",
+        "उदावर्त (Condition in which threre is upward movement of vayu)",
+        "प्रमेह (Urinary disorders)",
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "विबन्ध (Constipation)",
+        "भगन्दर (Fistula-in-ano)",
+        "कुष्ठ (Diseases of skin)",
+        "विद्रधि (Abscess)",
+        "श्वास (Dyspnoea/Asthma)",
+        "कास (Cough)",
+        "अजीर्ण (Dyspepsia)",
+        "ज्वर (Fever)",
+        "पाण्डु (Anaemia)",
+        "कामला (Jaundice)",
+        "शिरोरोग (Disease of head)"
+      ]
+    },
+    {
+      "id": "20:52",
+      "name": "सूतशेखर रस",
+      "ghatak_dravya": [
+        "शुद्ध सूत (पारद)",
+        "स्वर्ण भस्म",
+        "तङ्कण - शुद्ध",
+        "वत्सनागक -शुद्ध (वत्सनाभ)",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "उन्मत्त (धत्तूर) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "ताम्र भस्म",
+        "एला (सूक्ष्मैला)",
+        "त्वक",
+        "पत्र (तेजपत्र)",
+        "नागक®शर",
+        "शङ्ख भस्म",
+        "बिल्व मज्ज",
+        "कचोरक (कर्चूर)",
+        "भृङ्गराज रस"
+      ],
+      "therapeutic_uses": [
+        "अम्लपित्त (Dyspepsia)",
+        "छर्दि (Emesis)",
+        "गुल्म (Abdominal lump)",
+        "कास (Cough)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "त्रिदोषजातीसार (Diarrhoea due to all Doṣa)",
+        "शूल (Colicky Pain)",
+        "श्वास (Dyspnoea/Asthma)",
+        "मन्दाग्नि (Impaired digestive fire)",
+        "हिक्का (Hiccup)",
+        "उदावर्त (Condition in which threre is upward movement of vayu)",
+        "राजयक्ष्मा (Tuberculosis)"
+      ]
+    },
+    {
+      "id": "20:53",
+      "name": "सूचिकाभरण रस",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "नाग भस्म",
+        "स्थावरविष (वत्सनाभ) - शुद्ध",
+        "जाङ्गम विष - शुद्ध (कृष्ण सर्प विष)",
+        "मत्स्य पित्त",
+        "वराह पित्त",
+        "मयूर पित्त",
+        "छाग पित्त (अजा)"
+      ],
+      "therapeutic_uses": [
+        "सन्निपात ज्वर (High grade fever due to vitiation of all Doṣa)"
+      ]
+    },
+    {
+      "id": "20:54",
+      "name": "सूतिकाभरण रस",
+      "ghatak_dravya": [
+        "सुवर्ण (स्वर्ण) भस्म",
+        "रजत भस्म",
+        "ताम्र भस्म",
+        "प्रवाल भस्म",
+        "पारद-शुद्ध",
+        "गन्धक - शुद्ध",
+        "अभ्रक भस्म",
+        "ताल (हरिताल) -शुद्ध",
+        "शिला (मनंशिला) - शुद्ध",
+        "शुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "रोहिणी (कटुका)",
+        "रवि (अर्क) क्षीर",
+        "चित्र मूल (एरण्ड) कषाय",
+        "पुनर्नवा रस (रक्त पुनर्नवा)"
+      ],
+      "therapeutic_uses": [
+        "सूतिका रोग (Puerperal disease)",
+        "धनुर्वात (Tetanus / Plenosthotonus)"
+      ]
+    },
+    {
+      "id": "20:55",
+      "name": "हृदयार्णव रस",
+      "ghatak_dravya": [
+        "शुद्ध सूत (पारद)",
+        "गन्ध - (गन्धक) शुद्ध",
+        "मृत ताम्र (ताम्र) भस्म",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "काकमाची - द्रव",
+        "लौह",
+        "लौह"
+      ],
+      "therapeutic_uses": [
+        "कफज हृद्रोग (Heart disease due to Kapha doṣa)"
+      ]
+    },
+    {
+      "id": "21:1",
+      "name": "चन्दनादि लौह",
+      "ghatak_dravya": [
+        "रक्तचन्दन",
+        "ह्रीव®र",
+        "पाठा",
+        "उशीर",
+        "कणा (पिप्पली)",
+        "सिवा (हरीतकी)",
+        "नागर (शुण्थी)",
+        "उत्पल",
+        "धात्री (आमलकी)",
+        "मुस्ता",
+        "चित्रक",
+        "विडङ्ग",
+        "लौह भस्म"
+      ],
+      "therapeutic_uses": [
+        "विषमज्वर (Intermittent fever)",
+        "जीर्णज्वर (Chronic fever)"
+      ]
+    },
+    {
+      "id": "21:2",
+      "name": "धात्री लौह",
+      "ghatak_dravya": [
+        "धात्री (आमलकी)",
+        "लौह चूर्ण - भस्म",
+        "यष्टिमधु रज (यष्टी)",
+        "अमृता (गुडूची) क्वाथ"
+      ],
+      "therapeutic_uses": [
+        "शूलरोग (Gastric ulcer/Duodenal ulcer/Colic)",
+        "पाण्डु (Anaemia)",
+        "कामला (Jaundice)",
+        "अम्लपित्त (Dyspepsia)",
+        "नेत्ररोग (Eye disorder)",
+        "पलित (Graying of hair)",
+        "विष्टम्भ (Constipation)",
+        "आनाह (Distension of abdomen due to obstruction to passage of urine and stools)",
+        "मन्दाग्नि (Impaired digestive fire)",
+        "रक्तपित्त (Bleeding disorder)"
+      ]
+    },
+    {
+      "id": "21:3",
+      "name": "पिप्पल्यादि लौह",
+      "ghatak_dravya": [
+        "पिप्पली",
+        "आमलकी",
+        "द्राक्षा",
+        "कोलास्थि (कोल)",
+        "मधु",
+        "शर्करा",
+        "विडङ्ग",
+        "पुष्कर",
+        "लौह भस्म"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "छर्दि (Emesis)",
+        "हिक्का (Hiccup)",
+        "श्वास (Dyspnoea/Asthma)",
+        "मन्दज्वर (Low grade fever)"
+      ]
+    },
+    {
+      "id": "21:4",
+      "name": "पुटपक्व विषम ज्वरान्तक लौह",
+      "ghatak_dravya": [
+        "हिङ्गुल सम्भव सूत (पारद) शुद्ध",
+        "गन्धक - शुद्ध",
+        "हेम (स्वर्ण) भस्म",
+        "लौह भस्म",
+        "ताम्र भस्म",
+        "अभ्रक भस्म",
+        "वङ्ग भस्म",
+        "प्रवाल भस्म",
+        "मुक्ता भस्म",
+        "शङ्ख भस्म",
+        "शुक्ति भस्म"
+      ],
+      "therapeutic_uses": [
+        "All types of ज्वर (Fever)",
+        "ग्रहणी (Malabsorption syndrome)",
+        "गुल्म (Abdominal lump)",
+        "प्लीहा रोग (Splenic disease)",
+        "कामला (Jaundice)",
+        "पाण्डु (Anaemia)",
+        "शोथ (Inflammation)",
+        "विषमज्वर (Intermittent fever)",
+        "जीर्णज्वर (Chronic fever)",
+        "मेह (Excessive flow of urine)",
+        "अरुचि (Tastelessness)",
+        "कास (Cough)",
+        "श्वास (Dyspnoea/Asthma)",
+        "आमदोष (Products of impaired digestion and metabolism / consequences of Āma)",
+        "अतीसार (Diarrhoea)",
+        "मूत्रकृच्छ्र (Dysuria)"
+      ]
+    },
+    {
+      "id": "21:5",
+      "name": "प्रदरान्तक लौह",
+      "ghatak_dravya": [
+        "लौह भस्म",
+        "ताम्र भस्म",
+        "हरिताल भस्म",
+        "वङ्ग भस्म",
+        "अभ्र (अभ्रक) भस्म",
+        "वराटिका (कपर्दिका) भस्म",
+        "सुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "चित्रा (एरण्ड)",
+        "विडङ्ग",
+        "सैन्धव लवण",
+        "सामुद्र लवण",
+        "विड लवण",
+        "सौवर्चल लवण",
+        "औद्भिद लवण",
+        "चविका (चव्य)",
+        "पिप्पली",
+        "शङ्ख भस्म",
+        "वचा",
+        "हवुष (हपुष)",
+        "पाकल (कुष्ठ)",
+        "शटी",
+        "पाठा",
+        "देवदारु",
+        "एला (सूक्ष्मैला)",
+        "व्र्द्धदारक (वृद्धदारुक)"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "शूलरोग (Gastric ulcer/Duodenal ulcer/Colic)",
+        "पाण्डु (Anaemia)",
+        "प्रदर (Excessive vaginal discharge)",
+        "कुक्षिशूल (Pelvic pain)",
+        "कटि शूल (Lower backache)",
+        "योनिशूल (Pain in female genital tract)",
+        "अरुचि (Tastelessness)",
+        "श्वास (Dyspnoea/Asthma)",
+        "कास (Cough)",
+        "कार्श्य (Emaciation)",
+        "दौर्बल्य (Weakness)"
+      ]
+    },
+    {
+      "id": "21:6",
+      "name": "प्रदरारि लौह",
+      "ghatak_dravya": [
+        "वत्सक (कुटज)",
+        "समङ्गा (मञ्जिष्ठा)",
+        "शाल्मली",
+        "पाठा",
+        "बिल्व",
+        "मुस्ता",
+        "धातकी",
+        "अरुण (अतिविषा)",
+        "व्योमक (अभ्रक) भस्म",
+        "लौह भस्म"
+      ],
+      "therapeutic_uses": [
+        "प्रदर (Excessive vaginal discharge)",
+        "शूलरोग (Gastric ulcer/Duodenal ulcer/Colic)",
+        "कुक्षिशूल (Pelvic pain)",
+        "कटि शूल (Lower backache)",
+        "देहशूल (Bodyache)",
+        "दौर्बल्य (Weakness)",
+        "अग्निमान्द्य (Digestive impairment)",
+        "वैवर्ण्य (Discolouration)"
+      ]
+    },
+    {
+      "id": "21:7",
+      "name": "यकृदारि लौह",
+      "ghatak_dravya": [
+        "लौह - चूर्ण - भस्म",
+        "अभ्रक भस्म",
+        "ताम्र भस्म",
+        "लिम्पाकाङ्घ्रि (निम्बू)",
+        "मृगाजिन भस्म"
+      ],
+      "therapeutic_uses": [
+        "उदर (Diseases of abdomen / enlargement of abdomen)",
+        "गुल्म (Abdominal lump)",
+        "कामला (Jaundice)",
+        "यकृद roga",
+        "प्लीहा रोग (Splenic disease)",
+        "जीर्णज्वर (Chronic fever)",
+        "कास (Cough)",
+        "श्वास (Dyspnoea/Asthma)",
+        "हलीमक (Chronic obstructive Jaundice/Chlorosis/Advanced stage of Jaundice)",
+        "मन्दाग्नि (Impaired digestive fire)",
+        "दौर्बल्य (Weakness)"
+      ]
+    },
+    {
+      "id": "21:8",
+      "name": "रोहीतक लौह",
+      "ghatak_dravya": [
+        "रोहीतक",
+        "सुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "मुस्ता",
+        "चित्रक",
+        "विडङ्ग",
+        "अयं (लौह) भस्म"
+      ],
+      "therapeutic_uses": [
+        "प्लीहा रोग (Splenic disease)",
+        "यकृद roga",
+        "शोथ (Inflammation)"
+      ]
+    },
+    {
+      "id": "21:9",
+      "name": "विडङ्ग लौह",
+      "ghatak_dravya": [
+        "रस (पारद) - शुद्ध",
+        "गन्धक - शुद्ध",
+        "मरिच",
+        "जातीफल",
+        "लवङ्गक (लवङ्ग)",
+        "शुण्ठी",
+        "तङ्क (तङ्कण) -शुद्ध",
+        "कणा (पिप्पली)",
+        "ताल (हरिताल) - शुद्ध",
+        "लौह भस्म",
+        "विडङ्ग"
+      ],
+      "therapeutic_uses": [
+        "अग्निमान्द्य (Digestive impairment)",
+        "अरुचि (Tastelessness)",
+        "शूल (Colicky Pain)",
+        "विष ऊचिका (Gastro-enteritis with piercing pain)",
+        "अर्श (Haemorrhoids)",
+        "कृमि (Helminthiasis/Worm infestation)",
+        "शोथ (Inflammation)",
+        "ज्वर (Fever)",
+        "हिक्का (Hiccup)",
+        "श्वास (Dyspnoea/Asthma)",
+        "कास (Cough)"
+      ]
+    },
+    {
+      "id": "21:10",
+      "name": "विडङ्गादि लौह",
+      "ghatak_dravya": [
+        "विडङ्ग",
+        "मुस्ता",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "देवदारु",
+        "पिप्पली",
+        "पिप्पली मूल (पिप्पली)",
+        "चव्य",
+        "चित्रक",
+        "शुण्ठी",
+        "मरिच",
+        "आयश्चूर्ण (लौह) भस्म",
+        "गोमूत्र"
+      ],
+      "therapeutic_uses": [
+        "कामला (Jaundice)",
+        "पाण्डु (Anaemia)",
+        "शोथ (Inflammation)"
+      ]
+    },
+    {
+      "id": "21:11",
+      "name": "सप्तामृत लौह",
+      "ghatak_dravya": [
+        "मधुक (यष्टी)",
+        "अयोरज (लौह) भस्म"
+      ],
+      "therapeutic_uses": [
+        "छर्दि (Emesis)",
+        "शूल (Colicky Pain)",
+        "अम्लपित्त (Dyspepsia)",
+        "ज्वर (Fever)",
+        "मूत्रस ङ्ग (Obstruction in urinary tract)",
+        "तिमिर (early stage of Catract)",
+        "क्लम (Tiredness without exertion/Langour)",
+        "आनाह (Distension of abdomen due to obstruction to passage of urine and stools)",
+        "शोथ (Inflammation)"
+      ]
+    },
+    {
+      "id": "21:12",
+      "name": "सर्वज्वरहर लौह",
+      "ghatak_dravya": [
+        "चित्रक",
+        "हरीतकी",
+        "बिभीतक",
+        "आमलकी",
+        "सुण्ठी",
+        "मरिच",
+        "पिप्पली",
+        "विदङ्ग",
+        "मुस्तक (मुस्ता)",
+        "स्रेयसी (गज पिप्पली)",
+        "पिप्पलीमूल (पिप्पली)",
+        "उशीर",
+        "देवदारु",
+        "किराततिक्तक (किराततिक्त)",
+        "बाल (ह्रीवेर)",
+        "कटुका",
+        "कण्टकारिका (कण्टकारी)",
+        "शोभान्जन (शिग्रु)",
+        "मधुक (यष्टी)",
+        "वत्सक (कुटज)",
+        "लौह भस्म"
+      ],
+      "therapeutic_uses": [
+        "जीर्णज्वर (Chronic fever)",
+        "प्लीहा रोग (Splenic disease)",
+        "यकृद roga",
+        "हृदयाग्र वृध्हि (Ventricular Hypertrophy)",
+        "सर्व ज्वर (All types of fevers)"
+      ]
+    }
+  ],
+  "lang": "hi (Sanskrit in Devanagari, English in English)"
+}
