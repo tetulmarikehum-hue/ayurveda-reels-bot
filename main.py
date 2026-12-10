@@ -43,6 +43,8 @@ SKIP_DELIVERY = DRY_RUN or OFFLINE_DEMO
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 PLAY_STORE_URL = os.getenv("PLAY_STORE_URL", "https://play.google.com/store/apps/details?id=com.theayurveda.app")
+YOUTUBE_CHANNEL_URL = (os.getenv("YOUTUBE_CHANNEL_URL", "").strip() or "https://youtube.com/@ayur07verse")
+VIDEO_MODE = os.getenv("VIDEO_MODE", "both").strip().lower()  # both | highlight | full
 CUSTOM_TEXT = os.getenv("CUSTOM_TEXT", "").strip()
 
 VOICES = {
@@ -53,13 +55,9 @@ VOICES = {
 SR = 24000
 LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
 MAX_REEL_SECONDS = 58.0
-CTA_LINES = [
-    "ऐसे ही और आयुर्वेद सीखिए, हमारे आयुर्वेद ऐप में।",
-    "और भी शास्त्रीय बातें जानिए, हमारे आयुर्वेद ऐप में।",
-    "आयुर्वेद रोज़ थोड़ा थोड़ा सीखिए, हमारे ऐप में।",
-    "ऐसी और जानकारी के लिए, आयुर्वेद ऐप डाउनलोड कीजिए।",
-]
-BRAND = {"yog": "आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "आयुर्वेद ऐप  |  घरेलू सुझाव"}
+CTA_HIGHLIGHT = "इसकी पूरी और विस्तृत जानकारी वाला मुख्य वीडियो हमारे यूट्यूब चैनल और आयुर्वेद ऐप पर देखें।"
+CTA_FULL = "इसकी संपूर्ण जानकारी, नोट्स और ऐसे ही अन्य विषय हमारे यूट्यूब चैनल और आयुर्वेद ऐप पर उपलब्ध हैं। चैनल को सब्सक्राइब करें और ऐप डाउनलोड करें।"
+BRAND = {"yog": "YouTube & आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "YouTube & आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "YouTube & आयुर्वेद ऐप  |  घरेलू सुझाव"}
 EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿"}
 
 
@@ -304,7 +302,8 @@ def card_pictures(script: dict) -> dict:
     custom = script.get("card_art", {})
     pics = {}
     for k in script["cards"]:
-        key = custom.get(k) or CARD_ART.get(kind, {}).get(k) or art
+        base_k = re.sub(r"_\d+$", "", k)
+        key = custom.get(k) or custom.get(base_k) or CARD_ART.get(kind, {}).get(base_k) or art
         pics[k] = board_image(key)
     return pics
 
@@ -323,40 +322,92 @@ def send_to_telegram(video: Path, caption: str) -> None:
     print("Telegram par bhej diya.")
 
 
-# ---------------------------------------------------------------- one reel
-def make_reel(kind: str, item: dict, history: dict, seed: int) -> Path:
+# ---------------------------------------------------------------- full script builder + one reel
+def build_full_gyan_or_tips(item: dict) -> dict:
+    """Expand a gyan/tips script into an attractive, hooky multi-minute full informative class."""
+    s = dict(item)
+    base_lines = list(item["lines"])
+    cards = dict(item["cards"])
+    lines = list(base_lines)
+
+    # Add deep-dive walkthrough for every card after intro so every point is explained clearly
+    covered_cards = {c for _, _, c in base_lines if c}
+    extra_prompts = [
+        ("chhatra", "गुरुजी, इसे और विस्तार से उदाहरण के साथ समझाइए ताकि हमेशा याद रहे!"),
+        ("chhatri", "वाह! इसके मुख्य बिंदु एक बार फिर सरल भाषा में बताइए गुरुजी।"),
+    ]
+    turn = 0
+    for ckey, (ctitle, rows) in cards.items():
+        if ckey == "intro":
+            continue
+        who_q, q_txt = extra_prompts[turn % len(extra_prompts)]
+        turn += 1
+        lines.append((who_q, f"गुरुजी, {ctitle} के मुख्य बिंदु विस्तार से समझाइए?", ckey))
+        for r in rows:
+            clean_r = re.sub(r"[A-Za-z]+", "", str(r)).strip(" :;-•")
+            if clean_r:
+                lines.append(("vaid", f"ध्यान से सुनिए, {clean_r}।", ckey))
+
+    lines.append(("vaid", f"यही {item['title']} का पूरा सार है, इसे दैनिक जीवन और अध्ययन में ज़रूर याद रखें।", "intro"))
+    s["lines"] = lines
+    s["caption"] = f"{item['title']} — संपूर्ण विस्तृत जानकारी और मुख्य बिंदु।"
+    return s
+
+
+def _ensure_telegram_size(video_path: Path, max_mb: float = 48.0) -> None:
+    limit = int(max_mb * 1024 * 1024)
+    if not video_path.exists() or video_path.stat().st_size <= limit:
+        return
+    tmp = video_path.with_suffix(".compressed.mp4")
+    print(f"Compressing {video_path.name} ({video_path.stat().st_size / 1e6:.1f} MB) for Telegram...")
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error", "-i", str(video_path),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(tmp),
+    ], check=True)
+    tmp.replace(video_path)
+    print(f"Compressed size: {video_path.stat().st_size / 1e6:.1f} MB")
+
+
+def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_type: str) -> tuple[Path, dict]:
+    is_highlight = (variant_type == "highlight")
     if item.get("id") == "custom" or kind == "custom":
         script = item
     elif kind == "yog":
-        script = C_YOG.build(item, seed, set(history["recent_hooks"][-12:]))
+        if is_highlight:
+            script = C_YOG.build(item, seed, set(history["recent_hooks"][-12:]))
+        else:
+            script = C_YOG.build_full(item, seed, set(history["recent_hooks"][-12:]))
     else:
-        script = item
-    problems = (C_YOG.validate(script) if script["kind"] == "yog" else validate_script(script)) if script["id"] != "custom" else []
-    if problems:
-        raise SystemExit("Script me galti:\n" + "\n".join(problems))
+        script = item if is_highlight else build_full_gyan_or_tips(item)
+
+    if is_highlight and script["id"] != "custom":
+        problems = C_YOG.validate(script) if script["kind"] == "yog" else validate_script(script)
+        if problems:
+            raise SystemExit("Script me galti:\n" + "\n".join(problems))
+
     sid = script["id"]
-    print(f"== {sid}: {script['title']}  [{script['kind']}]")
+    print(f"== {sid}: {script['title']} [{script['kind']} | {variant_type.upper()}]")
     theme = themes.pick_theme(script, seed)
     th = themes.THEMES[theme]
     print(f"theme={theme}")
 
-    rng = random.Random(f"{sid}-{seed}")
-    cta = rng.choice(CTA_LINES)
+    cta = CTA_HIGHLIGHT if is_highlight else CTA_FULL
     lines = [{"who": w, "text": t, "card": c} for (w, t, c) in script["lines"]] + [{"who": "vaid", "text": cta, "card": "cta"}]
     for l in lines:
         print(f"  {l['who']:8s} [{l['card'] or '-':6s}] {l['text']}")
 
     WORK_DIR.mkdir(exist_ok=True)
     audio, timeline, duration, env = build_voice(lines)
-    if duration > MAX_REEL_SECONDS:
+    if is_highlight and duration > MAX_REEL_SECONDS:
         print(f"{duration:.1f}s lamba, thoda tez bol rahe hain...")
         audio, timeline, duration, env = build_voice(lines, rate_bump=12)
     form = script.get("form")
     mixed = audiomix.mix_reel(audio, SR, bgm=audiomix.pick_bgm(script["kind"], form, seed), sfx_events=sfx_plan(timeline, script["kind"]),
                               speech_env=env, env_fps=animator.FPS, seed=seed)
-    wav = WORK_DIR / "voice.wav"
+    wav = WORK_DIR / f"voice_{variant_type}.wav"
     write_wav(wav, mixed)
-    print(f"Audio ready: {duration:.1f}s")
+    print(f"Audio ready ({variant_type}): {duration:.1f}s")
 
     line_objs = [animator.LineT(who=l["who"], start=s, end=e, card=l.get("card", ""), phrases=plan_phrases(l["text"], s, e))
                  for (l, s, e) in timeline]
@@ -364,33 +415,58 @@ def make_reel(kind: str, item: dict, history: dict, seed: int) -> Path:
     card_imgs.setdefault("intro", V.make_card("आज का पाठ", [script["title"]]))
     pics = card_pictures(script)
     pics.setdefault("intro", board_image(script["board_art"]))
-    cta_card = V.make_card("आयुर्वेद ऐप", ["और भी आयुर्वेद सीखिए", "प्ले स्टोर से ऐप डाउनलोड करें"])
+    if is_highlight:
+        cta_card = V.make_card("YouTube & आयुर्वेद ऐप", ["पूरा वीडियो देखें", "YouTube चैनल व ऐप पर"])
+    else:
+        cta_card = V.make_card("YouTube & आयुर्वेद ऐप", ["संपूर्ण जानकारी व नोट्स", "YouTube चैनल सब्सक्राइब करें", "प्ले स्टोर से ऐप डाउनलोड करें"])
     fx = th.get("fx")
     scene = animator.Scene(
         lines=line_objs, envelope=env, duration=duration, background=theme_background(theme), herb=pics["intro"],
         title_layer=V.make_title(script["title"], script.get("subtitle", ""), ""),
         hook_layer=V.make_hook_banner(script["hook_text"], script.get("hook_tag") or "रुकिए! क्या आप जानते हैं?"),
         cards=card_imgs, cta_images=app_images() or [pics["intro"]], cta_card=cta_card, cta_start=timeline[-1][1],
-        brand=BRAND.get(script["kind"], "आयुर्वेद ऐप"), props=th.get("props"), card_pics=pics, fx=fx if fx and "dust" not in fx else None,
+        brand=BRAND.get(script["kind"], "YouTube & आयुर्वेद ऐप"), props=th.get("props"), card_pics=pics, fx=fx if fx and "dust" not in fx else None,
     )
-    out = WORK_DIR / f"reel_{sid}.mp4"
+    out = WORK_DIR / f"reel_{sid}_{variant_type}.mp4"
     t0 = time.time()
-    animator.render_video(scene, wav, out)
+    animator.render_video(scene, wav, out, crf=20 if is_highlight else 24)
+    if not is_highlight:
+        _ensure_telegram_size(out)
     print(f"Video ready: {out.name} ({duration:.1f}s, render {time.time() - t0:.0f}s)")
 
     tags = " ".join(script.get("hashtags", []))
+    badge = "🔥 HIGHLIGHT" if is_highlight else "🎬 FULL VIDEO (Complete Info)"
     note = "\n⚠️ रस/भस्म जैसे योग वैद्य की देखरेख में ही।" if script["kind"] == "yog" and (item.get("supervised")) else ""
-    caption = (f"{EMOJI.get(script['kind'], '🌿')} {script['title']}\n{script['caption']}\n\n📲 ऐप: {PLAY_STORE_URL}\n\n{tags}\n"
-               f"ℹ️ शैक्षिक जानकारी, चिकित्सकीय सलाह नहीं।{note}")
-    (WORK_DIR / f"reel_{sid}.txt").write_text(caption, encoding="utf-8")
+    caption = (
+        f"{badge} | {EMOJI.get(script['kind'], '🌿')} {script['title']}\n{script['caption']}\n\n"
+        f"📺 YouTube: {YOUTUBE_CHANNEL_URL}\n"
+        f"📲 ऐप: {PLAY_STORE_URL}\n\n{tags}\n"
+        f"ℹ️ शैक्षिक जानकारी, चिकित्सकीय सलाह नहीं।{note}"
+    )
+    (WORK_DIR / f"reel_{sid}_{variant_type}.txt").write_text(caption, encoding="utf-8")
+    return out, script
+
+
+def make_reel(kind: str, item: dict, history: dict, seed: int) -> list[Path]:
+    variants = ["highlight", "full"] if VIDEO_MODE == "both" else ([VIDEO_MODE] if VIDEO_MODE in ("highlight", "full") else ["highlight", "full"])
+    produced = []
+    last_script = None
+    for vtype in variants:
+        out, script = _render_variant(kind, item, history, seed, vtype)
+        cap = (WORK_DIR / f"reel_{script['id']}_{vtype}.txt").read_text(encoding="utf-8")
+        produced.append((out, cap))
+        last_script = script
+
     if not SKIP_DELIVERY:
-        send_to_telegram(out, caption)
-        history["made"] = (history["made"] + [{"id": sid, "kind": script["kind"], "utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}])[-400:]
-        history["recent_hooks"] = (history["recent_hooks"] + [script["hook_text"]])[-30:]
-        if script["kind"] in history["next_index"]:
-            history["next_index"][script["kind"]] += 1
+        for out, cap in produced:
+            send_to_telegram(out, cap)
+        sid = last_script["id"]
+        history["made"] = (history["made"] + [{"id": sid, "kind": last_script["kind"], "utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}])[-400:]
+        history["recent_hooks"] = (history["recent_hooks"] + [last_script["hook_text"]])[-30:]
+        if last_script["kind"] in history["next_index"]:
+            history["next_index"][last_script["kind"]] += 1
         save_history({k: v for k, v in history.items() if k != "_batch"})
-    return out
+    return [p for p, _ in produced]
 
 
 def main() -> None:
@@ -413,7 +489,7 @@ def main() -> None:
         else:
             kind, item = pick("rotate" if mode == "rotate" else "random" if mode in ("random", "next") else mode, cat, history, query if n == 0 else "", mode,
                               random.Random(seed))
-        outs.append(make_reel(kind, item, history, seed))
+        outs.extend(make_reel(kind, item, history, seed))
         history.setdefault("_batch", []).append(kind)
     print("Done:", ", ".join(o.name for o in outs))
 
