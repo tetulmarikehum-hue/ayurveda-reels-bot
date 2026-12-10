@@ -52,6 +52,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ inputs.send_telegram && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ inputs.send_telegram && secrets.TELEGRAM_CHAT_ID || '' }}
           PLAY_STORE_URL: ${{ vars.PLAY_STORE_URL }}
+          YOUTUBE_CHANNEL_URL: ${{ secrets.YOUTUBE_CHANNEL_URL }}
+          VIDEO_MODE: "both"
         run: python main.py
 
       - name: Upload reels (download from Actions > Artifacts)
