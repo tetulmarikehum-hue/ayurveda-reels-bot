@@ -1,0 +1,415 @@
+"""Ayurveda reels bot (manual run).  Gyan + tips + classical formulations (yog) as animated classroom reels.
+
+Usage (local or GitHub Actions):
+    python main.py [mode] [query]       mode = random | yog | gyan | tips | next
+    MODE=yog QUERY="अभयारिष्ट" COUNT=2 python main.py
+Env: DRY_RUN=1 (build only, no Telegram/history), OFFLINE_DEMO=1 (fake voice, no internet),
+     TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID (optional), PLAY_STORE_URL, CUSTOM_TEXT.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+import wave
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+import animator
+import audiomix
+import themes
+import visuals as V
+from characters import build_all as build_characters
+from content import gyan as C_GYAN, tips as C_TIPS, yog as C_YOG
+from textutil import normalize_for_tts, validate_script
+
+ROOT = Path(__file__).parent
+HISTORY_FILE = ROOT / "history.json"
+WORK_DIR = ROOT / "build"
+ASSETS = ROOT / "assets"
+
+DRY_RUN = os.getenv("DRY_RUN", "") == "1"
+OFFLINE_DEMO = os.getenv("OFFLINE_DEMO", "") == "1"
+SKIP_DELIVERY = DRY_RUN or OFFLINE_DEMO
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+PLAY_STORE_URL = os.getenv("PLAY_STORE_URL", "https://play.google.com/store/apps/details?id=com.theayurveda.app")
+CUSTOM_TEXT = os.getenv("CUSTOM_TEXT", "").strip()
+
+VOICES = {
+    "vaid": (os.getenv("TTS_VOICE_VAID", "hi-IN-MadhurNeural"), os.getenv("TTS_RATE_VAID", "-3%"), "-2Hz"),
+    "chhatra": (os.getenv("TTS_VOICE_CHHATRA", "hi-IN-MadhurNeural"), "+8%", "+32Hz"),
+    "chhatri": (os.getenv("TTS_VOICE_CHHATRI", "hi-IN-SwaraNeural"), "+6%", "+0Hz"),
+}
+SR = 24000
+LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
+MAX_REEL_SECONDS = 58.0
+CTA_LINES = [
+    "ऐसे ही और आयुर्वेद सीखिए, हमारे आयुर्वेद ऐप में।",
+    "और भी शास्त्रीय बातें जानिए, हमारे आयुर्वेद ऐप में।",
+    "आयुर्वेद रोज़ थोड़ा थोड़ा सीखिए, हमारे ऐप में।",
+    "ऐसी और जानकारी के लिए, आयुर्वेद ऐप डाउनलोड कीजिए।",
+]
+BRAND = {"yog": "आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "आयुर्वेद ऐप  |  घरेलू सुझाव"}
+EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿"}
+
+
+# ---------------------------------------------------------------- data / history
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def load_history() -> dict:
+    h = load_json(HISTORY_FILE, {})
+    h.setdefault("made", [])
+    h.setdefault("recent_hooks", [])
+    h.setdefault("next_index", {"yog": 0, "gyan": 0, "tips": 0})
+    return h
+
+
+def save_history(h: dict) -> None:
+    HISTORY_FILE.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def catalogue():
+    yogs = C_YOG.usable(C_YOG.load())
+    return {"yog": yogs, "gyan": C_GYAN.SCRIPTS, "tips": C_TIPS.SCRIPTS}
+
+
+def item_id(kind: str, item: dict) -> str:
+    return "yog_" + item["id"].replace(":", "_") if kind == "yog" else item["id"]
+
+
+def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random.Random):
+    """Return (kind, item). Avoids repeats until everything of that kind was used once."""
+    q = query.strip()
+    if q:
+        hits = []
+        for k in ([kind] if kind in cat else list(cat)):
+            for it in cat[k]:
+                iid = item_id(k, it)
+                name = it["_name"] if k == "yog" else it["title"]
+                if q == iid or q == it.get("id") or (q in name):
+                    hits.append((k, it))
+        if not hits:
+            raise SystemExit(f"'{q}' ke liye koi gyan/tips/yog nahi mila.")
+        return hits[0]
+    if kind == "random":
+        kind = rng.choices(["yog", "gyan", "tips"], weights=[5, 2, 3])[0]
+    items = cat[kind]
+    done = [m["id"] for m in history["made"] if m.get("kind") == kind]
+    if mode == "next":
+        i = history["next_index"].get(kind, 0) % len(items)
+        return kind, items[i]
+    fresh = [it for it in items if item_id(kind, it) not in done]
+    if not fresh:
+        fresh = [it for it in items if item_id(kind, it) not in done[-max(1, len(items) // 2):]] or items
+    return kind, rng.choice(fresh)
+
+
+def custom_script(raw: str) -> dict:
+    lines = []
+    for ln in raw.splitlines():
+        m = re.match(r"^\s*(vaid|chhatra|chhatri)\s*[:|]\s*(.+)$", ln.strip(), re.I)
+        if m:
+            lines.append((m.group(1).lower(), m.group(2).strip(), "intro"))
+    if len(lines) < 2:
+        raise SystemExit("CUSTOM_TEXT format: har line 'vaid: ...' / 'chhatra: ...' / 'chhatri: ...'")
+    first = lines[0][1]
+    return {"id": "custom", "kind": "gyan", "title": "आयुर्वेद ज्ञान", "subtitle": "आज का पाठ", "hook_text": first[:60],
+            "hook_tag": "रुकिए!", "board_art": "herbs_general", "cards": {"intro": ("आज का पाठ", ["आयुर्वेद ज्ञान"])},
+            "lines": lines, "caption": first, "hashtags": ["#आयुर्वेद"]}
+
+
+# ---------------------------------------------------------------- audio
+def probe_duration(path: Path) -> float:
+    res = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1",
+                          str(path)], capture_output=True, text=True, check=True)
+    return float(res.stdout.strip())
+
+
+def decode_pcm(path: Path) -> np.ndarray:
+    res = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True)
+    return np.frombuffer(res.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+async def _speak(text: str, path: Path, voice: str, rate: str, pitch: str) -> None:
+    import edge_tts
+    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
+
+
+def fake_speech(text: str, who: str) -> np.ndarray:
+    n_syll = max(3, len(text.replace(" ", "")) // 2)
+    dur_s = 0.17
+    out = []
+    rnd = np.random.default_rng(len(text))
+    base = {"vaid": 140, "chhatra": 210, "chhatri": 250}[who]
+    for _ in range(n_syll):
+        t = np.arange(int(SR * dur_s)) / SR
+        env = np.sin(np.pi * t / dur_s) ** 2 * rnd.uniform(0.35, 0.9)
+        out.append(0.5 * env * np.sin(2 * np.pi * base * rnd.uniform(0.9, 1.2) * t))
+        if rnd.random() < 0.15:
+            out.append(np.zeros(int(SR * 0.12)))
+    return np.concatenate(out).astype(np.float32)
+
+
+def speak_line(text: str, who: str, path: Path, rate_bump: int = 0) -> np.ndarray:
+    text = normalize_for_tts(text)
+    if OFFLINE_DEMO:
+        return fake_speech(text, who)
+    voice, rate, pitch = VOICES[who]
+    m = re.match(r"^([+-]?\d+)%$", rate)
+    rate_val = (int(m.group(1)) if m else 0) + rate_bump
+    for retry in range(4):
+        try:
+            asyncio.run(_speak(text, path, voice, f"{rate_val:+d}%", pitch))
+            if path.exists() and path.stat().st_size > 1000:
+                return decode_pcm(path)
+        except Exception as exc:  # noqa: BLE001
+            print(f"edge-tts error (try {retry + 1}): {exc}")
+            time.sleep(3)
+    raise RuntimeError("edge-tts could not produce audio (pip install edge-tts, internet chahiye)")
+
+
+def build_voice(lines: list[dict], rate_bump: int = 0):
+    segs = [speak_line(l["text"], l["who"], WORK_DIR / f"line_{i}.mp3", rate_bump) for i, l in enumerate(lines)]
+    chunks, timeline = [np.zeros(int(SR * LEAD_IN), dtype=np.float32)], []
+    total = int(SR * LEAD_IN)
+    for i, (l, seg) in enumerate(zip(lines, segs)):
+        start = total / SR
+        chunks.append(seg)
+        total += len(seg)
+        timeline.append((l, start, total / SR))
+        gap = np.zeros(int(SR * (TAIL if i == len(lines) - 1 else GAP)), dtype=np.float32)
+        chunks.append(gap)
+        total += len(gap)
+    audio = np.concatenate(chunks)
+    audio = audio / (float(np.abs(audio).max()) or 1.0) * 0.92
+    duration = len(audio) / SR
+    win = SR // animator.FPS
+    n = int(math.ceil(duration * animator.FPS))
+    rms = np.array([np.sqrt(np.mean(audio[i * win:(i + 1) * win] ** 2)) if i * win < len(audio) else 0.0 for i in range(n)])
+    speech = rms[rms > 0.02]
+    ref = float(np.percentile(speech, 90)) if len(speech) else 1.0
+    env = np.clip(rms / max(ref, 1e-4), 0, 1)
+    env = np.convolve(env, np.array([0.25, 0.5, 0.25]), mode="same")
+    return audio, timeline, duration, env
+
+
+def write_wav(path: Path, audio: np.ndarray) -> None:
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def sfx_plan(timeline, kind: str):
+    ev = [(0.05, "whoosh", 0.45), (0.35, "ding", 0.4)]
+    last_card = None
+    for i, (l, start, _end) in enumerate(timeline):
+        c = l.get("card") or ""
+        if i == len(timeline) - 1:
+            ev.append((start - 0.1, "chime", 0.5))
+        elif c and c != last_card and i > 0:
+            ev.append((start - 0.05, "swipe", 0.35))
+            ev.append((start + 0.25, "pop", 0.25))
+        if c:
+            last_card = c
+        if l["who"] == "chhatri" and i > 0:
+            ev.append((start + 0.02, "sparkle", 0.25))
+    return ev
+
+
+# ---------------------------------------------------------------- phrases for captions
+FUNCTION_WORDS = {"में", "को", "से", "के", "की", "का", "ने", "पर", "है", "हैं", "हो", "भी", "ही", "तो", "या"}
+
+
+def split_into_phrases(text: str, max_words: int = 4) -> list[str]:
+    phrases = []
+    for part in re.split(r"(?<=[।?!,])\s+", text):
+        words = part.strip(" ।?!,").split()
+        if not words:
+            continue
+        k = math.ceil(len(words) / max_words)
+        size = math.ceil(len(words) / k)
+        chunks = [words[i:i + size] for i in range(0, len(words), size)]
+        for a, b in zip(chunks, chunks[1:]):
+            while len(b) > 1 and b[0] in FUNCTION_WORDS:
+                a.append(b.pop(0))
+        phrases.extend(" ".join(c) for c in chunks if c)
+    return phrases
+
+
+def plan_phrases(text: str, start: float, end: float):
+    phrases = split_into_phrases(text)
+    if not phrases:
+        return []
+    end = max(end - 0.03, start + 0.3)
+    weights = [max(len(p.replace(" ", "")), 1) for p in phrases]
+    total, t, plan = sum(weights), start, []
+    for p, w in zip(phrases, weights):
+        span = (end - start) * w / total
+        plan.append((t, t + span, p))
+        t += span
+    return plan
+
+
+# ---------------------------------------------------------------- images
+def board_image(key: str) -> Image.Image:
+    p = ASSETS / "board" / f"{key}.png"
+    if p.exists():
+        return Image.open(p).convert("RGBA")
+    return V.procedural_herb(key, 0)
+
+
+def theme_background(name: str) -> Image.Image:
+    p = ASSETS / "backgrounds" / themes.THEMES[name]["bg"]
+    return Image.open(p).convert("RGB") if p.exists() else V.procedural_background()
+
+
+def app_images() -> list[Image.Image]:
+    out = []
+    for i in range(1, 6):
+        p = ASSETS / "app" / f"{i}.png"
+        if p.exists():
+            out.append(Image.open(p).convert("RGBA"))
+    return out
+
+
+CARD_ART = {"yog": {"ing": "herbs_general", "uses": "kalpana", "safe": "warning"}}
+
+
+def card_pictures(script: dict) -> dict:
+    kind, art = script["kind"], script["board_art"]
+    custom = script.get("card_art", {})
+    pics = {}
+    for k in script["cards"]:
+        key = custom.get(k) or CARD_ART.get(kind, {}).get(k) or art
+        pics[k] = board_image(key)
+    return pics
+
+
+# ---------------------------------------------------------------- telegram
+def send_to_telegram(video: Path, caption: str) -> None:
+    import requests
+    if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
+        print("Telegram token/chat id nahi mila, delivery skip (video artifact me milega).")
+        return
+    with open(video, "rb") as vf:
+        r = requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo",
+                          data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption[:1024], "supports_streaming": True,
+                                "width": V.W, "height": V.H}, files={"video": vf}, timeout=300)
+    r.raise_for_status()
+    print("Telegram par bhej diya.")
+
+
+# ---------------------------------------------------------------- one reel
+def make_reel(kind: str, item: dict, history: dict, seed: int) -> Path:
+    if item.get("id") == "custom" or kind == "custom":
+        script = item
+    elif kind == "yog":
+        script = C_YOG.build(item, seed, set(history["recent_hooks"][-12:]))
+    else:
+        script = item
+    problems = (C_YOG.validate(script) if script["kind"] == "yog" else validate_script(script)) if script["id"] != "custom" else []
+    if problems:
+        raise SystemExit("Script me galti:\n" + "\n".join(problems))
+    sid = script["id"]
+    print(f"== {sid}: {script['title']}  [{script['kind']}]")
+    theme = themes.pick_theme(script, seed)
+    th = themes.THEMES[theme]
+    print(f"theme={theme}")
+
+    rng = random.Random(f"{sid}-{seed}")
+    cta = rng.choice(CTA_LINES)
+    lines = [{"who": w, "text": t, "card": c} for (w, t, c) in script["lines"]] + [{"who": "vaid", "text": cta, "card": "cta"}]
+    for l in lines:
+        print(f"  {l['who']:8s} [{l['card'] or '-':6s}] {l['text']}")
+
+    WORK_DIR.mkdir(exist_ok=True)
+    audio, timeline, duration, env = build_voice(lines)
+    if duration > MAX_REEL_SECONDS:
+        print(f"{duration:.1f}s lamba, thoda tez bol rahe hain...")
+        audio, timeline, duration, env = build_voice(lines, rate_bump=12)
+    form = script.get("form")
+    mixed = audiomix.mix_reel(audio, SR, bgm=audiomix.pick_bgm(script["kind"], form, seed), sfx_events=sfx_plan(timeline, script["kind"]),
+                              speech_env=env, env_fps=animator.FPS, seed=seed)
+    wav = WORK_DIR / "voice.wav"
+    write_wav(wav, mixed)
+    print(f"Audio ready: {duration:.1f}s")
+
+    line_objs = [animator.LineT(who=l["who"], start=s, end=e, card=l.get("card", ""), phrases=plan_phrases(l["text"], s, e))
+                 for (l, s, e) in timeline]
+    card_imgs = {k: V.make_card(t, rows) for k, (t, rows) in script["cards"].items()}
+    card_imgs.setdefault("intro", V.make_card("आज का पाठ", [script["title"]]))
+    pics = card_pictures(script)
+    pics.setdefault("intro", board_image(script["board_art"]))
+    cta_card = V.make_card("आयुर्वेद ऐप", ["और भी आयुर्वेद सीखिए", "प्ले स्टोर से ऐप डाउनलोड करें"])
+    fx = th.get("fx")
+    scene = animator.Scene(
+        lines=line_objs, envelope=env, duration=duration, background=theme_background(theme), herb=pics["intro"],
+        title_layer=V.make_title(script["title"], script.get("subtitle", ""), ""),
+        hook_layer=V.make_hook_banner(script["hook_text"], script.get("hook_tag") or "रुकिए! क्या आप जानते हैं?"),
+        cards=card_imgs, cta_images=app_images() or [pics["intro"]], cta_card=cta_card, cta_start=timeline[-1][1],
+        brand=BRAND.get(script["kind"], "आयुर्वेद ऐप"), props=th.get("props"), card_pics=pics, fx=fx if fx and "dust" not in fx else None,
+    )
+    out = WORK_DIR / f"reel_{sid}.mp4"
+    t0 = time.time()
+    animator.render_video(scene, wav, out)
+    print(f"Video ready: {out.name} ({duration:.1f}s, render {time.time() - t0:.0f}s)")
+
+    tags = " ".join(script.get("hashtags", []))
+    note = "\n⚠️ रस/भस्म जैसे योग वैद्य की देखरेख में ही।" if script["kind"] == "yog" and (item.get("supervised")) else ""
+    caption = (f"{EMOJI.get(script['kind'], '🌿')} {script['title']}\n{script['caption']}\n\n📲 ऐप: {PLAY_STORE_URL}\n\n{tags}\n"
+               f"ℹ️ शैक्षिक जानकारी, चिकित्सकीय सलाह नहीं।{note}")
+    (WORK_DIR / f"reel_{sid}.txt").write_text(caption, encoding="utf-8")
+    if not SKIP_DELIVERY:
+        send_to_telegram(out, caption)
+        history["made"] = (history["made"] + [{"id": sid, "kind": script["kind"], "utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}])[-400:]
+        history["recent_hooks"] = (history["recent_hooks"] + [script["hook_text"]])[-30:]
+        if script["kind"] in history["next_index"]:
+            history["next_index"][script["kind"]] += 1
+        save_history(history)
+    return out
+
+
+def main() -> None:
+    args = [a for a in sys.argv[1:] if a]
+    mode = (args[0] if args else os.getenv("MODE", "random")).strip().lower() or "random"
+    query = (args[1] if len(args) > 1 else os.getenv("QUERY", "")).strip()
+    count = max(1, min(int(os.getenv("COUNT", "1") or 1), 5))
+    if mode not in ("random", "yog", "gyan", "tips", "next"):
+        query, mode = mode, "random"  # a bare name/number
+    if not (ASSETS / "characters" / "vaid_head.png").exists():
+        print("Character sprites missing, generating...")
+        build_characters(ASSETS / "characters")
+    history = load_history()
+    cat = catalogue()
+    outs = []
+    for n in range(count):
+        seed = int(time.time()) % 100000 + n * 7
+        if CUSTOM_TEXT and not query and mode == "random":
+            kind, item = "custom", custom_script(CUSTOM_TEXT)
+        else:
+            kind, item = pick("random" if mode in ("random", "next") else mode, cat, history, query if n == 0 else "", mode,
+                              random.Random(seed))
+        outs.append(make_reel(kind, item, history, seed))
+    print("Done:", ", ".join(o.name for o in outs))
+
+
+if __name__ == "__main__":
+    main()
