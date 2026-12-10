@@ -5,7 +5,7 @@ Teen tarah ki reels:
 
 | mode | kya banta hai | scripts |
 |---|---|---|
-| `yog` | Ayurvedic Formulary ke classical yog (asava, churna, vati, ghrita, taila, rasa, bhasma…) | 434 yog, har run me alag hook |
+| `yog` | Ayurvedic Formulary ke classical yog (asava, churna, vati, ghrita, taila, rasa, bhasma…) | 427 yog, har run me alag hook |
 | `gyan` | Ayurveda ka general gyan (tridosha, agni, ojas, dinacharya…) | 36 hand-written |
 | `tips` | Ghar ke aayurvedic tips (ushapana, chhaachh, triphala…) | 36 hand-written |
 
@@ -56,5 +56,5 @@ tools/make_audio.py    BGM/SFX dobara banata hai
 
 ## Naya content jodna
 - `content/gyan.py` / `content/tips.py` me dict add karo (schema `textutil.py` ke docstring me), phir `python -m content.gyan` se validate.
-- Yog ka text badalna ho to `FORM_INFO` / `REACT*` lists `content/yog.py` me hain; `python -m content.yog` sab 434 ko validate karta hai.
+- Yog ka text badalna ho to `FORM_INFO` / `REACT*` lists `content/yog.py` me hain; `python -m content.yog` sab 427 ko validate karta hai.
 - Naya board picture: `tools/assets_board.py` me SPEC add karo, `BOARD_ART_KEYS` me key daalo.
