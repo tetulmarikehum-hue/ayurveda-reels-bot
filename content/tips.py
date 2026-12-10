@@ -521,3 +521,7 @@ SCRIPTS = [
 if __name__ == "__main__":
     import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
     from textutil import check_module; sys.exit(1 if check_module(SCRIPTS, "tips") else 0)
+
+# Keep only high-weightage classical Ayurvedic Dinacharya / Pathya tips
+_EXCLUDED_TIPS = {"tips_030"}  # सोने से पहले फ़ोन नहीं (non-classical)
+SCRIPTS = [s for s in SCRIPTS if s["id"] not in _EXCLUDED_TIPS]

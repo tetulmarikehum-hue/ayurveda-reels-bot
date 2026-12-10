@@ -296,3 +296,105 @@ if __name__ == "__main__":
                 if bad <= 25:
                     print("\n".join(errs))
     print(f"{len(recs)} usable of 443; {bad} problem scripts over {len(recs) * 3}; patterns {pat}")
+
+
+def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict:
+    """Complete, attractive, hooky multi-minute script covering ALL ingredients & uses of a yog."""
+    rng = random.Random(f"{rec['id']}-full-{seed}")
+    f = FORM_INFO[rec["form"]]
+    name, form_hi = rec["_name"], rec["form_hi"]
+    uses = safe_uses(rec)
+    ings = [i for i in rec["ingredients"] if _DEVA.match(i["name"])]
+    herbs = [friendly_ing(i["name"]) for i in ings]
+    pats = _patterns(rec, uses)
+    fresh = [p for p in pats if not avoid_hooks or p[2] not in avoid_hooks]
+    pid, hook_q, hook_banner = rng.choice(fresh or pats)
+
+    cards: dict[str, tuple[str, list[str]]] = {}
+    intro_rows = [name, f"रूप: {form_hi}", "स्रोत: आयुर्वेदिक फार्मूलरी"]
+    if rec.get("special"):
+        intro_rows.append("विशेष: " + ", ".join(str(x) for x in rec["special"][:2]))
+    cards["intro"] = (form_hi[:18], intro_rows[:4])
+    cards["form"] = (f[1], f[2])
+
+    lines: list[tuple[str, str, str]] = [
+        ("chhatra", hook_q, "intro"),
+        ("vaid", f"बहुत बढ़िया सवाल! आज हम {name} की संपूर्ण शास्त्रीय जानकारी समझेंगे।", "intro"),
+        ("vaid", f"यह {form_hi} वर्ग का प्रसिद्ध आयुर्वेदिक योग है।", "intro"),
+        ("vaid", f[0], "form"),
+    ]
+
+    # ALL Ingredients grouped cleanly (up to 10 herbs per card, spoken in groups of 4-5)
+    if herbs:
+        lines.append(("chhatri", "गुरुजी, इसमें कौन-कौन से मुख्य घटक पड़ते हैं?", "ing"))
+        total_n = len(ings)
+        if total_n >= 4:
+            lines.append(("vaid", f"सुनिए, इसमें कुल {num_words(total_n)} घटक द्रव्य बताए गए हैं।", "ing"))
+        for idx in range(0, len(herbs), 8):
+            chunk = herbs[idx: idx + 8]
+            part = (idx // 8) + 1
+            ckey = "ing" if part == 1 else f"ing_{part}"
+            ctitle = "मुख्य घटक" if part == 1 else f"मुख्य घटक ({part})"
+            cards[ckey] = (ctitle, _rows_join(chunk, limit=4, width=36) or ["घटक ग्रंथ में देखें"])
+            for j in range(0, len(chunk), 3):
+                sub = chunk[j: j + 3]
+                if len(sub) == 1:
+                    lines.append(("vaid", f"इसमें {sub[0]} भी प्रमुख घटक है।", ckey))
+                else:
+                    lines.append(("vaid", f"इसमें {', '.join(sub[:-1])} और {sub[-1]} पड़ते हैं।", ckey))
+            if idx + 8 < len(herbs):
+                lines.append(("chhatra", "वाह गुरुजी, और कौन से द्रव्य मिलाए जाते हैं?", ckey))
+    else:
+        cards["ing"] = ("मुख्य घटक", ["घटक ग्रंथ में देखें"])
+        lines.append(("vaid", "इसके सभी घटक ग्रंथ में विस्तार से लिखे गए हैं।", "ing"))
+
+    # ALL Classical Uses grouped cleanly (4 per card)
+    lines.append(("chhatra", rng.choice(ASK_USE), "uses"))
+    ext = " में बाहरी रूप से" if rec["form"] in ("taila", "lepa", "netra") else " में"
+    if uses:
+        for idx in range(0, len(uses), 3):
+            chunk = uses[idx: idx + 3]
+            part = (idx // 4) + 1
+            ckey = "uses" if part == 1 else f"uses_{part}"
+            ctitle = "ग्रंथों में उपयोग" if part == 1 else f"ग्रंथों में उपयोग ({part})"
+            cards[ckey] = (ctitle, [u[:38] for u in chunk])
+            if len(chunk) == 1:
+                lines.append(("vaid", f"ग्रंथों में इसे {chunk[0]} जैसी स्थिति{ext} बताया गया है।", ckey))
+            else:
+                lines.append(("vaid", f"ग्रंथों में इसे {', '.join(chunk[:-1])} और {chunk[-1]}{ext} उपयोगी बताया गया है।", ckey))
+        if len(uses) > 4:
+            lines.append(("chhatri", "अरे वाह! इसके उपयोग तो बहुत व्यापक हैं!", "uses"))
+    else:
+        cards["uses"] = ("ग्रंथों में उपयोग", ["सूची वैद्य परखते हैं"])
+        lines.append(("vaid", "इसके प्रयोग की सूची लंबी है, और उसे वैद्य ही परखकर तय करते हैं।", "uses"))
+
+    # Safety & Supervision
+    lines.append(("chhatri", rng.choice(REACT2), "safe"))
+    if rec.get("supervised"):
+        safe_txt = "नहीं! ऐसे योग में शुद्धि और विशेष विधि लगती है। इसे घर पर कभी न बनाएँ, केवल वैद्य की देखरेख में लें।"
+        safe_rows = ["घर पर कभी न बनाएँ", "विशेष शुद्धि ज़रूरी", "केवल वैद्य की देखरेख में"]
+    elif rec.get("external_only") or rec["form"] in ("lepa", "netra"):
+        safe_txt = "नहीं! यह बाहरी प्रयोग का योग है, और विधि सावधानी माँगती है। वैद्य की सलाह से ही लगाएँ।"
+        safe_rows = ["केवल बाहरी प्रयोग", "खाने के लिए नहीं", "वैद्य की सलाह से ही"]
+    else:
+        safe_txt = "नहीं! मात्रा, अनुपान और अवधि व्यक्ति की प्रकृति पर निर्भर करती है। इसलिए वैद्य की सलाह से ही लें।"
+        safe_rows = ["मात्रा व अनुपान महत्वपूर्ण", "अपने आप न शुरू करें", "वैद्य की सलाह ज़रूरी"]
+    cards["safe"] = ("सावधानी", safe_rows)
+    lines.append(("vaid", safe_txt, "safe"))
+    lines.append(("vaid", f"यही है {name} का पूरा शास्त्रीय परिचय, इसे अच्छे से याद रखिए।", "intro"))
+
+    return {
+        "id": "yog_" + rec["id"].replace(":", "_"),
+        "kind": "yog",
+        "form": rec["form"],
+        "title": name,
+        "subtitle": form_hi[:34],
+        "hook_text": hook_banner,
+        "hook_tag": rng.choice(TAGS),
+        "board_art": "form_" + rec["form"],
+        "cards": cards,
+        "lines": lines,
+        "hook_id": pid,
+        "caption": f"{name} ({form_hi}) की संपूर्ण शास्त्रीय जानकारी — सभी घटक, निर्माण विधि, उपयोग और सावधानियाँ।",
+        "hashtags": ["#आयुर्वेद", "#आयुर्वेदिकऔषधि", f[5], "#आयुर्वेदज्ञान"],
+    }
