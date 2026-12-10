@@ -125,7 +125,7 @@ def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random
 
 def custom_script(raw: str) -> dict:
     lines = []
-    for ln in raw.splitlines():
+    for ln in re.split(r"\n|\|\|", raw):
         m = re.match(r"^\s*(vaid|chhatra|chhatri)\s*[:|]\s*(.+)$", ln.strip(), re.I)
         if m:
             lines.append((m.group(1).lower(), m.group(2).strip(), "intro"))
