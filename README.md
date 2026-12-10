@@ -9,12 +9,12 @@ Teen tarah ki reels:
 | `gyan` | Ayurveda ka general gyan (tridosha, agni, ojas, dinacharya…) | 36 hand-written |
 | `tips` | Ghar ke aayurvedic tips (ushapana, chhaachh, triphala…) | 36 hand-written |
 
-Koi cron/auto-run **nahi** hai. Aap khud chalate ho.
+Koi cron/auto-run **nahi** hai. Aap khud chalate ho. Default `rotate` me har run **ek reel** banata hai, baari baari se **yog → gyan → tips → yog…** (history.json yaad rakhta hai ki pichli kaun si thi).
 
 ## GitHub se chalana
 1. Repo me **Settings → Secrets and variables → Actions** me (optional) `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` daalo. Variable `PLAY_STORE_URL` bhi chaho to.
 2. **Actions → "Ayurveda Reel (manual)" → Run workflow**.
-   - `mode`: random / yog / gyan / tips / next
+   - `mode`: rotate (default) / yog / gyan / tips / random / next
    - `query`: khali chhodo (auto, repeat nahi hoga) ya naam/id likho: `अभयारिष्ट`, `च्यवनप्राश`, `yog_1_1`, `gyan_005`
    - `count`: ek baar me 1-5 reels
 3. Video **Artifacts → reels** se download karo (mp4 + caption .txt). Telegram token ho to wahan bhi aa jayegi.

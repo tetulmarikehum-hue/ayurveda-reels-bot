@@ -1,7 +1,7 @@
 """Ayurveda reels bot (manual run).  Gyan + tips + classical formulations (yog) as animated classroom reels.
 
 Usage (local or GitHub Actions):
-    python main.py [mode] [query]       mode = random | yog | gyan | tips | next
+    python main.py [mode] [query]       mode = rotate (default: yog→gyan→tips) | random | yog | gyan | tips | next
     MODE=yog QUERY="अभयारिष्ट" COUNT=2 python main.py
 Env: DRY_RUN=1 (build only, no Telegram/history), OFFLINE_DEMO=1 (fake voice, no internet),
      TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID (optional), PLAY_STORE_URL, CUSTOM_TEXT.
@@ -106,7 +106,13 @@ def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random
         if not hits:
             raise SystemExit(f"'{q}' ke liye koi gyan/tips/yog nahi mila.")
         return hits[0]
-    if kind == "random":
+    if kind == "rotate":
+        order = ["yog", "gyan", "tips"]
+        last = history["made"][-1]["kind"] if history["made"] else None
+        kind = order[(order.index(last) + 1) % 3] if last in order else "yog"
+        if len(history.get("_batch", [])):  # count>1 in one run: keep rotating
+            kind = order[(order.index(history["_batch"][-1]) + 1) % 3]
+    elif kind == "random":
         kind = rng.choices(["yog", "gyan", "tips"], weights=[5, 2, 3])[0]
     items = cat[kind]
     done = [m["id"] for m in history["made"] if m.get("kind") == kind]
@@ -383,17 +389,17 @@ def make_reel(kind: str, item: dict, history: dict, seed: int) -> Path:
         history["recent_hooks"] = (history["recent_hooks"] + [script["hook_text"]])[-30:]
         if script["kind"] in history["next_index"]:
             history["next_index"][script["kind"]] += 1
-        save_history(history)
+        save_history({k: v for k, v in history.items() if k != "_batch"})
     return out
 
 
 def main() -> None:
     args = [a for a in sys.argv[1:] if a]
-    mode = (args[0] if args else os.getenv("MODE", "random")).strip().lower() or "random"
+    mode = (args[0] if args else os.getenv("MODE", "rotate")).strip().lower() or "rotate"
     query = (args[1] if len(args) > 1 else os.getenv("QUERY", "")).strip()
     count = max(1, min(int(os.getenv("COUNT", "1") or 1), 5))
-    if mode not in ("random", "yog", "gyan", "tips", "next"):
-        query, mode = mode, "random"  # a bare name/number
+    if mode not in ("rotate", "random", "yog", "gyan", "tips", "next"):
+        query, mode = mode, "rotate"  # a bare name/number
     if not (ASSETS / "characters" / "vaid_head.png").exists():
         print("Character sprites missing, generating...")
         build_characters(ASSETS / "characters")
@@ -402,12 +408,13 @@ def main() -> None:
     outs = []
     for n in range(count):
         seed = int(time.time()) % 100000 + n * 7
-        if CUSTOM_TEXT and not query and mode == "random":
+        if CUSTOM_TEXT and not query and mode == "rotate":
             kind, item = "custom", custom_script(CUSTOM_TEXT)
         else:
-            kind, item = pick("random" if mode in ("random", "next") else mode, cat, history, query if n == 0 else "", mode,
+            kind, item = pick("rotate" if mode == "rotate" else "random" if mode in ("random", "next") else mode, cat, history, query if n == 0 else "", mode,
                               random.Random(seed))
         outs.append(make_reel(kind, item, history, seed))
+        history.setdefault("_batch", []).append(kind)
     print("Done:", ", ".join(o.name for o in outs))
 
 
