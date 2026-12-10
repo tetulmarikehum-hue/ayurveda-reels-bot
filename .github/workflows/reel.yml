@@ -15,6 +15,10 @@ on:
       count:
         description: "Ek baar me kitni reels (1-5)"
         default: "1"
+      custom_text:
+        description: "Optional: Custom script (chhatra: ... || vaid: ...)"
+        required: false
+        default: ""
       send_telegram:
         description: "Telegram par bhejna hai?"
         default: true
@@ -48,6 +52,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           QUERY: ${{ inputs.query }}
+          CUSTOM_TEXT: ${{ inputs.custom_text }}
           COUNT: ${{ inputs.count }}
           TELEGRAM_BOT_TOKEN: ${{ inputs.send_telegram && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ inputs.send_telegram && secrets.TELEGRAM_CHAT_ID || '' }}
