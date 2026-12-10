@@ -40,10 +40,15 @@ USE_FRIENDLY = {
     "शूल": "दर्द", "शोथ": "सूजन", "शोफ": "सूजन", "वातरोग": "वात के विकार", "दौर्बल्य": "कमज़ोरी", "अतीसार": "दस्त", "छर्दि": "उलटी",
     "कार्श्य": "दुबलापन", "अजीर्ण": "अपच", "हिक्का": "हिचकी", "नेत्ररोग": "आँखों के विकार", "अश्मरी": "पथरी", "कण्डू": "खुजली",
     "दाह": "जलन", "व्रण": "घाव", "अरुचि": "भोजन में अरुचि", "अम्लपित्त": "अम्लपित्त", "ग्रहणी": "ग्रहणी", "कृमि": "पेट के कृमि",
+    "भगन्दर": "भगंदर", "शिरोरुजा": "सिरदर्द", "केशपात": "बाल झड़ना", "पलित": "बाल सफ़ेद होना", "कर्ण स्राव": "कान से स्राव",
+    "कर्ण रोग": "कान के विकार", "श्वित्ररोग": "सफ़ेद दाग", "गण्डमाला": "गले की गाँठें", "मुख रोग": "मुँह के रोग",
+    "दन्त रोग": "दाँतों के रोग", "अर्शोरोग": "अर्श", "शूलरोग": "दर्द", "बस्तिरोग": "मूत्राशय के विकार", "त्वग्दोष": "त्वचा के विकार",
+    "दुष्टनाडीव्रण": "पुराने घाव", "कफवातज नाडी व्रण": "कफ वात वाले पुराने घाव", "नाडी व्रण": "पुराने घाव", "अवबाहुक": "कंधे की जकड़न",
+    "वातरक्तरुजा": "वातरक्त का दर्द", "रक्तगत वात": "वातरक्त", "वातरक्त": "वातरक्त", "पित्त दाह": "पित्त की जलन",
     "पाण्डु": "पांडु", "कामला": "कामला", "आमवात": "आमवात", "गुल्म": "गुल्म", "अर्श": "अर्श", "उदर": "पेट के विकार",
 }
 SEVERE = {"क्षय", "राजयक्ष्मा", "कुष्ठ", "अपस्मार", "उन्माद", "विष", "विषूचिका", "विद्रधि", "हृद्रोग", "वन्ध्यत्व", "शुक्रक्षय",
-          "प्रमेह", "मेह", "भगन्दर", "रक्तपित्त", "सन्निपात ज्वर", "वातरक्त", "मूर्च्छा", "प्लीहा रोग", "प्लीहा"}
+          "प्रमेह", "मेह", "रक्तपित्त", "सन्निपात ज्वर", "वातरक्त", "मूर्च्छा", "प्लीहा रोग", "प्लीहा"}
 
 # form -> (vaid explanation, card title, 3 card rows, hook question, banner text, hashtag)
 FORM_INFO = {
@@ -125,8 +130,9 @@ def friendly_ing(n: str) -> str:
 def safe_uses(rec) -> list[str]:
     out = []
     for u in rec["uses"]:
-        hi = u["hi"].strip()
-        if hi in SEVERE or not _DEVA.match(hi) or len(hi) > 16:
+        hi = u["hi"].strip().strip(".,;:।").strip()
+        words = hi.split()
+        if hi in SEVERE or any(w in SEVERE or w.endswith("कुष्ठ") for w in words) or not _DEVA.match(hi) or len(hi) > 20:
             continue
         f = USE_FRIENDLY.get(hi, hi)
         if f not in out:
@@ -144,7 +150,7 @@ def usable(recs: list[dict]) -> list[dict]:
         name = clean_name(r["spoken"])
         if not name or not _DEVA.match(name) or len(name) > 26 or any(len(w) > 17 for w in name.split()):
             continue
-        if r["form"] not in FORM_INFO or (name, r["form"]) in seen:
+        if r["form"] not in FORM_INFO or (name, r["form"]) in seen or not safe_uses(r):
             continue
         seen.add((name, r["form"]))
         r = dict(r, _name=name)
@@ -220,10 +226,11 @@ def _build(rec, seed, avoid_hooks, trim):
     else:
         lines.append(("vaid", "इसके सभी घटक ग्रंथ में विस्तार से लिखे गए हैं।", "ing"))
     lines.append(("chhatra", rng.choice(ASK_USE), ""))
+    ext = " में बाहरी रूप से" if rec["form"] in ("taila", "lepa", "netra") else " में"
     if len(uses) >= 3 and trim < 2:
-        lines.append(("vaid", f"ग्रंथों में इसे {uses[0]}, {uses[1]} और {uses[2]} जैसी स्थितियों में बताया गया है।", "uses"))
+        lines.append(("vaid", f"ग्रंथों में इसे {uses[0]}, {uses[1]} और {uses[2]} जैसी स्थितियों{ext} बताया गया है।", "uses"))
     elif uses:
-        lines.append(("vaid", f"ग्रंथों में इसे {' और '.join(uses[:2])} जैसी स्थितियों में बताया गया है।", "uses"))
+        lines.append(("vaid", f"ग्रंथों में इसे {' और '.join(uses[:2])} जैसी स्थितियों{ext} बताया गया है।", "uses"))
     else:
         lines.append(("vaid", "इसके प्रयोग की सूची लंबी है, और उसे वैद्य ही परखकर तय करते हैं।", "uses"))
     lines.append(("chhatri", rng.choice(REACT2), ""))
