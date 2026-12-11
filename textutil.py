@@ -35,7 +35,7 @@ HINDI_NUMS = {"0": "शून्य", "1": "एक", "2": "दो", "3": "ती
               "9": "नौ", "10": "दस", "12": "बारह", "15": "पंद्रह", "20": "बीस", "24": "चौबीस", "30": "तीस", "100": "सौ"}
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
-ALLOWED_WHO = {"vaid", "chhatra", "chhatri"}
+ALLOWED_WHO = {"vaid", "chhatra", "chhatra2", "chhatri"}
 KINDS = {"gyan", "tips", "yog"}
 
 # every key below has a picture in assets/board/<key>.png (made by tools/make_assets.py)
@@ -145,7 +145,7 @@ def validate_script(s: dict, words_min: int = 58, words_max: int = 100) -> list[
     for i, ln in enumerate(lines):
         who, text, card = ln
         if who not in ALLOWED_WHO:
-            bad(f"line {i + 1}: who must be vaid/chhatra/chhatri")
+            bad(f"line {i + 1}: who must be vaid/chhatra/chhatra2/chhatri")
         if card and card not in cards:
             bad(f"line {i + 1}: card '{card}' not in cards")
         t = normalize_for_tts(text)

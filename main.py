@@ -50,6 +50,7 @@ CUSTOM_TEXT = os.getenv("CUSTOM_TEXT", "").strip()
 VOICES = {
     "vaid": (os.getenv("TTS_VOICE_VAID", "hi-IN-MadhurNeural"), os.getenv("TTS_RATE_VAID", "-3%"), "-2Hz"),
     "chhatra": (os.getenv("TTS_VOICE_CHHATRA", "hi-IN-MadhurNeural"), "+8%", "+32Hz"),
+    "chhatra2": (os.getenv("TTS_VOICE_CHHATRA2", "hi-IN-MadhurNeural"), "+5%", "+18Hz"),
     "chhatri": (os.getenv("TTS_VOICE_CHHATRI", "hi-IN-SwaraNeural"), "+6%", "+0Hz"),
 }
 SR = 24000
@@ -126,7 +127,7 @@ def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random
 def custom_script(raw: str) -> dict:
     lines = []
     for ln in re.split(r"\n|\|\|", raw):
-        m = re.match(r"^\s*(vaid|chhatra|chhatri)\s*[:|]\s*(.+)$", ln.strip(), re.I)
+        m = re.match(r"^\s*(vaid|chhatra2|chhatra|chhatri)\s*[:|]\s*(.+)$", ln.strip(), re.I)
         if m:
             lines.append((m.group(1).lower(), m.group(2).strip(), "intro"))
     if len(lines) < 2:
@@ -160,7 +161,7 @@ def fake_speech(text: str, who: str) -> np.ndarray:
     dur_s = 0.17
     out = []
     rnd = np.random.default_rng(len(text))
-    base = {"vaid": 140, "chhatra": 210, "chhatri": 250}[who]
+    base = {"vaid": 140, "chhatra": 210, "chhatra2": 185, "chhatri": 250}[who]
     for _ in range(n_syll):
         t = np.arange(int(SR * dur_s)) / SR
         env = np.sin(np.pi * t / dur_s) ** 2 * rnd.uniform(0.35, 0.9)
@@ -233,7 +234,7 @@ def sfx_plan(timeline, kind: str):
             ev.append((start + 0.25, "pop", 0.25))
         if c:
             last_card = c
-        if l["who"] == "chhatri" and i > 0:
+        if l["who"] in ("chhatri", "chhatra2") and i > 0:
             ev.append((start + 0.02, "sparkle", 0.25))
     return ev
 
@@ -333,8 +334,9 @@ def build_full_gyan_or_tips(item: dict) -> dict:
     # Add deep-dive walkthrough for every card after intro so every point is explained clearly
     covered_cards = {c for _, _, c in base_lines if c}
     extra_prompts = [
-        ("chhatra", "गुरुजी, इसे और विस्तार से उदाहरण के साथ समझाइए ताकि हमेशा याद रहे!"),
+        ("chhatra2", "गुरुजी, इसे और विस्तार से उदाहरण के साथ समझाइए ताकि हमेशा याद रहे!"),
         ("chhatri", "वाह! इसके मुख्य बिंदु एक बार फिर सरल भाषा में बताइए गुरुजी।"),
+        ("chhatra", "गुरुजी, इसे याद रखने का आसान तरीका भी बताइए!"),
     ]
     turn = 0
     for ckey, (ctitle, rows) in cards.items():
