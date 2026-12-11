@@ -225,7 +225,7 @@ def _build(rec, seed, avoid_hooks, trim):
         lines.append(("vaid", f"इसमें {' और '.join(herbs[:2])} जैसे द्रव्य मिलते हैं।", "ing"))
     else:
         lines.append(("vaid", "इसके सभी घटक ग्रंथ में विस्तार से लिखे गए हैं।", "ing"))
-    lines.append(("chhatra", rng.choice(ASK_USE), ""))
+    lines.append(("chhatra2", rng.choice(ASK_USE), ""))
     ext = " में बाहरी रूप से" if rec["form"] in ("taila", "lepa", "netra") else " में"
     if len(uses) >= 3 and trim < 2:
         lines.append(("vaid", f"ग्रंथों में इसे {uses[0]}, {uses[1]} और {uses[2]} जैसी स्थितियों{ext} बताया गया है।", "uses"))
@@ -343,13 +343,13 @@ def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict
                 else:
                     lines.append(("vaid", f"इसमें {', '.join(sub[:-1])} और {sub[-1]} पड़ते हैं।", ckey))
             if idx + 8 < len(herbs):
-                lines.append(("chhatra", "वाह गुरुजी, और कौन से द्रव्य मिलाए जाते हैं?", ckey))
+                lines.append(("chhatra2", "वाह गुरुजी, और कौन से द्रव्य मिलाए जाते हैं?", ckey))
     else:
         cards["ing"] = ("मुख्य घटक", ["घटक ग्रंथ में देखें"])
         lines.append(("vaid", "इसके सभी घटक ग्रंथ में विस्तार से लिखे गए हैं।", "ing"))
 
     # ALL Classical Uses grouped cleanly (4 per card)
-    lines.append(("chhatra", rng.choice(ASK_USE), "uses"))
+    lines.append(("chhatra2", rng.choice(ASK_USE), "uses"))
     ext = " में बाहरी रूप से" if rec["form"] in ("taila", "lepa", "netra") else " में"
     if uses:
         for idx in range(0, len(uses), 3):
