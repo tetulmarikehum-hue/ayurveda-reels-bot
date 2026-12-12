@@ -58,6 +58,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ inputs.send_telegram && secrets.TELEGRAM_CHAT_ID || '' }}
           PLAY_STORE_URL: ${{ vars.PLAY_STORE_URL }}
           YOUTUBE_CHANNEL_URL: ${{ secrets.YOUTUBE_CHANNEL_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          OPENROUTER_MODEL: "openrouter/free"
           VIDEO_MODE: "both"
         run: python main.py
 
