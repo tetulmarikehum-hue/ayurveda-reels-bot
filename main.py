@@ -30,7 +30,8 @@ import themes
 import visuals as V
 from characters import build_all as build_characters
 from content import gyan as C_GYAN, tips as C_TIPS, yog as C_YOG
-from textutil import normalize_for_tts, validate_script
+import requests
+from textutil import normalize_for_tts, tts_pronounce, validate_line, validate_script
 
 ROOT = Path(__file__).parent
 HISTORY_FILE = ROOT / "history.json"
@@ -46,13 +47,23 @@ PLAY_STORE_URL = os.getenv("PLAY_STORE_URL", "https://play.google.com/store/apps
 YOUTUBE_CHANNEL_URL = (os.getenv("YOUTUBE_CHANNEL_URL", "").strip() or "https://youtube.com/@ayur07verse")
 VIDEO_MODE = os.getenv("VIDEO_MODE", "both").strip().lower()  # both | highlight | full
 CUSTOM_TEXT = os.getenv("CUSTOM_TEXT", "").strip()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/free").strip()
 
 VOICES = {
-    "vaid": (os.getenv("TTS_VOICE_VAID", "hi-IN-MadhurNeural"), os.getenv("TTS_RATE_VAID", "-3%"), "-2Hz"),
-    "chhatra": (os.getenv("TTS_VOICE_CHHATRA", "hi-IN-MadhurNeural"), "+8%", "+32Hz"),
-    "chhatra2": (os.getenv("TTS_VOICE_CHHATRA2", "hi-IN-MadhurNeural"), "+5%", "+18Hz"),
-    "chhatri": (os.getenv("TTS_VOICE_CHHATRI", "hi-IN-SwaraNeural"), "+6%", "+0Hz"),
+    "vaid": (os.getenv("TTS_VOICE_VAID", "hi-IN-MadhurNeural"), os.getenv("TTS_RATE_VAID", "-4%"), "-2Hz"),
+    "chhatra": (os.getenv("TTS_VOICE_CHHATRA", "hi-IN-MadhurNeural"), "+5%", "+14Hz"),
+    "chhatra2": (os.getenv("TTS_VOICE_CHHATRA2", "hi-IN-MadhurNeural"), "+3%", "+8Hz"),
+    "chhatri": (os.getenv("TTS_VOICE_CHHATRI", "hi-IN-SwaraNeural"), "+4%", "+2Hz"),
 }
+TONE_PROSODY = {
+    "hook": (6, 6), "curious": (4, 5), "excited": (8, 8),
+    "warm": (-2, 0), "calm": (-4, -2), "serious": (-6, -4), "warning": (-7, -5),
+}
+ALLOWED_TONES = set(TONE_PROSODY)
+ALLOWED_BGM = {"calm", "warm", "bright", "mystic"}
 SR = 24000
 LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
 MAX_REEL_SECONDS = 58.0
@@ -171,26 +182,128 @@ def fake_speech(text: str, who: str) -> np.ndarray:
     return np.concatenate(out).astype(np.float32)
 
 
-def speak_line(text: str, who: str, path: Path, rate_bump: int = 0) -> np.ndarray:
+def _gtts_fallback(text: str, who: str, path: Path, rate_val: int) -> np.ndarray:
+    from gtts import gTTS
+    raw_mp3 = path.with_suffix(".gtts.mp3")
+    gTTS(text=text, lang="hi").save(str(raw_mp3))
+    pitch_mul = {"vaid": 0.94, "chhatra": 1.12, "chhatra2": 1.05, "chhatri": 1.18}.get(who, 1.0)
+    tempo = max(0.8, min(1.5, (1.0 + rate_val / 100.0) / pitch_mul))
+    af = f"asetrate={SR}*{pitch_mul:.3f},aresample={SR},atempo={tempo:.3f}"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw_mp3), "-af", af, str(path)], check=True)
+    raw_mp3.unlink(missing_ok=True)
+    return decode_pcm(path)
+
+
+def speak_line(text: str, who: str, path: Path, rate_bump: int = 0, tone: str = "") -> np.ndarray:
     text = normalize_for_tts(text)
     if OFFLINE_DEMO:
         return fake_speech(text, who)
+    tts_text = tts_pronounce(text)
     voice, rate, pitch = VOICES[who]
-    m = re.match(r"^([+-]?\d+)%$", rate)
-    rate_val = (int(m.group(1)) if m else 0) + rate_bump
-    for retry in range(4):
+    mr = re.match(r"^([+-]?\d+)%$", rate)
+    mp_ = re.match(r"^([+-]?\d+)Hz$", pitch)
+    dr, dp = TONE_PROSODY.get(str(tone or "").lower(), (0, 0))
+    rate_val = max(-25, min(35, (int(mr.group(1)) if mr else 0) + rate_bump + dr))
+    pitch_val = max(-20, min(25, (int(mp_.group(1)) if mp_ else 0) + dp))
+    pitch_str = f"{pitch_val:+d}Hz"
+    for retry, (v, r, p) in enumerate([(voice, f"{rate_val:+d}%", pitch_str), (voice, f"{rate_val:+d}%", pitch_str), (voice, "+0%", "+0Hz")], 1):
         try:
-            asyncio.run(_speak(text, path, voice, f"{rate_val:+d}%", pitch))
+            asyncio.run(_speak(tts_text, path, v, r, p))
             if path.exists() and path.stat().st_size > 1000:
                 return decode_pcm(path)
         except Exception as exc:  # noqa: BLE001
-            print(f"edge-tts error (try {retry + 1}): {exc}")
-            time.sleep(3)
-    raise RuntimeError("edge-tts could not produce audio (pip install edge-tts, internet chahiye)")
+            print(f"edge-tts error (try {retry}): {exc}")
+            time.sleep(2 * retry)
+    print(f"edge-tts unavailable for '{who}', falling back to gTTS...")
+    return _gtts_fallback(tts_text, who, path, rate_val)
+
+
+def _extract_json(text: str) -> dict:
+    cleaned = re.sub(r"^```(?:json)?\s*", "", text.strip())
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    s, e = cleaned.find("{"), cleaned.rfind("}")
+    if s == -1 or e == -1:
+        raise ValueError("No JSON in LLM response")
+    return json.loads(cleaned[s:e + 1])
+
+
+def _call_ai_director(prompt: str) -> dict:
+    sys_msg = (
+        "You are an expert Hindi Ayurveda Reel Voice & Script Director. "
+        "Analyze the topic and return ONLY valid JSON with bgm mood and per-line tone."
+    )
+    if OPENROUTER_API_KEY:
+        try:
+            r = requests.post(
+                "https://openrouter.ai/api/v1/chat/completions",
+                headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
+                json={"model": OPENROUTER_MODEL, "temperature": 0.4,
+                      "messages": [{"role": "system", "content": sys_msg}, {"role": "user", "content": prompt}]},
+                timeout=60,
+            )
+            r.raise_for_status()
+            return _extract_json(r.json()["choices"][0]["message"]["content"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"OpenRouter director failed: {exc}")
+    if GEMINI_API_KEY:
+        models = [GEMINI_MODEL] + [m for m in ("gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash") if m != GEMINI_MODEL]
+        for model_name in models:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+                r = requests.post(
+                    url, headers={"x-goog-api-key": GEMINI_API_KEY},
+                    json={"systemInstruction": {"parts": [{"text": sys_msg}]}, "contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}},
+                    timeout=60,
+                )
+                if r.status_code in (404, 429, 500, 503):
+                    continue
+                r.raise_for_status()
+                return _extract_json(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as exc:  # noqa: BLE001
+                print(f"Gemini director ({model_name}) failed: {exc}")
+    return {}
+
+
+def _default_tone(who: str, card: str, idx: int) -> str:
+    if idx == 0:
+        return "hook"
+    if card == "safe":
+        return "warning"
+    if who == "chhatri":
+        return "excited"
+    if who in ("chhatra", "chhatra2"):
+        return "curious"
+    return "warm"
+
+
+def ai_direct_lines(script: dict, lines: list[dict]) -> tuple[list[dict], str]:
+    """Use Gemini/OpenRouter to assign per-line delivery tones & BGM mood (falls back cleanly)."""
+    for i, l in enumerate(lines):
+        l["tone"] = _default_tone(l["who"], l.get("card", ""), i)
+    if OFFLINE_DEMO or not (GEMINI_API_KEY or OPENROUTER_API_KEY):
+        return lines, ""
+    payload = [{"idx": i, "who": l["who"], "card": l.get("card", ""), "text": l["text"]} for i, l in enumerate(lines)]
+    prompt = (
+        f"Topic: {script.get('title', '')} ({script.get('kind', '')})\n"
+        "Pick the best 'bgm' mood (calm|warm|bright|mystic) and for EVERY line pick 'tone' "
+        "(hook|curious|excited|warm|calm|serious|warning) so the Hindi TTS voice sounds natural and expressive.\n"
+        'Return JSON: {"bgm": "...", "tones": ["hook", ...]} with the exact same length as lines.\n'
+        f"Lines: {json.dumps(payload, ensure_ascii=False)}"
+    )
+    res = _call_ai_director(prompt)
+    tones = res.get("tones") or []
+    if isinstance(tones, list) and len(tones) == len(lines):
+        for l, t in zip(lines, tones):
+            t_low = str(t or "").strip().lower()
+            if t_low in ALLOWED_TONES:
+                l["tone"] = t_low
+    bgm = str(res.get("bgm", "")).strip().lower()
+    return lines, (bgm if bgm in ALLOWED_BGM else "")
 
 
 def build_voice(lines: list[dict], rate_bump: int = 0):
-    segs = [speak_line(l["text"], l["who"], WORK_DIR / f"line_{i}.mp3", rate_bump) for i, l in enumerate(lines)]
+    segs = [speak_line(l["text"], l["who"], WORK_DIR / f"line_{i}.mp3", rate_bump, l.get("tone", "")) for i, l in enumerate(lines)]
     chunks, timeline = [np.zeros(int(SR * LEAD_IN), dtype=np.float32)], []
     total = int(SR * LEAD_IN)
     for i, (l, seg) in enumerate(zip(lines, segs)):
@@ -396,6 +509,7 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
 
     cta = CTA_HIGHLIGHT if is_highlight else CTA_FULL
     lines = [{"who": w, "text": t, "card": c} for (w, t, c) in script["lines"]] + [{"who": "vaid", "text": cta, "card": "cta"}]
+    lines, ai_bgm = ai_direct_lines(script, lines)
     for l in lines:
         print(f"  {l['who']:8s} [{l['card'] or '-':6s}] {l['text']}")
 
@@ -405,7 +519,8 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
         print(f"{duration:.1f}s lamba, thoda tez bol rahe hain...")
         audio, timeline, duration, env = build_voice(lines, rate_bump=12)
     form = script.get("form")
-    mixed = audiomix.mix_reel(audio, SR, bgm=audiomix.pick_bgm(script["kind"], form, seed), sfx_events=sfx_plan(timeline, script["kind"]),
+    bgm_name = ai_bgm or audiomix.pick_bgm(script["kind"], form, seed)
+    mixed = audiomix.mix_reel(audio, SR, bgm=bgm_name, sfx_events=sfx_plan(timeline, script["kind"]),
                               speech_env=env, env_fps=animator.FPS, seed=seed)
     wav = WORK_DIR / f"voice_{variant_type}.wav"
     write_wav(wav, mixed)
