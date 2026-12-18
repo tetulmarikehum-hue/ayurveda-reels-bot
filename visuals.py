@@ -29,7 +29,9 @@ def find_font(kind: str = "deva") -> str:
                 return res.stdout.strip()
         except Exception:
             pass
-        for pattern in ("/usr/share/fonts/**/NotoSansDevanagari-Bold.ttf",
+        for pattern in ("/usr/share/fonts/**/Baloo*Bold*.ttf",
+                        "/usr/share/fonts/**/Baloo-Regular.ttf",
+                        "/usr/share/fonts/**/NotoSansDevanagari-Bold.ttf",
                         "/usr/share/fonts/**/NotoSansDevanagari*.ttf",
                         "/usr/share/fonts/**/Lohit-Devanagari.ttf"):
             hits = glob.glob(pattern, recursive=True)

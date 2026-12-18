@@ -45,7 +45,7 @@ TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 PLAY_STORE_URL = os.getenv("PLAY_STORE_URL", "https://play.google.com/store/apps/details?id=com.theayurveda.app")
 YOUTUBE_CHANNEL_URL = (os.getenv("YOUTUBE_CHANNEL_URL", "").strip() or "https://youtube.com/@ayur07verse")
-VIDEO_MODE = os.getenv("VIDEO_MODE", "both").strip().lower()  # both | highlight | full
+VIDEO_MODE = os.getenv("VIDEO_MODE", "full").strip().lower()  # full (default, single video) | highlight | both
 CUSTOM_TEXT = os.getenv("CUSTOM_TEXT", "").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "").strip()
@@ -68,7 +68,7 @@ SR = 24000
 LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
 MAX_REEL_SECONDS = 58.0
 CTA_HIGHLIGHT = "कमेंट में अपनी राय लिखिए, वीडियो सेव करें, और पूरी जानकारी के लिए यूट्यूब चैनल व आयुर्वेद ऐप देखें।"
-CTA_FULL = "इसकी संपूर्ण जानकारी, नोट्स और ऐसे ही अन्य विषय हमारे यूट्यूब चैनल और आयुर्वेद ऐप पर उपलब्ध हैं। चैनल को सब्सक्राइब करें और ऐप डाउनलोड करें।"
+CTA_FULL = "कमेंट में अपनी राय लिखिए और वीडियो सेव कर लीजिए! इसकी संपूर्ण जानकारी और नोट्स हमारे यूट्यूब चैनल और आयुर्वेद ऐप पर उपलब्ध हैं। चैनल सब्सक्राइब करें और ऐप डाउनलोड करें।"
 BRAND = {"yog": "YouTube & आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "YouTube & आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "YouTube & आयुर्वेद ऐप  |  घरेलू सुझाव"}
 EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿"}
 
@@ -546,7 +546,7 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
     )
     out = WORK_DIR / f"reel_{sid}_{variant_type}.mp4"
     t0 = time.time()
-    animator.render_video(scene, wav, out, crf=20 if is_highlight else 24)
+    animator.render_video(scene, wav, out, crf=20)
     if not is_highlight:
         _ensure_telegram_size(out)
     print(f"Video ready: {out.name} ({duration:.1f}s, render {time.time() - t0:.0f}s)")
@@ -565,7 +565,7 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
 
 
 def make_reel(kind: str, item: dict, history: dict, seed: int) -> list[Path]:
-    variants = ["highlight", "full"] if VIDEO_MODE == "both" else ([VIDEO_MODE] if VIDEO_MODE in ("highlight", "full") else ["highlight", "full"])
+    variants = ["highlight", "full"] if VIDEO_MODE == "both" else ([VIDEO_MODE] if VIDEO_MODE in ("highlight", "full") else ["full"])
     produced = []
     last_script = None
     for vtype in variants:
