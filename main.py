@@ -29,7 +29,7 @@ import audiomix
 import themes
 import visuals as V
 from characters import build_all as build_characters
-from content import gyan as C_GYAN, tips as C_TIPS, yog as C_YOG
+from content import gyan as C_GYAN, pharma as C_PHARMA, tips as C_TIPS, yog as C_YOG
 import requests
 from textutil import normalize_for_tts, tts_pronounce, validate_line, validate_script
 
@@ -69,8 +69,8 @@ LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
 MAX_REEL_SECONDS = 58.0
 CTA_HIGHLIGHT = "कमेंट में अपनी राय लिखिए, वीडियो सेव करें, और पूरी जानकारी के लिए यूट्यूब चैनल व आयुर्वेद ऐप देखें।"
 CTA_FULL = "कमेंट में अपनी राय लिखिए और वीडियो सेव कर लीजिए! इसकी संपूर्ण जानकारी और नोट्स हमारे यूट्यूब चैनल और आयुर्वेद ऐप पर उपलब्ध हैं। चैनल सब्सक्राइब करें और ऐप डाउनलोड करें।"
-BRAND = {"yog": "YouTube & आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "YouTube & आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "YouTube & आयुर्वेद ऐप  |  घरेलू सुझाव"}
-EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿"}
+BRAND = {"yog": "YouTube & आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "YouTube & आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "YouTube & आयुर्वेद ऐप  |  घरेलू सुझाव", "pharma": "YouTube & आयुर्वेद ऐप  |  फार्मा ट्रिक"}
+EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿", "pharma": "💊"}
 
 
 # ---------------------------------------------------------------- data / history
@@ -85,7 +85,7 @@ def load_history() -> dict:
     h = load_json(HISTORY_FILE, {})
     h.setdefault("made", [])
     h.setdefault("recent_hooks", [])
-    h.setdefault("next_index", {"yog": 0, "gyan": 0, "tips": 0})
+    h.setdefault("next_index", {"yog": 0, "gyan": 0, "tips": 0, "pharma": 0})
     return h
 
 
@@ -95,7 +95,7 @@ def save_history(h: dict) -> None:
 
 def catalogue():
     yogs = C_YOG.usable(C_YOG.load())
-    return {"yog": yogs, "gyan": C_GYAN.SCRIPTS, "tips": C_TIPS.SCRIPTS}
+    return {"yog": yogs, "gyan": C_GYAN.SCRIPTS, "tips": C_TIPS.SCRIPTS, "pharma": C_PHARMA.load()}
 
 
 def item_id(kind: str, item: dict) -> str:
@@ -110,20 +110,20 @@ def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random
         for k in ([kind] if kind in cat else list(cat)):
             for it in cat[k]:
                 iid = item_id(k, it)
-                name = it["_name"] if k == "yog" else it["title"]
+                name = it["_name"] if k == "yog" else (it["class_name"] + " " + it["class_hi"] if k == "pharma" else it["title"])
                 if q == iid or q == it.get("id") or (q in name):
                     hits.append((k, it))
         if not hits:
             raise SystemExit(f"'{q}' ke liye koi gyan/tips/yog nahi mila.")
         return hits[0]
     if kind == "rotate":
-        order = ["yog", "gyan", "tips"]
+        order = ["yog", "gyan", "tips", "pharma"]
         last = history["made"][-1]["kind"] if history["made"] else None
-        kind = order[(order.index(last) + 1) % 3] if last in order else "yog"
+        kind = order[(order.index(last) + 1) % len(order)] if last in order else "yog"
         if len(history.get("_batch", [])):  # count>1 in one run: keep rotating
-            kind = order[(order.index(history["_batch"][-1]) + 1) % 3]
+            kind = order[(order.index(history["_batch"][-1]) + 1) % len(order)]
     elif kind == "random":
-        kind = rng.choices(["yog", "gyan", "tips"], weights=[5, 2, 3])[0]
+        kind = rng.choices(["yog", "gyan", "tips", "pharma"], weights=[4, 2, 2, 3])[0]
     items = cat[kind]
     done = [m["id"] for m in history["made"] if m.get("kind") == kind]
     if mode == "next":
@@ -447,7 +447,7 @@ def build_full_gyan_or_tips(item: dict) -> dict:
     # Add deep-dive walkthrough for every card after intro so every point is explained clearly
     covered_cards = {c for _, _, c in base_lines if c}
     extra_prompts = [
-        ("chhatra2", "गुरुजी, इसे और विस्तार से उदाहरण के साथ समझाइए ताकि हमेशा याद रहे!"),
+        ("chhatra2", "गुरुजी, यही बात तो ज़्यादातर लोग नज़रअंदाज़ करते हैं — इसे विस्तार से समझाइए!"),
         ("chhatri", "वाह! इसके मुख्य बिंदु एक बार फिर सरल भाषा में बताइए गुरुजी।"),
         ("chhatra", "गुरुजी, इसे याद रखने का आसान तरीका भी बताइए!"),
     ]
@@ -463,7 +463,8 @@ def build_full_gyan_or_tips(item: dict) -> dict:
             if clean_r:
                 lines.append(("vaid", f"ध्यान से सुनिए, {clean_r}।", ckey))
 
-    lines.append(("vaid", f"यही {item['title']} का पूरा सार है, इसे दैनिक जीवन और अध्ययन में ज़रूर याद रखें।", "intro"))
+    lines.append(("chhatri", f"वाह गुरुजी! मतलब {item['title']} का ये नियम अपनाकर हम बड़ी गलती से बच सकते हैं।", "intro"))
+    lines.append(("vaid", f"बिल्कुल सही! यही {item['title']} का असली सार है। वीडियो सेव कर लीजिए और कमेंट में बताइए — आप आज से क्या बदलने वाले हैं?", "intro"))
     s["lines"] = lines
     s["caption"] = f"{item['title']} — संपूर्ण विस्तृत जानकारी और मुख्य बिंदु।"
     return s
@@ -493,11 +494,16 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
             script = C_YOG.build(item, seed, set(history["recent_hooks"][-12:]))
         else:
             script = C_YOG.build_full(item, seed, set(history["recent_hooks"][-12:]))
+    elif kind == "pharma":
+        if is_highlight:
+            script = C_PHARMA.build(item, seed, set(history["recent_hooks"][-12:]))
+        else:
+            script = C_PHARMA.build_full(item, seed, set(history["recent_hooks"][-12:]))
     else:
         script = item if is_highlight else build_full_gyan_or_tips(item)
 
     if is_highlight and script["id"] != "custom":
-        problems = C_YOG.validate(script) if script["kind"] == "yog" else validate_script(script)
+        problems = C_YOG.validate(script) if script["kind"] == "yog" else (C_PHARMA.validate(script) if script["kind"] == "pharma" else validate_script(script))
         if problems:
             raise SystemExit("Script me galti:\n" + "\n".join(problems))
 
@@ -591,7 +597,7 @@ def main() -> None:
     mode = (args[0] if args else os.getenv("MODE", "rotate")).strip().lower() or "rotate"
     query = (args[1] if len(args) > 1 else os.getenv("QUERY", "")).strip()
     count = max(1, min(int(os.getenv("COUNT", "1") or 1), 5))
-    if mode not in ("rotate", "random", "yog", "gyan", "tips", "next"):
+    if mode not in ("rotate", "random", "yog", "gyan", "tips", "pharma", "next"):
         query, mode = mode, "rotate"  # a bare name/number
     if not (ASSETS / "characters" / "vaid_head.png").exists():
         print("Character sprites missing, generating...")

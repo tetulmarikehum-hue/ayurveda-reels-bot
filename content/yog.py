@@ -265,7 +265,7 @@ def _build(rec, seed, avoid_hooks, trim):
         "id": "yog_" + rec["id"].replace(":", "_"), "kind": "yog", "form": rec["form"], "title": title,
         "subtitle": form_hi[:34], "hook_text": hook_banner, "hook_tag": rng.choice(TAGS), "board_art": "form_" + rec["form"],
         "cards": cards, "lines": lines, "hook_id": pid,
-        "caption": f"{name} ({form_hi}) का शास्त्रीय परिचय।\nघर पर आज़माने से पहले वैद्य की सलाह ज़रूर लें।",
+        "caption": f"{name} ({form_hi}) — घटक ट्रिक: {ghatak_trick(herbs, 6)[0] or 'ग्रंथ अनुसार'}\nघर पर आज़माने से पहले वैद्य की सलाह ज़रूर लें।",
         "hashtags": ["#आयुर्वेद", "#आयुर्वेदिकऔषधि", f[5], "#आयुर्वेदज्ञान"],
     }
     return s
@@ -282,6 +282,39 @@ def validate(s):
     return validate_script(s, words_min=48, words_max=104)
 
 
+def _first_akshar(word: str) -> str:
+    """Extract the first clean Devanagari syllable/akshar for a memory trick."""
+    w = re.sub(r"[^\u0900-\u097F]", "", str(word or "")).strip()
+    if not w:
+        return ""
+    # Take first consonant/vowel + any combining matras/virama-joined second consonant
+    m = re.match(r"^[\u0904-\u0939\u0958-\u0961](?:[\u093A-\u094F\u0951-\u0957\u0901-\u0903\u093C])*(?:\u094D[\u0915-\u0939][\u093A-\u094F\u0901-\u0903]*)?", w)
+    return m.group(0) if m else w[0]
+
+
+def ghatak_trick(herbs: list[str], max_n: int = 8) -> tuple[str, list[str]]:
+    """Build a crisp Devanagari acronym trick & short decode rows for yog ingredients."""
+    uniq = []
+    for h in herbs:
+        hh = h.strip()
+        if hh and hh not in uniq:
+            uniq.append(hh)
+    picked = uniq[:max_n]
+    if not picked:
+        return "", []
+    aks = [_first_akshar(h) for h in picked]
+    code = " - ".join(a for a in aks if a)
+    pairs = [f"{a} से {h}" for a, h in zip(aks, picked) if a]
+    # Pack 2 pairs per row so card has <= 4 neat rows, each <= 36 chars
+    rows = [f"ट्रिक: {code}"[:36]]
+    for i in range(0, len(pairs), 2):
+        row = " | ".join(pairs[i:i+2])
+        rows.append(row[:36])
+        if len(rows) >= 4:
+            break
+    return code, rows
+
+
 if __name__ == "__main__":
     recs = usable(load())
     bad = 0
@@ -296,6 +329,7 @@ if __name__ == "__main__":
                 if bad <= 25:
                     print("\n".join(errs))
     print(f"{len(recs)} usable of 443; {bad} problem scripts over {len(recs) * 3}; patterns {pat}")
+
 
 
 def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict:
@@ -344,6 +378,14 @@ def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict
                     lines.append(("vaid", f"इसमें {', '.join(sub[:-1])} और {sub[-1]} पड़ते हैं।", ckey))
             if idx + 8 < len(herbs):
                 lines.append(("chhatra2", "वाह गुरुजी, और कौन से द्रव्य मिलाए जाते हैं?", ckey))
+        t_code, t_rows = ghatak_trick(herbs, max_n=6)
+        if t_code and len(herbs) >= 2:
+            cards["trick"] = ("घटक याद ट्रिक", t_rows)
+            sample_pairs = ", ".join(
+                f"{_first_akshar(h)} से {h}" for h in herbs[:4] if _first_akshar(h)
+            )
+            lines.append(("chhatri", "गुरुजी, इतने सारे घटक कैसे याद रखें? कोई आसान ट्रिक बताइए!", "trick"))
+            lines.append(("vaid", f"बहुत आसान ट्रिक है — {t_code} याद रखो! जैसे {sample_pairs}।", "trick"))
     else:
         cards["ing"] = ("मुख्य घटक", ["घटक ग्रंथ में देखें"])
         lines.append(("vaid", "इसके सभी घटक ग्रंथ में विस्तार से लिखे गए हैं।", "ing"))
@@ -395,6 +437,6 @@ def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict
         "cards": cards,
         "lines": lines,
         "hook_id": pid,
-        "caption": f"{name} ({form_hi}) की संपूर्ण शास्त्रीय जानकारी — सभी घटक, निर्माण विधि, उपयोग और सावधानियाँ।",
+        "caption": f"{name} ({form_hi}) — घटक याद ट्रिक ({ghatak_trick(herbs, 6)[0] or 'ग्रंथ अनुसार'}), सभी घटक, उपयोग और सावधानियाँ।",
         "hashtags": ["#आयुर्वेद", "#आयुर्वेदिकऔषधि", f[5], "#आयुर्वेदज्ञान"],
     }

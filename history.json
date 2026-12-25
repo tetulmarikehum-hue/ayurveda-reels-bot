@@ -69,6 +69,11 @@
    "id": "gyan_026",
    "kind": "gyan",
    "utc": "2026-12-24 14:27"
+  },
+  {
+   "id": "pharma_001",
+   "kind": "pharma",
+   "utc": "2026-12-24 01:26"
   }
  ],
  "recent_hooks": [
@@ -89,6 +94,7 @@
  "next_index": {
   "yog": 2,
   "gyan": 7,
-  "tips": 3
+  "tips": 3,
+  "pharma": 0
  }
 }

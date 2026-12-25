@@ -46,7 +46,7 @@ HINDI_0_99 = [
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 ALLOWED_WHO = {"vaid", "chhatra", "chhatra2", "chhatri"}
-KINDS = {"gyan", "tips", "yog"}
+KINDS = {"gyan", "tips", "yog", "pharma"}
 
 # every key below has a picture in assets/board/<key>.png (made by tools/make_assets.py)
 BOARD_ART_KEYS = [

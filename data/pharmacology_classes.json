@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "pharma_002",
+    "chapter": "Cardiovascular",
+    "class_name": "ARBs",
+    "class_hi": "एआरबी (सार्टन ग्रुप)",
+    "suffix": "-sartan",
+    "trick_title": "आखिरी में SARTAN देखो!",
+    "trick_hi": "जिसके पीछे सार्टन (-sartan) लगा हो, वो सब एआरबी क्लास की दवाइयाँ हैं! ट्रिक: 'सर तान' कर एंजियोटेंसिन रोकती हैं।",
+    "drugs": [
+      "Losartan",
+      "Valsartan",
+      "Telmisartan",
+      "Olmesartan",
+      "Candesartan",
+      "Irbesartan",
+      "Eprosartan"
+    ],
+    "key_point": "अंत में -sartan = Angiotensin Receptor Blocker",
+    "quiz_drug": "Telmisartan",
+    "hook_tag": "सार्टन याद करो!",
+    "hook_text": "सर तान कर याद करो एआरबी दवाइयाँ!",
+    "example_mnemonic": "लव-ओल-टेली-कै-इन-वा-एप — यानी लाल वाला तेल, कैंडी और ईंटें, वापस एप पर!",
+    "example_map": [
+      "लव/लो → Losartan",
+      "ओल → Olmesartan",
+      "टेली → Telmisartan",
+      "कैंडी → Candesartan",
+      "इर्बे → Irbesartan",
+      "वापस → Valsartan",
+      "एप → Eprosartan"
+    ],
+    "quiz_word": "कैंडी",
+    "quiz_answer": "Candesartan",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_003",
+    "chapter": "Cardiovascular",
+    "class_name": "Beta Blockers",
+    "class_hi": "बीटा ब्लॉकर्स",
+    "suffix": "-olol",
+    "trick_title": "आखिरी में OLOL देखो!",
+    "trick_hi": "नाम के अंत में ओलोल (-olol) दिखे तो तुरंत पहचान लो — ये बीटा ब्लॉकर है! ट्रिक: दिल की धड़कन बोले 'ओ लोल, धीरे चल'!",
+    "drugs": [
+      "Atenolol",
+      "Metoprolol",
+      "Propranolol",
+      "Bisoprolol",
+      "Esmolol",
+      "Timolol",
+      "Betaxolol",
+      "Nebivolol"
+    ],
+    "key_point": "अंत में -olol = Beta-Blocker (हृदय व बीपी में उपयोगी)",
+    "quiz_drug": "Metoprolol",
+    "hook_tag": "ओलोल = बीटा ब्लॉकर!",
+    "hook_text": "ओलोल सुनते ही दिल की दवा पहचानो!",
+    "example_mnemonic": "ए-मे-प्रो-बी, एस-टी-बे-ने — आते ही मेट्रो से प्रो-बॉस, इस टाइम बेने गए!",
+    "example_map": [
+      "आते → Atenolol",
+      "मेट्रो → Metoprolol",
+      "प्रो → Propranolol",
+      "बॉस → Bisoprolol",
+      "इस → Esmolol",
+      "टाइम → Timolol",
+      "बे → Betaxolol",
+      "ने → Nebivolol"
+    ],
+    "quiz_word": "मेट्रो",
+    "quiz_answer": "Metoprolol",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_004",
+    "chapter": "Cardiovascular",
+    "class_name": "CCBs (DHP)",
+    "class_hi": "कैल्शियम चैनल ब्लॉकर्स",
+    "suffix": "-dipine",
+    "trick_title": "आखिरी में DIPINE देखो!",
+    "trick_hi": "जिसके अंत में डिपीन (-dipine) हो वो डीएचपी सीसीबी है! ट्रिक: खून की नली 'डीप' यानी चौड़ी कर देती है।",
+    "drugs": [
+      "Amlodipine",
+      "Nifedipine",
+      "Cilnidipine",
+      "Felodipine",
+      "Nicardipine",
+      "Nimodipine",
+      "Isradipine",
+      "Benidipine"
+    ],
+    "key_point": "अंत में -dipine = Calcium Channel Blocker (नली चौड़ी करे)",
+    "quiz_drug": "Amlodipine",
+    "hook_tag": "डिपीन की आसान ट्रिक!",
+    "hook_text": "डिपीन नाम आए तो कौन सी दवा?",
+    "example_mnemonic": "आमला और नीम, चिल-फैल कर, निक-निमो संग, इस-बनी में!",
+    "example_map": [
+      "आमला → Amlodipine",
+      "नीम → Nifedipine",
+      "चिल → Cilnidipine",
+      "फैल → Felodipine",
+      "निक → Nicardipine",
+      "निमो → Nimodipine",
+      "इस → Isradipine",
+      "बनी → Benidipine"
+    ],
+    "quiz_word": "आमला",
+    "quiz_answer": "Amlodipine",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_005",
+    "chapter": "Cardiovascular",
+    "class_name": "Statins",
+    "class_hi": "स्टैटिन्स (कोलेस्ट्रॉल)",
+    "suffix": "-statin",
+    "trick_title": "आखिरी में STATIN देखो!",
+    "trick_hi": "जिसके अंत में स्टैटिन (-statin) हो वो कोलेस्ट्रॉल घटाने वाली दवा है! ट्रिक: 'स्टेट-इन' यानी कोलेस्ट्रॉल स्थिर रखो।",
+    "drugs": [
+      "Atorvastatin",
+      "Rosuvastatin",
+      "Simvastatin",
+      "Pravastatin",
+      "Lovastatin",
+      "Pitavastatin"
+    ],
+    "key_point": "अंत में -statin = HMG-CoA Reductase Inhibitor",
+    "quiz_drug": "Rosuvastatin",
+    "hook_tag": "स्टैटिन कोलेस्ट्रॉल ट्रिक!",
+    "hook_text": "कोलेस्ट्रॉल की दवा दो सेकंड में पहचानो!",
+    "example_mnemonic": "एट रोज़ सिम पर, लव पिता का!",
+    "example_map": [
+      "एट → Atorvastatin",
+      "रोज़ → Rosuvastatin",
+      "सिम → Simvastatin",
+      "पर → Pravastatin",
+      "लव → Lovastatin",
+      "पिता → Pitavastatin"
+    ],
+    "quiz_word": "रोज़",
+    "quiz_answer": "Rosuvastatin",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_006",
+    "chapter": "Cardiovascular",
+    "class_name": "Fibrates",
+    "class_hi": "फाइब्रेट्स (ट्राइग्लिसराइड)",
+    "suffix": "-fibrate / Gem-",
+    "trick_title": "FIBRATE पकड़ो!",
+    "trick_hi": "नाम में फाइब्रेट (-fibrate) या जेमफिब्रोज़िल दिखे तो ये फाइब्रिक एसिड क्लास है! ट्रिक: फैट को 'फाई' (ब्रेक) करने वाली दवा।",
+    "drugs": [
+      "Fenofibrate",
+      "Bezafibrate",
+      "Clofibrate",
+      "Gemfibrozil"
+    ],
+    "key_point": "फाइब्रेट्स = Triglyceride घटाने वाली दवाइयाँ",
+    "quiz_drug": "Fenofibrate",
+    "hook_tag": "फैट घटाने वाली ट्रिक!",
+    "hook_text": "फाइब्रेट नाम से क्लास कैसे पहचानें?",
+    "example_mnemonic": "फेनो के बिना क्लोज़ जेम नहीं!",
+    "example_map": [
+      "फेनो → Fenofibrate",
+      "बेज़ा → Bezafibrate",
+      "क्लो → Clofibrate",
+      "जेम → Gemfibrozil"
+    ],
+    "quiz_word": "जेम",
+    "quiz_answer": "Gemfibrozil",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_007",
+    "chapter": "Cardiovascular",
+    "class_name": "Alpha-1 Blockers",
+    "class_hi": "अल्फा-वन ब्लॉकर्स",
+    "suffix": "-zosin",
+    "trick_title": "आखिरी में ZOSIN देखो!",
+    "trick_hi": "प्राजोसिन, टेराजोसिन, डॉक्साजोसिन — सबके अंत में जोसिन (-zosin)! ट्रिक: अल्फा वन में 'जोश इन' = जोसिन।",
+    "drugs": [
+      "Prazosin",
+      "Terazosin",
+      "Doxazosin"
+    ],
+    "key_point": "अंत में -zosin = Alpha-1 Blocker (बीपी व BPH)",
+    "quiz_drug": "Prazosin",
+    "hook_tag": "जोसिन = अल्फा वन!",
+    "hook_text": "जोसिन दिखे तो तुरंत अल्फा वन बोलो!",
+    "example_mnemonic": "प्रा-तेरा-डॉक्स — पर तेरा जोश दो!",
+    "example_map": [
+      "पर → Prazosin",
+      "तेरा → Terazosin",
+      "डॉक्स → Doxazosin"
+    ],
+    "quiz_word": "तेरा",
+    "quiz_answer": "Terazosin",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_008",
+    "chapter": "Cardiovascular",
+    "class_name": "Nitrates",
+    "class_hi": "नाइट्रेट्स (एंजाइना)",
+    "suffix": "Nitro / -nitrate",
+    "trick_title": "NITRO या NITRATE!",
+    "trick_hi": "नाम में नाइट्रो या नाइट्रेट शब्द दिखे तो सीने के दर्द यानी एंजाइना की दवा! ट्रिक: 'नाइट' में सीना हल्का करे।",
+    "drugs": [
+      "Nitroglycerin",
+      "Isosorbide dinitrate",
+      "Isosorbide mononitrate",
+      "Erythrityl tetranitrate",
+      "Pentaerythritol tetranitrate"
+    ],
+    "key_point": "Nitro/Nitrate = Vasodilator for Angina",
+    "quiz_drug": "Nitroglycerin",
+    "hook_tag": "नाइट्रेट पहचानो!",
+    "hook_text": "सीने की दवा का एक शब्द ट्रिक!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Nitro - Isoso - Isoso - Eryth - Penta!",
+    "example_map": [
+      "Nitro → Nitroglycerin",
+      "Isoso → Isosorbide dinitrate",
+      "Isoso → Isosorbide mononitrate",
+      "Eryth → Erythrityl tetranitrate",
+      "Penta → Pentaerythritol tetranitrate"
+    ],
+    "quiz_word": "Nitro",
+    "quiz_answer": "Nitroglycerin",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_009",
+    "chapter": "Cardiovascular",
+    "class_name": "PDE-3 Inhibitors",
+    "class_hi": "पीडीई-थ्री इनहिबिटर्स",
+    "suffix": "-rinone",
+    "trick_title": "आखिरी में RINONE!",
+    "trick_hi": "इनामरीनोन और मिलरीनोन — दोनों के अंत में रीनोन (-rinone)! ट्रिक: 'री-नोन' = दिल को नया जोश दे।",
+    "drugs": [
+      "Inamrinone",
+      "Milrinone"
+    ],
+    "key_point": "अंत में -rinone = PDE-3 Inhibitor (Inodilator)",
+    "quiz_drug": "Milrinone",
+    "hook_tag": "रीनोन की जोड़ी!",
+    "hook_text": "दिल की पंपिंग दवा की सुपर ट्रिक!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Inamr - Milri!",
+    "example_map": [
+      "Inamr → Inamrinone",
+      "Milri → Milrinone"
+    ],
+    "quiz_word": "Inamr",
+    "quiz_answer": "Inamrinone",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_010",
+    "chapter": "Cardiovascular",
+    "class_name": "Vaptans",
+    "class_hi": "वैप्टन्स (एडीएच ब्लॉकर)",
+    "suffix": "-vaptan",
+    "trick_title": "आखिरी में VAPTAN!",
+    "trick_hi": "टोलवैप्टन और कॉनीवैप्टन — दोनों के अंत में वैप्टन (-vaptan)! ट्रिक: 'वी' से वैसोप्रेसिन, 'वी' से वैप्टन।",
+    "drugs": [
+      "Tolvaptan",
+      "Conivaptan"
+    ],
+    "key_point": "अंत में -vaptan = Vasopressin Receptor Antagonist",
+    "quiz_drug": "Tolvaptan",
+    "hook_tag": "वैप्टन = वैसोप्रेसिन!",
+    "hook_text": "वैप्टन सुनते ही रिसेप्टर का नाम बताओ!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Tolva - Coniv!",
+    "example_map": [
+      "Tolva → Tolvaptan",
+      "Coniv → Conivaptan"
+    ],
+    "quiz_word": "Tolva",
+    "quiz_answer": "Tolvaptan",
+    "target_system": "हृदय व रक्तचाप तंत्र (Cardiovascular)"
+  },
+  {
+    "id": "pharma_011",
+    "chapter": "Renal",
+    "class_name": "Loop Diuretics",
+    "class_hi": "लूप डाइयुरेटिक्स",
+    "suffix": "-semide",
+    "trick_title": "आखिरी में SEMIDE!",
+    "trick_hi": "फ्यूरोसेमाइड और टोरसेमाइड — दोनों में सेमाइड (-semide)! ट्रिक: हेनले के लूप में 'सेम' स्पीड से पानी बाहर।",
+    "drugs": [
+      "Furosemide",
+      "Torsemide"
+    ],
+    "key_point": "अंत में -semide = High-Ceiling Loop Diuretic",
+    "quiz_drug": "Furosemide",
+    "hook_tag": "सेमाइड = लूप डाइयुरेटिक!",
+    "hook_text": "लूप डाइयुरेटिक याद करने की शॉर्टकट!",
+    "example_mnemonic": "फ्यूज़ हुआ तो तोड़ दो!",
+    "example_map": [
+      "फ्यूज़ → Furosemide",
+      "तोड़ → Torsemide"
+    ],
+    "quiz_word": "तोड़",
+    "quiz_answer": "Torsemide",
+    "target_system": "गुर्दा व मूत्र तंत्र (Renal)"
+  },
+  {
+    "id": "pharma_012",
+    "chapter": "Renal",
+    "class_name": "Thiazide Diuretics",
+    "class_hi": "थियाजाइड डाइयुरेटिक्स",
+    "suffix": "-thiazide / Inda-",
+    "trick_title": "THIAZIDE शब्द देखो!",
+    "trick_hi": "क्लोरोथियाजाइड, हाइड्रोक्लोरोथियाजाइड और इंडापामाइड! ट्रिक: नाम में ही 'थियाजाइड' छुपा है।",
+    "drugs": [
+      "Chlorothiazide",
+      "Hydrochlorothiazide",
+      "Indapamide"
+    ],
+    "key_point": "Thiazides = DCT पर Na-Cl सिंपोर्टर रोके",
+    "quiz_drug": "Hydrochlorothiazide",
+    "hook_tag": "थियाजाइड आसान ट्रिक!",
+    "hook_text": "थियाजाइड ग्रुप को तुरंत कैसे पहचानें?",
+    "example_mnemonic": "क्लोरो-हाइड्रो के साथ इंडिया!",
+    "example_map": [
+      "क्लोरो → Chlorothiazide",
+      "हाइड्रो → Hydrochlorothiazide",
+      "इंडिया → Indapamide"
+    ],
+    "quiz_word": "इंडिया",
+    "quiz_answer": "Indapamide",
+    "target_system": "गुर्दा व मूत्र तंत्र (Renal)"
+  },
+  {
+    "id": "pharma_013",
+    "chapter": "Renal",
+    "class_name": "K+ Sparing Diuretics",
+    "class_hi": "पोटेशियम स्पेयरिंग डाइयुरेटिक",
+    "suffix": "AST ट्रिक",
+    "trick_title": "ट्रिक: A - S - T!",
+    "trick_hi": "तीन ही मुख्य नाम हैं — ए (Amiloride), एस (Spironolactone), टी (Triamterene)! पोटेशियम बचाएं तो 'ए-एस-टी' याद रखें।",
+    "drugs": [
+      "Amiloride",
+      "Spironolactone",
+      "Triamterene"
+    ],
+    "key_point": "AST = Amiloride, Spironolactone, Triamterene",
+    "quiz_drug": "Spironolactone",
+    "hook_tag": "AST से पोटेशियम बचाओ!",
+    "hook_text": "पोटेशियम बचाने वाली तीन दवाइयों की ट्रिक!",
+    "example_mnemonic": "ए-एस-टी — अमित, सोहन, टीना!",
+    "example_map": [
+      "अमित → Amiloride",
+      "सोहन → Spironolactone",
+      "टीना → Triamterene"
+    ],
+    "quiz_word": "सोहन",
+    "quiz_answer": "Spironolactone",
+    "target_system": "गुर्दा व मूत्र तंत्र (Renal)"
+  },
+  {
+    "id": "pharma_014",
+    "chapter": "Autonomic",
+    "class_name": "Reversible Anti-ChE",
+    "class_hi": "रिवर्सिबल एंटीकोलिनएस्टरेज़",
+    "suffix": "-stigmine",
+    "trick_title": "आखिरी में STIGMINE!",
+    "trick_hi": "फाइसोस्टिग्मीन, नियोस्टिग्मीन, पायरिडोस्टिग्मीन, रीवास्टिग्मीन! ट्रिक: स्टिग्मीन + एड्रोफोनियम = रिवर्सिबल एंटी-सीएचई।",
+    "drugs": [
+      "Physostigmine",
+      "Neostigmine",
+      "Pyridostigmine",
+      "Rivastigmine",
+      "Edrophonium"
+    ],
+    "key_point": "-stigmine = Reversible Anticholinesterase",
+    "quiz_drug": "Neostigmine",
+    "hook_tag": "स्टिग्मीन ट्रिक!",
+    "hook_text": "स्टिग्मीन वाली दवाइयों की झटपट ट्रिक!",
+    "example_mnemonic": "फीस नई, प्यारी रीवा एड पर!",
+    "example_map": [
+      "फीस → Physostigmine",
+      "नई → Neostigmine",
+      "प्यारी → Pyridostigmine",
+      "रीवा → Rivastigmine",
+      "एड → Edrophonium"
+    ],
+    "quiz_word": "रीवा",
+    "quiz_answer": "Rivastigmine",
+    "target_system": "स्वायत्त तंत्रिका तंत्र (Autonomic)"
+  },
+  {
+    "id": "pharma_015",
+    "chapter": "Autonomic",
+    "class_name": "Nasal Decongestants",
+    "class_hi": "नेज़ल डीकंजेस्टेंट्स",
+    "suffix": "-zoline",
+    "trick_title": "आखिरी में ZOLINE!",
+    "trick_hi": "ज़ाइलोमेटाज़ोलिन, ऑक्सीमेटाज़ोलिन, नेफ़ाज़ोलिन! ट्रिक: बंद नाक खोलने के लिए 'ज़ोलिन' स्प्रे याद रखो।",
+    "drugs": [
+      "Xylometazoline",
+      "Oxymetazoline",
+      "Naphazoline"
+    ],
+    "key_point": "अंत में -zoline = Alpha-Agonist Nasal Decongestant",
+    "quiz_drug": "Oxymetazoline",
+    "hook_tag": "ज़ोलिन = बंद नाक ट्रिक!",
+    "hook_text": "ज़ोलिन नाम सुनते ही कौन सी दवा?",
+    "example_mnemonic": "ज़ाइलो ने ऑक्सी से नफा कमाया!",
+    "example_map": [
+      "ज़ाइलो → Xylometazoline",
+      "ऑक्सी → Oxymetazoline",
+      "नफा → Naphazoline"
+    ],
+    "quiz_word": "ज़ाइलो",
+    "quiz_answer": "Xylometazoline",
+    "target_system": "स्वायत्त तंत्रिका तंत्र (Autonomic)"
+  },
+  {
+    "id": "pharma_016",
+    "chapter": "Autonomic",
+    "class_name": "SABA / LABA Bronchodilators",
+    "class_hi": "बीटा-टू ब्रोंकोडायलेटर्स",
+    "suffix": "-terol / -buterol",
+    "trick_title": "आखिरी में TEROL!",
+    "trick_hi": "बाम्ब्यूटेरोल, फॉर्मोटेरोल, लिवैल्ब्यूटेरोल, सालमेटेरोल, पिरब्यूटेरोल! ट्रिक: 'टेरोल' आए तो फेफड़े खोल दे।",
+    "drugs": [
+      "Bambuterol",
+      "Formoterol",
+      "Levalbuterol",
+      "Salmeterol",
+      "Pirbuterol"
+    ],
+    "key_point": "अंत में -terol = Beta-2 Agonist Bronchodilator",
+    "quiz_drug": "Salmeterol",
+    "hook_tag": "टेरोल = सांस की दवा!",
+    "hook_text": "दमा के इनहेलर में टेरोल का राज़!",
+    "example_mnemonic": "बंबू फॉर्म से लीव लेकर, साल के पीर बने!",
+    "example_map": [
+      "बंबू → Bambuterol",
+      "फॉर्म → Formoterol",
+      "लीव → Levalbuterol",
+      "साल → Salmeterol",
+      "पीर → Pirbuterol"
+    ],
+    "quiz_word": "बंबू",
+    "quiz_answer": "Bambuterol",
+    "target_system": "स्वायत्त तंत्रिका तंत्र (Autonomic)"
+  },
+  {
+    "id": "pharma_017",
+    "chapter": "Autacoids & Resp",
+    "class_name": "Triptans (Migraine)",
+    "class_hi": "ट्रिप्टन्स (माइग्रेन)",
+    "suffix": "-triptan",
+    "trick_title": "आखिरी में TRIPTAN!",
+    "trick_hi": "सुमाट्रिप्टन, रिज़ाट्रिप्टन, ज़ोलमिट्रिप्टन, नाराट्रिप्टन! ट्रिक: तेज़ माइग्रेन में दिमाग को 'ट्रिप' से बचाए।",
+    "drugs": [
+      "Sumatriptan",
+      "Rizatriptan",
+      "Zolmitriptan",
+      "Naratriptan",
+      "Almotriptan",
+      "Eletriptan",
+      "Frovatriptan"
+    ],
+    "key_point": "अंत में -triptan = 5-HT1B/1D Agonist (Acute Migraine)",
+    "quiz_drug": "Sumatriptan",
+    "hook_tag": "ट्रिप्टन = माइग्रेन ट्रिक!",
+    "hook_text": "माइग्रेन की सभी दवाइयाँ एक ट्रिक में!",
+    "example_mnemonic": "सुमन, रिया, ज़ोया, नारा, आलम, एली और फ्रो!",
+    "example_map": [
+      "सुमन → Sumatriptan",
+      "रिया → Rizatriptan",
+      "ज़ोया → Zolmitriptan",
+      "नारा → Naratriptan",
+      "आलम → Almotriptan",
+      "एली → Eletriptan",
+      "फ्रो → Frovatriptan"
+    ],
+    "quiz_word": "रिया",
+    "quiz_answer": "Rizatriptan",
+    "target_system": "श्वसन व सूजन तंत्र (Respiratory/Pain)"
+  },
+  {
+    "id": "pharma_018",
+    "chapter": "Autacoids & Resp",
+    "class_name": "Leukotriene Modifiers",
+    "class_hi": "ल्यूकोट्राइन ब्लॉकर्स",
+    "suffix": "-lukast / Zileuton",
+    "trick_title": "आखिरी में LUKAST!",
+    "trick_hi": "मोंटेलुकास्ट और ज़फ़िरलुकास्ट में 'लुकास्ट' छुपा है! साथ में ज़ील्यूटॉन = ल्यूकोट्राइन सिंथेसिस रोके।",
+    "drugs": [
+      "Montelukast",
+      "Zafirlukast",
+      "Zileuton"
+    ],
+    "key_point": "-lukast = Leukotriene Receptor Antagonist",
+    "quiz_drug": "Montelukast",
+    "hook_tag": "लुकास्ट ट्रिक!",
+    "hook_text": "दमा और एलर्जी की लुकास्ट पहचान!",
+    "example_mnemonic": "मोंटी और ज़फ़ीर ज़िले में!",
+    "example_map": [
+      "मोंटी → Montelukast",
+      "ज़फ़ीर → Zafirlukast",
+      "ज़िले → Zileuton"
+    ],
+    "quiz_word": "ज़िले",
+    "quiz_answer": "Zileuton",
+    "target_system": "श्वसन व सूजन तंत्र (Respiratory/Pain)"
+  },
+  {
+    "id": "pharma_019",
+    "chapter": "Autacoids & Resp",
+    "class_name": "COX-2 Inhibitors",
+    "class_hi": "सेलेक्टिव कॉक्स-टू इनहिबिटर्स",
+    "suffix": "-coxib",
+    "trick_title": "आखिरी में COXIB!",
+    "trick_hi": "इटोरीकोक्सिब और पारेकोक्सिब! ट्रिक: नाम के अंदर ही 'कोक्स-इब' लिखा है यानी कॉक्स-टू को रोकने वाली दवा।",
+    "drugs": [
+      "Etoricoxib",
+      "Parecoxib"
+    ],
+    "key_point": "अंत में -coxib = Highly Selective COX-2 Inhibitor",
+    "quiz_drug": "Etoricoxib",
+    "hook_tag": "कोक्सिब = कॉक्स-टू!",
+    "hook_text": "नाम में ही क्लास का नाम छुपा है!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Etori - Parec!",
+    "example_map": [
+      "Etori → Etoricoxib",
+      "Parec → Parecoxib"
+    ],
+    "quiz_word": "Etori",
+    "quiz_answer": "Etoricoxib",
+    "target_system": "श्वसन व सूजन तंत्र (Respiratory/Pain)"
+  },
+  {
+    "id": "pharma_020",
+    "chapter": "CNS",
+    "class_name": "Benzodiazepines (BZDs)",
+    "class_hi": "बेंज़ोडायज़ेपाइन्स",
+    "suffix": "-pam / -lam",
+    "trick_title": "PAM और LAM पकड़ो!",
+    "trick_hi": "डायज़ेपाम, लोराज़ेपाम, क्लोनाज़ेपाम, अल्प्राज़ोलैम, मिडाज़ोलैम! ट्रिक: पम या लम दिखे तो समझो बीज़ेडडी नींद की दवा।",
+    "drugs": [
+      "Diazepam",
+      "Lorazepam",
+      "Clonazepam",
+      "Alprazolam",
+      "Midazolam",
+      "Chlordiazepoxide",
+      "Flurazepam",
+      "Clobazam"
+    ],
+    "key_point": "-pam / -lam = Benzodiazepine (GABA-A पर असर)",
+    "quiz_drug": "Alprazolam",
+    "hook_tag": "पम-लम = बीज़ेडडी ट्रिक!",
+    "hook_text": "नींद व घबराहट की दवा की बेस्ट ट्रिक!",
+    "example_mnemonic": "दिया, लोरा, क्लोना, अल्प्रा, मिडा, क्लोर, फ्लो, क्लोब!",
+    "example_map": [
+      "दिया → Diazepam",
+      "लोरा → Lorazepam",
+      "क्लोना → Clonazepam",
+      "अल्प्रा → Alprazolam",
+      "मिडा → Midazolam",
+      "क्लोर → Chlordiazepoxide"
+    ],
+    "quiz_word": "दिया",
+    "quiz_answer": "Diazepam",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_021",
+    "chapter": "CNS",
+    "class_name": "Z-Drugs (Hypnotics)",
+    "class_hi": "ज़ेड-ड्रग्स (नॉन-बीज़ेडडी)",
+    "suffix": "Z- से शुरुआत",
+    "trick_title": "शुरुआत में Z देखो!",
+    "trick_hi": "ज़ोलपीडेम, ज़ोपिक्लोन, ज़ालेप्लॉन और एस्ज़ोपिक्लोन! ट्रिक: नींद आए 'ज़्ज़्ज़' (Z) से — वही ज़ेड-ड्रग्स।",
+    "drugs": [
+      "Zolpidem",
+      "Zopiclone",
+      "Zaleplon",
+      "Eszopiclone"
+    ],
+    "key_point": "Z-drugs = Non-Benzodiazepine Hypnotics",
+    "quiz_drug": "Zolpidem",
+    "hook_tag": "Z से नींद की दवा!",
+    "hook_text": "नॉन-बीज़ेडडी नींद की दवा एक अक्षर से!",
+    "example_mnemonic": "ज़ोया, ज़ोपी, ज़ाले, एस्ज़ो — सब ज़ेड से सो गए!",
+    "example_map": [
+      "ज़ोया → Zolpidem",
+      "ज़ोपी → Zopiclone",
+      "ज़ाले → Zaleplon",
+      "एस्ज़ो → Eszopiclone"
+    ],
+    "quiz_word": "ज़ाले",
+    "quiz_answer": "Zaleplon",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_022",
+    "chapter": "CNS",
+    "class_name": "Local Anaesthetics",
+    "class_hi": "लोकल एनेस्थेटिक्स",
+    "suffix": "-caine",
+    "trick_title": "आखिरी में CAINE!",
+    "trick_hi": "लिग्नोकेन, बुपिवाकेन, प्रोकेन, रोपिवाकेन, बेंज़ोकेन! ट्रिक: सुन्न करे 'केन' — जहां लगे वहां दर्द गुम।",
+    "drugs": [
+      "Lignocaine",
+      "Bupivacaine",
+      "Procaine",
+      "Ropivacaine",
+      "Mepivacaine",
+      "Prilocaine",
+      "Benzocaine",
+      "Tetracaine"
+    ],
+    "key_point": "अंत में -caine = Local Anaesthetic (Na+ channel blocker)",
+    "quiz_drug": "Bupivacaine",
+    "hook_tag": "केन = सुन्न करने वाली दवा!",
+    "hook_text": "सुन्न करने की सारी दवाइयाँ एक ट्रिक में!",
+    "example_mnemonic": "लीना, बूपी, प्रो, रोपी — मेप-प्रि-बेंज़-टेट्रा!",
+    "example_map": [
+      "लीना → Lignocaine",
+      "बूपी → Bupivacaine",
+      "प्रो → Procaine",
+      "रोपी → Ropivacaine",
+      "मेप → Mepivacaine",
+      "प्रि → Prilocaine"
+    ],
+    "quiz_word": "बूपी",
+    "quiz_answer": "Bupivacaine",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_023",
+    "chapter": "CNS",
+    "class_name": "Opioids (Fentanyl Group)",
+    "class_hi": "सिंथेटिक ओपिओइड्स",
+    "suffix": "-fentanil",
+    "trick_title": "आखिरी में FENTANIL!",
+    "trick_hi": "अल्फेंटानिल, सुफेंटानिल, रेमीफेंटानिल! ट्रिक: फेंटानिल परिवार के तीनों नाम तेज़ सिंथेटिक ओपिओइड दर्द निवारक हैं।",
+    "drugs": [
+      "Alfentanil",
+      "Sufentanil",
+      "Remifentanil",
+      "Methadone",
+      "Tramadol",
+      "Tapentadol",
+      "Pethidine"
+    ],
+    "key_point": "-fentanil = Potent Synthetic Opioid Analgesics",
+    "quiz_drug": "Remifentanil",
+    "hook_tag": "फेंटानिल ग्रुप ट्रिक!",
+    "hook_text": "सिंथेटिक ओपिओइड पहचानने का शॉर्टकट!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Alfen - Sufen - Remif - Metha - Trama - Tapen!",
+    "example_map": [
+      "Alfen → Alfentanil",
+      "Sufen → Sufentanil",
+      "Remif → Remifentanil",
+      "Metha → Methadone",
+      "Trama → Tramadol",
+      "Tapen → Tapentadol",
+      "Pethi → Pethidine"
+    ],
+    "quiz_word": "Alfen",
+    "quiz_answer": "Alfentanil",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_024",
+    "chapter": "CNS",
+    "class_name": "Tricyclic Antidepressants",
+    "class_hi": "ट्राईसाइक्लिक एंटीडिप्रेसेंट्स",
+    "suffix": "-triptyline / -pramine",
+    "trick_title": "TRIPTYLINE और PRAMINE!",
+    "trick_hi": "एमिट्रिप्टीलिन, प्रोट्रिप्टीलिन और इमिप्रामाइन, क्लोमिप्रामाइन, डेसिप्रामाइन! ट्रिक: 'ट्रिप्टीलिन' व 'प्रामाइन' = टीसीए।",
+    "drugs": [
+      "Amitriptyline",
+      "Protriptyline",
+      "Imipramine",
+      "Clomipramine",
+      "Desipramine",
+      "Doxepin",
+      "Dothiepin",
+      "Amoxapine"
+    ],
+    "key_point": "-triptyline / -pramine = TCA Antidepressants",
+    "quiz_drug": "Amitriptyline",
+    "hook_tag": "टीसीए पहचान ट्रिक!",
+    "hook_text": "टीसीए दवाइयाँ एक लाइन में याद!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Amitr - Protr - Imipr - Clomi - Desip - Doxep!",
+    "example_map": [
+      "Amitr → Amitriptyline",
+      "Protr → Protriptyline",
+      "Imipr → Imipramine",
+      "Clomi → Clomipramine",
+      "Desip → Desipramine",
+      "Doxep → Doxepin",
+      "Dothi → Dothiepin",
+      "Amoxa → Amoxapine"
+    ],
+    "quiz_word": "Amitr",
+    "quiz_answer": "Amitriptyline",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_025",
+    "chapter": "CNS",
+    "class_name": "Atypical Antipsychotics",
+    "class_hi": "एटिपिकल एंटीसाइकोटिक्स",
+    "suffix": "-pine / -done",
+    "trick_title": "PINE और DONE पकड़ो!",
+    "trick_hi": "क्लोज़ापाइन, ओलेंज़ापाइन, क्वेटियापाइन और रिस्पेरीडोन, ज़िप्रासीडोन! ट्रिक: 'पाइन' और 'डोन' = एटिपिकल।",
+    "drugs": [
+      "Clozapine",
+      "Olanzapine",
+      "Quetiapine",
+      "Risperidone",
+      "Ziprasidone",
+      "Aripiprazole",
+      "Amisulpride",
+      "Zotepine"
+    ],
+    "key_point": "-pine / -done = Atypical Antipsychotics",
+    "quiz_drug": "Olanzapine",
+    "hook_tag": "पाइन-डोन ट्रिक!",
+    "hook_text": "एटिपिकल एंटीसाइकोटिक्स याद कैसे रखें?",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Cloza - Olanz - Queti - Rispe - Zipra - Aripi!",
+    "example_map": [
+      "Cloza → Clozapine",
+      "Olanz → Olanzapine",
+      "Queti → Quetiapine",
+      "Rispe → Risperidone",
+      "Zipra → Ziprasidone",
+      "Aripi → Aripiprazole",
+      "Amisu → Amisulpride",
+      "Zotep → Zotepine"
+    ],
+    "quiz_word": "Cloza",
+    "quiz_answer": "Clozapine",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_026",
+    "chapter": "CNS",
+    "class_name": "SSRIs",
+    "class_hi": "एसएसआरआई (सेरोटोनिन)",
+    "suffix": "-xetine / -talopram",
+    "trick_title": "XETINE व TALOPRAM!",
+    "trick_hi": "फ़्लुओक्सेटिन, पैरोक्सेटिन, डैपोक्सेटिन और सिटालोप्राम, एससिटालोप्राम, सर्ट्रालीन! ये सब एसएसआरआई क्लास हैं।",
+    "drugs": [
+      "Fluoxetine",
+      "Paroxetine",
+      "Dapoxetine",
+      "Fluvoxamine",
+      "Citalopram",
+      "Escitalopram",
+      "Sertraline"
+    ],
+    "key_point": "SSRIs = Selective Serotonin Reuptake Inhibitors",
+    "quiz_drug": "Escitalopram",
+    "hook_tag": "एसएसआरआई सुपर ट्रिक!",
+    "hook_text": "सेरोटोनिन बढ़ाने वाली दवा कैसे पहचानें?",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Fluox - Parox - Dapox - Fluvo - Cital - Escit!",
+    "example_map": [
+      "Fluox → Fluoxetine",
+      "Parox → Paroxetine",
+      "Dapox → Dapoxetine",
+      "Fluvo → Fluvoxamine",
+      "Cital → Citalopram",
+      "Escit → Escitalopram",
+      "Sertr → Sertraline"
+    ],
+    "quiz_word": "Fluox",
+    "quiz_answer": "Fluoxetine",
+    "target_system": "मस्तिष्क व तंत्रिका तंत्र (CNS)"
+  },
+  {
+    "id": "pharma_027",
+    "chapter": "GI",
+    "class_name": "PPIs (Acid Control)",
+    "class_hi": "प्रोटोन पंप इनहिबिटर्स",
+    "suffix": "-prazole",
+    "trick_title": "आखिरी में PRAZOLE!",
+    "trick_hi": "पैंटोप्राज़ोल, लैंसोप्राज़ोल, राबेप्राज़ोल! ट्रिक: पेट की एसिडिटी 'प्राज़ोल' से शांत — अंत में प्राज़ोल पक्का।",
+    "drugs": [
+      "Pantoprazole",
+      "Lansoprazole",
+      "Rabeprazole"
+    ],
+    "key_point": "अंत में -prazole = Proton Pump Inhibitor (PPI)",
+    "quiz_drug": "Pantoprazole",
+    "hook_tag": "प्राज़ोल = एसिडिटी ट्रिक!",
+    "hook_text": "एसिडिटी की दवा पहचानो एक सेकंड में!",
+    "example_mnemonic": "पंत, लैंसो और राबे — तीनों पेट के राही!",
+    "example_map": [
+      "पंत → Pantoprazole",
+      "लैंसो → Lansoprazole",
+      "राबे → Rabeprazole"
+    ],
+    "quiz_word": "राबे",
+    "quiz_answer": "Rabeprazole",
+    "target_system": "पाचन तंत्र (GI System)"
+  },
+  {
+    "id": "pharma_028",
+    "chapter": "GI",
+    "class_name": "5-HT3 Antagonists",
+    "class_hi": "एंटी-इमेटिक सेट्रॉन ग्रुप",
+    "suffix": "-setron",
+    "trick_title": "आखिरी में SETRON!",
+    "trick_hi": "ऑन्डेनसेट्रॉन, ग्रैनिसेट्रॉन, पैलोनोसेट्रॉन, डोलसेट्रॉन! ट्रिक: उल्टी रोकने वाला 'सेट्रॉन' हमेशा याद रखें।",
+    "drugs": [
+      "Ondansetron",
+      "Granisetron",
+      "Palonosetron",
+      "Dolasetron",
+      "Ramosetron"
+    ],
+    "key_point": "अंत में -setron = 5-HT3 Antagonist (Antiemetic)",
+    "quiz_drug": "Ondansetron",
+    "hook_tag": "सेट्रॉन = उल्टी रोको!",
+    "hook_text": "उल्टी की हर दवा के अंत में क्या होता है?",
+    "example_mnemonic": "ओम, ग्रैनी, पालो, डोला, राम!",
+    "example_map": [
+      "ओम → Ondansetron",
+      "ग्रैनी → Granisetron",
+      "पालो → Palonosetron",
+      "डोला → Dolasetron",
+      "राम → Ramosetron"
+    ],
+    "quiz_word": "पालो",
+    "quiz_answer": "Palonosetron",
+    "target_system": "पाचन तंत्र (GI System)"
+  },
+  {
+    "id": "pharma_029",
+    "chapter": "GI",
+    "class_name": "H2 Blockers",
+    "class_hi": "एच-टू ब्लॉकर्स",
+    "suffix": "-tidine",
+    "trick_title": "आखिरी में TIDINE!",
+    "trick_hi": "रैनीटीडीन, फ़ैमोटीडीन, निज़ाटीडीन, लाफ़ुटीडीन! ट्रिक: अंत में 'टीडीन' यानी एच-टू रिसेप्टर ब्लॉकर।",
+    "drugs": [
+      "Ranitidine",
+      "Famotidine",
+      "Nizatidine",
+      "Lafutidine"
+    ],
+    "key_point": "अंत में -tidine = H2-Receptor Antagonist",
+    "quiz_drug": "Famotidine",
+    "hook_tag": "टीडीन = एच-टू ब्लॉकर!",
+    "hook_text": "टीडीन और प्राज़ोल में फर्क याद करो!",
+    "example_mnemonic": "रानी, फेमस, निज़ा और लाफू — सब टीडीन!",
+    "example_map": [
+      "रानी → Ranitidine",
+      "फेमस → Famotidine",
+      "निज़ा → Nizatidine",
+      "लाफू → Lafutidine"
+    ],
+    "quiz_word": "निज़ा",
+    "quiz_answer": "Nizatidine",
+    "target_system": "पाचन तंत्र (GI System)"
+  },
+  {
+    "id": "pharma_030",
+    "chapter": "GI",
+    "class_name": "Prokinetics",
+    "class_hi": "प्रोकाइनेटिक दवाइयाँ",
+    "suffix": "-pride",
+    "trick_title": "आखिरी में PRIDE!",
+    "trick_hi": "सिसाप्राइड, इटोप्राइड, मोसाप्राइड और साथ में डॉम्पेरिडोन, मेटोक्लोप्रामाइड! ट्रिक: पेट को 'प्राइड' से आगे बढ़ाएं।",
+    "drugs": [
+      "Cisapride",
+      "Itopride",
+      "Mosapride",
+      "Domperidone",
+      "Metoclopramide",
+      "Levosulpiride"
+    ],
+    "key_point": "-pride = Prokinetic Agent (GI motility बढ़ाए)",
+    "quiz_drug": "Itopride",
+    "hook_tag": "प्राइड = प्रोकाइनेटिक!",
+    "hook_text": "प्रोकाइनेटिक दवाइयों की आसान पहचान!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Cisap - Itopr - Mosap - Dompe - Metoc - Levos!",
+    "example_map": [
+      "Cisap → Cisapride",
+      "Itopr → Itopride",
+      "Mosap → Mosapride",
+      "Dompe → Domperidone",
+      "Metoc → Metoclopramide",
+      "Levos → Levosulpiride"
+    ],
+    "quiz_word": "Cisap",
+    "quiz_answer": "Cisapride",
+    "target_system": "पाचन तंत्र (GI System)"
+  },
+  {
+    "id": "pharma_031",
+    "chapter": "Coagulation",
+    "class_name": "LMWH (Blood Thinners)",
+    "class_hi": "लो मॉलिक्यूलर वेट हेपारिन",
+    "suffix": "-parin",
+    "trick_title": "आखिरी में PARIN!",
+    "trick_hi": "इनोक्सापेरिन, डैल्टेपेरिन, आर्डेपेरिन, रेवीपेरिन! ट्रिक: हेपारिन का छोटा भाई — अंत में 'पेरिन' जरूर।",
+    "drugs": [
+      "Enoxaparin",
+      "Dalteparin",
+      "Ardeparin",
+      "Reviparin"
+    ],
+    "key_point": "अंत में -parin = Low Molecular Weight Heparin",
+    "quiz_drug": "Enoxaparin",
+    "hook_tag": "पेरिन = थिनर ट्रिक!",
+    "hook_text": "हेपारिन परिवार की पहचान एक ट्रिक में!",
+    "example_mnemonic": "इना, डेल्टा, आर्डे, रेवी — चारों पेरिन!",
+    "example_map": [
+      "इना → Enoxaparin",
+      "डेल्टा → Dalteparin",
+      "आर्डे → Ardeparin",
+      "रेवी → Reviparin"
+    ],
+    "quiz_word": "डेल्टा",
+    "quiz_answer": "Dalteparin",
+    "target_system": "रक्त स्कंदन तंत्र (Blood/Coagulation)"
+  },
+  {
+    "id": "pharma_032",
+    "chapter": "Coagulation",
+    "class_name": "P2Y12 Antiplatelets",
+    "class_hi": "पीटूवाई-बारह एंटीप्लेटलेट्स",
+    "suffix": "-grel / Ticlo-",
+    "trick_title": "आखिरी में GREL!",
+    "trick_hi": "क्लोपिडोग्रेल, प्रासुग्रेल, कैंग्रेलोर, टिकाग्रेलोर! ट्रिक: 'ग्रेल' यानी प्लेटलेट्स को चिपकने से रोकने वाली टीम।",
+    "drugs": [
+      "Clopidogrel",
+      "Prasugrel",
+      "Cangrelor",
+      "Ticagrelor",
+      "Ticlopidine"
+    ],
+    "key_point": "grel = P2Y12 Receptor Antagonist",
+    "quiz_drug": "Clopidogrel",
+    "hook_tag": "ग्रेल = एंटीप्लेटलेट!",
+    "hook_text": "क्लोपिडोग्रेल ग्रुप को कैसे पहचानें?",
+    "example_mnemonic": "क्लो, प्रासु, कैन, टिका, टिक्लो!",
+    "example_map": [
+      "क्लो → Clopidogrel",
+      "प्रासु → Prasugrel",
+      "कैन → Cangrelor",
+      "टिका → Ticagrelor",
+      "टिक्लो → Ticlopidine"
+    ],
+    "quiz_word": "प्रासु",
+    "quiz_answer": "Prasugrel",
+    "target_system": "रक्त स्कंदन तंत्र (Blood/Coagulation)"
+  },
+  {
+    "id": "pharma_033",
+    "chapter": "Endocrine",
+    "class_name": "SGLT2 Inhibitors",
+    "class_hi": "एसजीएलटी-टू इनहिबिटर्स",
+    "suffix": "-gliflozin",
+    "trick_title": "आखिरी में GLIFLOZIN!",
+    "trick_hi": "कैनाग्लिफ़्लोज़िन और डैपाग्लिफ़्लोज़िन! ट्रिक: ग्लूकोज़ को पेशाब के ज़रिए 'फ़्लो' करा दें — ग्लिफ़्लोज़िन।",
+    "drugs": [
+      "Canagliflozin",
+      "Dapagliflozin"
+    ],
+    "key_point": "अंत में -gliflozin = SGLT2 Inhibitor (Diabetes)",
+    "quiz_drug": "Dapagliflozin",
+    "hook_tag": "ग्लिफ़्लोज़िन शुगर ट्रिक!",
+    "hook_text": "शुगर की नई क्लास कैसे याद रखें?",
+    "example_mnemonic": "कैन और डापा — ग्लूकोज़ फ्लो करा!",
+    "example_map": [
+      "कैन → Canagliflozin",
+      "डापा → Dapagliflozin"
+    ],
+    "quiz_word": "डापा",
+    "quiz_answer": "Dapagliflozin",
+    "target_system": "हार्मोन व मेटाबोलिक तंत्र (Endocrine)"
+  },
+  {
+    "id": "pharma_034",
+    "chapter": "Endocrine",
+    "class_name": "GLP-1 Agonists",
+    "class_hi": "जीएलपी-वन एगोनिस्ट्स",
+    "suffix": "-glutide",
+    "trick_title": "आखिरी में GLUTIDE!",
+    "trick_hi": "लिराग्लूटाइड, डूलाग्लूटाइड, अल्बिग्लूटाइड! ट्रिक: 'ग्लू' से ग्लूकोज़ और 'टाइड' से काबू — ग्लूटाइड।",
+    "drugs": [
+      "Liraglutide",
+      "Dulaglutide",
+      "Albiglutide"
+    ],
+    "key_point": "अंत में -glutide = GLP-1 Receptor Agonist",
+    "quiz_drug": "Liraglutide",
+    "hook_tag": "ग्लूटाइड पहचान ट्रिक!",
+    "hook_text": "ग्लूटाइड सुनते ही डायबिटीज क्लास बताओ!",
+    "example_mnemonic": "लीरा, दूला, अल्बी — तीनों ग्लूटाइड!",
+    "example_map": [
+      "लीरा → Liraglutide",
+      "दूला → Dulaglutide",
+      "अल्बी → Albiglutide"
+    ],
+    "quiz_word": "दूला",
+    "quiz_answer": "Dulaglutide",
+    "target_system": "हार्मोन व मेटाबोलिक तंत्र (Endocrine)"
+  },
+  {
+    "id": "pharma_035",
+    "chapter": "Endocrine",
+    "class_name": "Antithyroid Thioamides",
+    "class_hi": "थायोएमाइड एंटीथायराइड",
+    "suffix": "CMP ट्रिक",
+    "trick_title": "ट्रिक: C - M - P!",
+    "trick_hi": "सी से कार्बीमाज़ोल, एम से मेथीमाज़ोल और पी से प्रोपाइलथायोयूरैसिल! बस तीन अक्षर — सीएमपी याद रखो।",
+    "drugs": [
+      "Carbimazole",
+      "Methimazole",
+      "Propylthiouracil"
+    ],
+    "key_point": "CMP = Thyroid Hormone Synthesis Inhibitors",
+    "quiz_drug": "Carbimazole",
+    "hook_tag": "CMP = थायरॉयड ट्रिक!",
+    "hook_text": "एंटीथायराइड दवाइयों के लिए तीन अक्षर!",
+    "example_mnemonic": "कार, मेथी और पीटीयू — CMP थायराइड टीम!",
+    "example_map": [
+      "कार → Carbimazole",
+      "मेथी → Methimazole",
+      "पीटीयू → Propylthiouracil"
+    ],
+    "quiz_word": "मेथी",
+    "quiz_answer": "Methimazole",
+    "target_system": "हार्मोन व मेटाबोलिक तंत्र (Endocrine)"
+  },
+  {
+    "id": "pharma_036",
+    "chapter": "Chemotherapy",
+    "class_name": "First-Line Anti-TB",
+    "class_hi": "फर्स्ट लाइन एंटी-टीबी",
+    "suffix": "RIPES ट्रिक",
+    "trick_title": "ट्रिक: R - I - P - E - S!",
+    "trick_hi": "आर = रिफ़ैम्पिन, आई = आइसोनियाज़िड, पी = पाइराज़िनामाइड, ई = इथैम्ब्यूटॉल, एस = स्ट्रेप्टोमाइसिन! राइप्स याद रखो।",
+    "drugs": [
+      "Rifampin",
+      "Isoniazid",
+      "Pyrazinamide",
+      "Ethambutol",
+      "Streptomycin"
+    ],
+    "key_point": "RIPES = First-Line Antitubercular Drugs",
+    "quiz_drug": "Pyrazinamide",
+    "hook_tag": "RIPES = टीबी ट्रिक!",
+    "hook_text": "टीबी की फर्स्ट लाइन दवा कभी नहीं भूलोगे!",
+    "example_mnemonic": "आर-आई-पी-ई-एस — राज, ईशा, पिया, एकता, सीनू!",
+    "example_map": [
+      "राज (R) → Rifampin",
+      "ईशा (I) → Isoniazid",
+      "पिया (P) → Pyrazinamide",
+      "एकता (E) → Ethambutol",
+      "सीनू (S) → Streptomycin"
+    ],
+    "quiz_word": "पिया",
+    "quiz_answer": "Pyrazinamide",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_037",
+    "chapter": "Chemotherapy",
+    "class_name": "Carbapenems",
+    "class_hi": "कार्बापेनम एंटीबायोटिक्स",
+    "suffix": "-penem",
+    "trick_title": "आखिरी में PENEM!",
+    "trick_hi": "इमिपेनम, मेरोपेनम, डोरीपेनम, अर्टापेनम, फ़ैरोपेनम! ट्रिक: नाम के अंत में 'पेनम' यानी कार्बापेनम बीटा-लैक्टम।",
+    "drugs": [
+      "Imipenem",
+      "Meropenem",
+      "Doripenem",
+      "Ertapenem",
+      "Faropenem"
+    ],
+    "key_point": "अंत में -penem = Carbapenem Antibiotics",
+    "quiz_drug": "Meropenem",
+    "hook_tag": "पेनम = कार्बापेनम!",
+    "hook_text": "कार्बापेनम पहचानने की सबसे आसान ट्रिक!",
+    "example_mnemonic": "इमी, मेरा, डोरी, अर्थ और फेरो!",
+    "example_map": [
+      "इमी → Imipenem",
+      "मेरा → Meropenem",
+      "डोरी → Doripenem",
+      "अर्थ → Ertapenem",
+      "फेरो → Faropenem"
+    ],
+    "quiz_word": "डोरी",
+    "quiz_answer": "Doripenem",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_038",
+    "chapter": "Chemotherapy",
+    "class_name": "Antifungal Azoles",
+    "class_hi": "एज़ोल एंटीफंगल दवाइयाँ",
+    "suffix": "-conazole",
+    "trick_title": "आखिरी में CONAZOLE!",
+    "trick_hi": "फ़्लुकोनाज़ोल, इट्राकोनाज़ोल, कीटोकोनाज़ोल, क्लोट्रीमाज़ोल, मिकोनाज़ोल! ट्रिक: 'एज़ोल' आए तो फंगस को भगाए।",
+    "drugs": [
+      "Fluconazole",
+      "Itraconazole",
+      "Ketoconazole",
+      "Clotrimazole",
+      "Miconazole",
+      "Econazole",
+      "Posaconazole"
+    ],
+    "key_point": "अंत में -azole / -conazole = Antifungal Azoles",
+    "quiz_drug": "Fluconazole",
+    "hook_tag": "एज़ोल = एंटीफंगल ट्रिक!",
+    "hook_text": "फंगल इंफेक्शन की दवाइयाँ एक शब्द से!",
+    "example_mnemonic": "फ्लू, इत्रा, कीटो, क्लो, मिको, इको, पोसा!",
+    "example_map": [
+      "फ्लू → Fluconazole",
+      "इत्रा → Itraconazole",
+      "कीटो → Ketoconazole",
+      "क्लो → Clotrimazole",
+      "मिको → Miconazole",
+      "पोसा → Posaconazole"
+    ],
+    "quiz_word": "इत्रा",
+    "quiz_answer": "Itraconazole",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_039",
+    "chapter": "Chemotherapy",
+    "class_name": "Aminoglycosides",
+    "class_hi": "अमिनोग्लाइकोसाइड्स",
+    "suffix": "-mycin / -micin",
+    "trick_title": "MYCIN और MICIN देखो!",
+    "trick_hi": "जेंटामाइसिन, एमिकासिन, कैनामाइसिन, नियोमाइसिन, स्ट्रेप्टोमाइसिन, टोब्रामाइसिन! ज़्यादातर में मायसिन या कसीन आता है।",
+    "drugs": [
+      "Gentamicin",
+      "Amikacin",
+      "Kanamycin",
+      "Neomycin",
+      "Streptomycin",
+      "Netilmicin",
+      "Paromomycin",
+      "Sisomicin"
+    ],
+    "key_point": "-micin / -mycin = Aminoglycoside Antibiotics",
+    "quiz_drug": "Amikacin",
+    "hook_tag": "माइसिन ग्रुप ट्रिक!",
+    "hook_text": "अमिनोग्लाइकोसाइड्स कैसे याद रखें?",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Genta - Amika - Kanam - Neomy - Strep - Netil!",
+    "example_map": [
+      "Genta → Gentamicin",
+      "Amika → Amikacin",
+      "Kanam → Kanamycin",
+      "Neomy → Neomycin",
+      "Strep → Streptomycin",
+      "Netil → Netilmicin",
+      "Parom → Paromomycin",
+      "Sisom → Sisomicin"
+    ],
+    "quiz_word": "Genta",
+    "quiz_answer": "Gentamicin",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_040",
+    "chapter": "Chemotherapy",
+    "class_name": "Antiherpes Antivirals",
+    "class_hi": "एंटी-हर्पीज़ एंटीवायरल",
+    "suffix": "-clovir",
+    "trick_title": "आखिरी में CLOVIR!",
+    "trick_hi": "एसाइक्लोविर, वैलासाइक्लोविर, फ़ैमसाइक्लोविर, गैन्साइक्लोविर! ट्रिक: 'क्लोविर' यानी हर्पीज़ वायरस रोकने वाली दवा।",
+    "drugs": [
+      "Acyclovir",
+      "Valacyclovir",
+      "Famciclovir",
+      "Ganciclovir"
+    ],
+    "key_point": "अंत में -clovir = Anti-Herpes Antiviral Agents",
+    "quiz_drug": "Acyclovir",
+    "hook_tag": "क्लोविर = एंटीवायरल!",
+    "hook_text": "वायरस की दवा पहचानो क्लोविर से!",
+    "example_mnemonic": "एसी, वाला, फैमिली और गैंग — चारों क्लोविर!",
+    "example_map": [
+      "एसी → Acyclovir",
+      "वाला → Valacyclovir",
+      "फैमिली → Famciclovir",
+      "गैंग → Ganciclovir"
+    ],
+    "quiz_word": "गैंग",
+    "quiz_answer": "Ganciclovir",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_041",
+    "chapter": "Chemotherapy",
+    "class_name": "Protease Inhibitors (HIV)",
+    "class_hi": "प्रोटिएज़ इनहिबिटर्स",
+    "suffix": "-navir",
+    "trick_title": "आखिरी में NAVIR!",
+    "trick_hi": "अटाज़ानाविर, डारुनाविर, इंडिनाविर, लोपिनाविर, एम्प्रेनाविर! ट्रिक: एचआईवी प्रोटिएज़ रोकने वाली 'ना-वीर' सेना।",
+    "drugs": [
+      "Atazanavir",
+      "Darunavir",
+      "Indinavir",
+      "Lopinavir",
+      "Amprenavir",
+      "Fosamprenavir"
+    ],
+    "key_point": "अंत में -navir = HIV Protease Inhibitor",
+    "quiz_drug": "Darunavir",
+    "hook_tag": "नाविर = एचआईवी ट्रिक!",
+    "hook_text": "प्रोटिएज़ इनहिबिटर एक शब्द में याद!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Ataza - Darun - Indin - Lopin - Ampre - Fosam!",
+    "example_map": [
+      "Ataza → Atazanavir",
+      "Darun → Darunavir",
+      "Indin → Indinavir",
+      "Lopin → Lopinavir",
+      "Ampre → Amprenavir",
+      "Fosam → Fosamprenavir"
+    ],
+    "quiz_word": "Ataza",
+    "quiz_answer": "Atazanavir",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_042",
+    "chapter": "Chemotherapy",
+    "class_name": "Platinum Anticancer",
+    "class_hi": "प्लैटिनम एंटीकैंसर ग्रुप",
+    "suffix": "-platin",
+    "trick_title": "आखिरी में PLATIN!",
+    "trick_hi": "सिसप्लैटिन, कार्बोप्लैटिन और ऑक्सैलिप्लैटिन! ट्रिक: तीनों के अंत में 'प्लैटिन' — यानी प्लैटिनम कंपाउंड।",
+    "drugs": [
+      "Cisplatin",
+      "Carboplatin",
+      "Oxaliplatin"
+    ],
+    "key_point": "अंत में -platin = Platinum-Containing Compounds",
+    "quiz_drug": "Carboplatin",
+    "hook_tag": "प्लैटिन ग्रुप ट्रिक!",
+    "hook_text": "प्लैटिनम एंटीकैंसर दवाइयाँ झटपट पहचानो!",
+    "example_mnemonic": "सिस, कार्बो और ऑक्स — तीनों प्लैटिन!",
+    "example_map": [
+      "सिस → Cisplatin",
+      "कार्बो → Carboplatin",
+      "ऑक्स → Oxaliplatin"
+    ],
+    "quiz_word": "कार्बो",
+    "quiz_answer": "Carboplatin",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_043",
+    "chapter": "Chemotherapy",
+    "class_name": "Taxanes & Vinca",
+    "class_hi": "टैक्सेन व विंका एल्कलाइड",
+    "suffix": "-taxel / Vin-",
+    "trick_title": "TAXEL और VIN!",
+    "trick_hi": "पैक्लिटैक्सेल व डॉसेटैक्सेल = टैक्सेन! विंक्रिस्टिन व विनब्लास्टिन = विंका एल्कलाइड! शुरुआत और अंत देखो, तुरंत याद।",
+    "drugs": [
+      "Paclitaxel",
+      "Docetaxel",
+      "Vincristine",
+      "Vinblastine"
+    ],
+    "key_point": "-taxel = Taxanes | Vin- = Vinca Alkaloids",
+    "quiz_drug": "Paclitaxel",
+    "hook_tag": "टैक्सेल और विन ट्रिक!",
+    "hook_text": "दोनों क्लास एक ही वीडियो में याद!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Pacli - Docet - Vincr - Vinbl!",
+    "example_map": [
+      "Pacli → Paclitaxel",
+      "Docet → Docetaxel",
+      "Vincr → Vincristine",
+      "Vinbl → Vinblastine"
+    ],
+    "quiz_word": "Pacli",
+    "quiz_answer": "Paclitaxel",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_044",
+    "chapter": "Miscellaneous",
+    "class_name": "mTOR Inhibitors",
+    "class_hi": "एम-टॉर इनहिबिटर्स",
+    "suffix": "-limus",
+    "trick_title": "आखिरी में LIMUS!",
+    "trick_hi": "सिरोलिमस, एवरोलिमस, टेमसिरोलिमस! ट्रिक: इम्यून सिस्टम को धीमा करे 'लिमस' ग्रुप (अंग प्रत्यारोपण में उपयोगी)।",
+    "drugs": [
+      "Sirolimus",
+      "Everolimus",
+      "Temsirolimus"
+    ],
+    "key_point": "अंत में -limus = mTOR Inhibitor Immunosuppressant",
+    "quiz_drug": "Sirolimus",
+    "hook_tag": "लिमस = एम-टॉर ट्रिक!",
+    "hook_text": "इम्यूनोसप्रेसेंट की लिमस पहचान!",
+    "example_mnemonic": "सिरो, एवरो, टेम — तीनों लिमस!",
+    "example_map": [
+      "सिरो → Sirolimus",
+      "एवरो → Everolimus",
+      "टेम → Temsirolimus"
+    ],
+    "quiz_word": "एवरो",
+    "quiz_answer": "Everolimus",
+    "target_system": "प्रतिरक्षा व विशेष तंत्र (Immunology)"
+  },
+  {
+    "id": "pharma_045",
+    "chapter": "Miscellaneous",
+    "class_name": "Monoclonal Antibodies",
+    "class_hi": "मोनोक्लोनल एंटीबॉडीज़",
+    "suffix": "-mab",
+    "trick_title": "आखिरी में MAB!",
+    "trick_hi": "एलिरोक्यूमैब, इवोलोक्यूमैब, एब्सिक्सीमैब! ट्रिक: एम से मोनोक्लोनल, ए से एंटी, बी से बॉडी — यानी मैब (-mab)।",
+    "drugs": [
+      "Alirocumab",
+      "Evolocumab",
+      "Abciximab"
+    ],
+    "key_point": "अंत में -mab = Monoclonal Antibody",
+    "quiz_drug": "Evolocumab",
+    "hook_tag": "मैब = एंटीबॉडी ट्रिक!",
+    "hook_text": "नाम के पीछे मैब दिखे तो तुरंत पहचानो!",
+    "example_mnemonic": "शुरुआती शब्द जोड़कर बोलो: Aliro - Evolo - Abcix!",
+    "example_map": [
+      "Aliro → Alirocumab",
+      "Evolo → Evolocumab",
+      "Abcix → Abciximab"
+    ],
+    "quiz_word": "Aliro",
+    "quiz_answer": "Alirocumab",
+    "target_system": "प्रतिरक्षा व विशेष तंत्र (Immunology)"
+  },
+  {
+    "id": "pharma_046",
+    "chapter": "Chemotherapy",
+    "class_name": "Anthelmintics",
+    "class_hi": "कृमिनाशक (एल्बेंडाज़ोल ग्रुप)",
+    "suffix": "-bendazole",
+    "trick_title": "आखिरी में BENDAZOLE!",
+    "trick_hi": "एल्बेंडाज़ोल, मेबेंडाज़ोल, थायाबेंडाज़ोल! ट्रिक: पेट के कीड़ों को 'बेंड' कर दे — वही बेंडाज़ोल।",
+    "drugs": [
+      "Albendazole",
+      "Mebendazole",
+      "Thiabendazole"
+    ],
+    "key_point": "अंत में -bendazole = Anthelmintic (पेट के कीड़े)",
+    "quiz_drug": "Albendazole",
+    "hook_tag": "बेंडाज़ोल ट्रिक!",
+    "hook_text": "कृमि की दवाइयाँ एक ट्रिक में याद!",
+    "example_mnemonic": "अलबेला, मेब और थाया — कीड़ों को बेंड किया!",
+    "example_map": [
+      "अलबेला → Albendazole",
+      "मेब → Mebendazole",
+      "थाया → Thiabendazole"
+    ],
+    "quiz_word": "मेब",
+    "quiz_answer": "Mebendazole",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_047",
+    "chapter": "Chemotherapy",
+    "class_name": "Anti-Influenza Agents",
+    "class_hi": "एंटी-इन्फ्लुएंजा दवाइयाँ",
+    "suffix": "-amivir / -tadine",
+    "trick_title": "AMIVIR व TADINE!",
+    "trick_hi": "ओसेल्टामिविर, ज़ानामिविर, पेरामिविर और अमैंटाडीन, रिमैंटाडीन! ट्रिक: फ्लू में 'अमी-वीर' बन कर लड़ें।",
+    "drugs": [
+      "Oseltamivir",
+      "Zanamivir",
+      "Peramivir",
+      "Amantadine",
+      "Rimantadine"
+    ],
+    "key_point": "-amivir / -tadine = Anti-Influenza Antivirals",
+    "quiz_drug": "Oseltamivir",
+    "hook_tag": "फ्लू की अमीवीर ट्रिक!",
+    "hook_text": "इन्फ्लुएंजा की पाँचों दवाइयाँ एक साथ याद!",
+    "example_mnemonic": "ओसेल, ज़ाना, पेरा — अमन और रीमा!",
+    "example_map": [
+      "ओसेल → Oseltamivir",
+      "ज़ाना → Zanamivir",
+      "पेरा → Peramivir",
+      "अमन → Amantadine",
+      "रीमा → Rimantadine"
+    ],
+    "quiz_word": "ज़ाना",
+    "quiz_answer": "Zanamivir",
+    "target_system": "संक्रमण व कैंसर (Chemotherapy)"
+  },
+  {
+    "id": "pharma_048",
+    "chapter": "Autacoids & Resp",
+    "class_name": "Antimalarial Quinolines",
+    "class_hi": "एंटीमलेरियल क्विनोलीन ग्रुप",
+    "suffix": "-quine",
+    "trick_title": "आखिरी में QUINE!",
+    "trick_hi": "क्लोरोक्विन, प्राइमाक्विन, अमोडियाक्विन, टैफ़ेनोक्विन, पाइपेराक्विन! ट्रिक: 'क्विन' यानी मलेरिया की रानी टीम।",
+    "drugs": [
+      "Chloroquine",
+      "Primaquine",
+      "Amodiaquine",
+      "Tafenoquine",
+      "Piperaquine"
+    ],
+    "key_point": "अंत में -quine = Antimalarial Aminoquinolines",
+    "quiz_drug": "Primaquine",
+    "hook_tag": "क्विन = मलेरिया ट्रिक!",
+    "hook_text": "मलेरिया की दवाइयाँ क्विन से पहचानो!",
+    "example_mnemonic": "क्लोरो, प्राइमा, अमो, टैफ, पाइप — पाँचों क्विन!",
+    "example_map": [
+      "क्लोरो → Chloroquine",
+      "प्राइमा → Primaquine",
+      "अमो → Amodiaquine",
+      "टैफ → Tafenoquine",
+      "पाइप → Piperaquine"
+    ],
+    "quiz_word": "प्राइमा",
+    "quiz_answer": "Primaquine",
+    "target_system": "श्वसन व सूजन तंत्र (Respiratory/Pain)"
+  }
+]
