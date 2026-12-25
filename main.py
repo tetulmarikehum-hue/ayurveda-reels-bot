@@ -1,3 +1,4 @@
+
 """Ayurveda reels bot (manual run).  Gyan + tips + classical formulations (yog) as animated classroom reels.
 
 Usage (local or GitHub Actions):
@@ -67,9 +68,9 @@ ALLOWED_BGM = {"calm", "warm", "bright", "mystic"}
 SR = 24000
 LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
 MAX_REEL_SECONDS = 58.0
-CTA_HIGHLIGHT = "कमेंट में अपनी राय लिखिए, वीडियो सेव करें, और पूरी जानकारी के लिए यूट्यूब चैनल व आयुर्वेद ऐप देखें।"
-CTA_FULL = "कमेंट में अपनी राय लिखिए और वीडियो सेव कर लीजिए! इसकी संपूर्ण जानकारी और नोट्स हमारे यूट्यूब चैनल और आयुर्वेद ऐप पर उपलब्ध हैं। चैनल सब्सक्राइब करें और ऐप डाउनलोड करें।"
-BRAND = {"yog": "YouTube & आयुर्वेद ऐप  |  शास्त्रीय योग", "gyan": "YouTube & आयुर्वेद ऐप  |  आयुर्वेद ज्ञान", "tips": "YouTube & आयुर्वेद ऐप  |  घरेलू सुझाव", "pharma": "YouTube & आयुर्वेद ऐप  |  फार्मा ट्रिक"}
+CTA_HIGHLIGHT = "कमेंट में अपनी राय लिखिए, वीडियो सेव करें, और जुड़िए आयुर्वेद के मल्टीवर्स से — आज ही आयुरवर्स ऐप डाउनलोड करें!"
+CTA_FULL = "कमेंट में अपनी राय लिखिए और वीडियो सेव कर लीजिए! इसके संपूर्ण नोट्स हमारे यूट्यूब चैनल पर हैं। जुड़िए आयुर्वेद के मल्टीवर्स से — चैनल सब्सक्राइब करें और आज ही आयुरवर्स ऐप डाउनलोड करें!"
+BRAND = {"yog": "YouTube & AyurVerse  |  शास्त्रीय योग", "gyan": "YouTube & AyurVerse  |  आयुर्वेद ज्ञान", "tips": "YouTube & AyurVerse  |  घरेलू सुझाव", "pharma": "YouTube & AyurVerse  |  फार्मा ट्रिक"}
 EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿", "pharma": "💊"}
 
 
@@ -539,16 +540,16 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
     pics = card_pictures(script)
     pics.setdefault("intro", board_image(script["board_art"]))
     if is_highlight:
-        cta_card = V.make_card("YouTube & आयुर्वेद ऐप", ["पूरा वीडियो देखें", "YouTube चैनल व ऐप पर"])
+        cta_card = V.make_card("AyurVerse ऐप", ["आयुर्वेद का मल्टीवर्स", "YouTube चैनल व ऐप पर"])
     else:
-        cta_card = V.make_card("YouTube & आयुर्वेद ऐप", ["संपूर्ण जानकारी व नोट्स", "YouTube चैनल सब्सक्राइब करें", "प्ले स्टोर से ऐप डाउनलोड करें"])
+        cta_card = V.make_card("AyurVerse ऐप", ["आयुर्वेद का मल्टीवर्स", "YouTube चैनल सब्सक्राइब करें", "प्ले स्टोर से डाउनलोड करें"])
     fx = th.get("fx")
     scene = animator.Scene(
         lines=line_objs, envelope=env, duration=duration, background=theme_background(theme), herb=pics["intro"],
         title_layer=V.make_title(script["title"], script.get("subtitle", ""), ""),
         hook_layer=V.make_hook_banner(script["hook_text"], script.get("hook_tag") or "रुकिए! क्या आप जानते हैं?"),
         cards=card_imgs, cta_images=app_images() or [pics["intro"]], cta_card=cta_card, cta_start=timeline[-1][1],
-        brand=BRAND.get(script["kind"], "YouTube & आयुर्वेद ऐप"), props=th.get("props"), card_pics=pics, fx=fx if fx and "dust" not in fx else None,
+        brand=BRAND.get(script["kind"], "YouTube & AyurVerse"), props=th.get("props"), card_pics=pics, fx=fx if fx and "dust" not in fx else None,
     )
     out = WORK_DIR / f"reel_{sid}_{variant_type}.mp4"
     t0 = time.time()
