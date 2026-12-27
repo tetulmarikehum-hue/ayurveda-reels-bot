@@ -3113,68 +3113,6 @@
     "supervised": false
   },
   {
-    "id": "7:15",
-    "chapter": 7,
-    "form": "churna",
-    "form_hi": "चूर्ण",
-    "name": "त्रिफला चूर्ण",
-    "spoken": "त्रिफला चूर्ण",
-    "variant": "",
-    "qualifier": "",
-    "synonyms": [],
-    "ingredients": [
-      {
-        "name": "हरीतकी",
-        "kind": "herb"
-      },
-      {
-        "name": "बिभीतक",
-        "kind": "herb"
-      },
-      {
-        "name": "आमलकी",
-        "kind": "herb"
-      }
-    ],
-    "uses": [
-      {
-        "hi": "आनाह",
-        "en": "Distension of abdomen due to obstruction to passage of urine and stools"
-      },
-      {
-        "hi": "प्रमेह",
-        "en": "Urinary disorders"
-      },
-      {
-        "hi": "नेत्ररोग",
-        "en": "Eye disorder"
-      },
-      {
-        "hi": "कफपित्तरोग",
-        "en": "Disease due to Kapha doṣa and Pitta doṣa"
-      },
-      {
-        "hi": "कुष्ठ",
-        "en": "Diseases of skin"
-      },
-      {
-        "hi": "मन्दाग्नि",
-        "en": "Impaired digestive fire"
-      },
-      {
-        "hi": "अरुचि",
-        "en": "Tastelessness"
-      },
-      {
-        "hi": "विषमज्वर",
-        "en": "Intermittent fever"
-      }
-    ],
-    "special": [],
-    "external_only": false,
-    "supervised": false
-  },
-  {
     "id": "7:14",
     "chapter": 7,
     "form": "churna",

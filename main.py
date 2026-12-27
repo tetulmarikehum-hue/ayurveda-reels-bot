@@ -1,4 +1,3 @@
-
 """Ayurveda reels bot (manual run).  Gyan + tips + classical formulations (yog) as animated classroom reels.
 
 Usage (local or GitHub Actions):
@@ -30,7 +29,7 @@ import audiomix
 import themes
 import visuals as V
 from characters import build_all as build_characters
-from content import gyan as C_GYAN, pharma as C_PHARMA, tips as C_TIPS, yog as C_YOG
+from content import gyan as C_GYAN, pharma as C_PHARMA, preloaded as C_PRE, tips as C_TIPS, yog as C_YOG
 import requests
 from textutil import normalize_for_tts, tts_pronounce, validate_line, validate_script
 
@@ -488,8 +487,12 @@ def _ensure_telegram_size(video_path: Path, max_mb: float = 48.0) -> None:
 
 def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_type: str) -> tuple[Path, dict]:
     is_highlight = (variant_type == "highlight")
+    pre = C_PRE.get(item_id(kind, item)) if kind in ("yog", "gyan", "tips", "pharma") and not is_highlight else None
     if item.get("id") == "custom" or kind == "custom":
         script = item
+    elif pre is not None:
+        script = pre
+        print(f"source=preloaded ({script['id']})")
     elif kind == "yog":
         if is_highlight:
             script = C_YOG.build(item, seed, set(history["recent_hooks"][-12:]))
