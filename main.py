@@ -423,17 +423,67 @@ def card_pictures(script: dict) -> dict:
 
 
 # ---------------------------------------------------------------- telegram
+def _compress_for_telegram(video: Path) -> Path:
+    """Re-encode video slightly smaller if Telegram upload hits SSL write timeout."""
+    slim = video.with_name(video.stem + "_tg.mp4")
+    cmd = [
+        "ffmpeg", "-y", "-i", str(video),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+        "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+        str(slim),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return slim
+
+
 def send_to_telegram(video: Path, caption: str) -> None:
     import requests
     if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
         print("Telegram token/chat id nahi mila, delivery skip (video artifact me milega).")
         return
-    with open(video, "rb") as vf:
-        r = requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo",
-                          data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption[:1024], "supports_streaming": True,
-                                "width": V.W, "height": V.H}, files={"video": vf}, timeout=300)
-    r.raise_for_status()
-    print("Telegram par bhej diya.")
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo"
+    upload_path = video
+    size_mb = video.stat().st_size / (1024 * 1024)
+    if size_mb > 35:
+        print(f"Video {size_mb:.1f} MB hai, Telegram ke liye compress kar rahe hain...")
+        try:
+            upload_path = _compress_for_telegram(video)
+            print(f"Compressed: {upload_path.stat().st_size / (1024 * 1024):.1f} MB")
+        except Exception as ce:
+            print(f"Compression skip ({ce})")
+            upload_path = video
+
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            with open(upload_path, "rb") as vf:
+                r = requests.post(
+                    url,
+                    data={
+                        "chat_id": TELEGRAM_CHAT_ID,
+                        "caption": caption[:1024],
+                        "supports_streaming": True,
+                        "width": V.W,
+                        "height": V.H,
+                    },
+                    files={"video": vf},
+                    timeout=(30, 300),
+                )
+            r.raise_for_status()
+            print(f"Telegram par bhej diya (try {attempt}, {upload_path.stat().st_size / (1024 * 1024):.1f} MB).")
+            return
+        except Exception as e:
+            last_err = e
+            print(f"Telegram upload error (try {attempt}/3): {e}")
+            if attempt == 2 and upload_path == video:
+                try:
+                    upload_path = _compress_for_telegram(video)
+                    print(f"Retry ke liye compress kiya: {upload_path.stat().st_size / (1024 * 1024):.1f} MB")
+                except Exception as ce:
+                    print(f"Compression skip ({ce})")
+            if attempt < 3:
+                time.sleep(6 * attempt)
+    raise last_err
 
 
 # ---------------------------------------------------------------- full script builder + one reel
