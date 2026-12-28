@@ -265,7 +265,7 @@ def _build(rec, seed, avoid_hooks, trim):
         "id": "yog_" + rec["id"].replace(":", "_"), "kind": "yog", "form": rec["form"], "title": title,
         "subtitle": form_hi[:34], "hook_text": hook_banner, "hook_tag": rng.choice(TAGS), "board_art": "form_" + rec["form"],
         "cards": cards, "lines": lines, "hook_id": pid,
-        "caption": f"{name} ({form_hi}) — घटक ट्रिक: {ghatak_trick(herbs, 6)[0] or 'ग्रंथ अनुसार'}\nघर पर आज़माने से पहले वैद्य की सलाह ज़रूर लें।",
+        "caption": f"{name} ({form_hi}), घटक ट्रिक: {ghatak_trick(herbs, 6)[0] or 'ग्रंथ अनुसार'}\nघर पर आज़माने से पहले वैद्य की सलाह ज़रूर लें।",
         "hashtags": ["#आयुर्वेद", "#आयुर्वेदिकऔषधि", f[5], "#आयुर्वेदज्ञान"],
     }
     return s
@@ -333,97 +333,58 @@ if __name__ == "__main__":
 
 
 def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict:
-    """Complete, attractive, hooky multi-minute script covering ALL ingredients & uses of a yog."""
-    rng = random.Random(f"{rec['id']}-full-{seed}")
-    f = FORM_INFO[rec["form"]]
+    """Short, high-retention ~40s problem/use-first Yog Reel script."""
+    rng = random.Random(f"{rec['id']}-usefirst-{seed}")
     name, form_hi = rec["_name"], rec["form_hi"]
     uses = safe_uses(rec)
     ings = [i for i in rec["ingredients"] if _DEVA.match(i["name"])]
     herbs = [friendly_ing(i["name"]) for i in ings]
-    pats = _patterns(rec, uses)
-    fresh = [p for p in pats if not avoid_hooks or p[2] not in avoid_hooks]
-    pid, hook_q, hook_banner = rng.choice(fresh or pats)
+    hero = herbs[0] if herbs else "शास्त्रीय द्रव्य"
+    uses_short = ", ".join(uses[:3]) if uses else "विविध शास्त्रीय उपयोग"
+    hook_q = (
+        f"{uses_short} में सबसे ज़्यादा पूछा जाने वाला आयुर्वेदिक योग?"
+        if uses else f"{name} किस समस्या में सबसे ज़्यादा प्रयोग होता है?"
+    )
+    hook_banner = f"{uses[0]} का प्रसिद्ध योग?" if uses else f"{name} का मुख्य उपयोग"
 
-    cards: dict[str, tuple[str, list[str]]] = {}
-    intro_rows = [name, f"रूप: {form_hi}", "स्रोत: आयुर्वेदिक फार्मूलरी"]
-    if rec.get("special"):
-        intro_rows.append("विशेष: " + ", ".join(str(x) for x in rec["special"][:2]))
-    cards["intro"] = (form_hi[:18], intro_rows[:4])
-    cards["form"] = (f[1], f[2])
+    if rec.get("supervised"):
+        safety = "विशेष शुद्धि व विधि वाला योग है, केवल वैद्य की देखरेख में ही लें।"
+        safe_rows = ["घर पर कभी न बनाएँ", "केवल वैद्य की देखरेख में"]
+    elif rec.get("external_only") or rec["form"] in ("taila", "lepa", "netra"):
+        safety = "यह बाह्य प्रयोग व नस्य का योग है, विधि व मात्रा वैद्य से जानकर ही करें।"
+        safe_rows = ["बाह्य प्रयोग व नस्य योग", "वैद्य की सलाह ज़रूरी"]
+    else:
+        safety = "मात्रा व अनुपान व्यक्ति की प्रकृति पर निर्भर है, वैद्य की सलाह से ही लें।"
+        safe_rows = ["मात्रा व अनुपान वैद्य से जानें", "स्व-चिकित्सा से बचें"]
 
-    lines: list[tuple[str, str, str]] = [
-        ("chhatra", hook_q, "intro"),
-        ("vaid", f"बहुत बढ़िया सवाल! आज हम {name} की संपूर्ण शास्त्रीय जानकारी समझेंगे।", "intro"),
-        ("vaid", f"यह {form_hi} वर्ग का प्रसिद्ध आयुर्वेदिक योग है।", "intro"),
-        ("vaid", f[0], "form"),
+    quiz_q = f"{name} का मुख्य घटक कौन-सा द्रव्य है?"
+    cards = {
+        "hook": (form_hi[:18], [hook_banner[:38], "AyurVerse Fast Recap"]),
+        "reveal": (name[:18], [f"वर्ग: {form_hi}", f"राजा घटक: {hero}"[:38], "शास्त्रीय योग (AFI)"]),
+        "uses": ("उपयोग व सावधानी", [f"उपयोग: {uses_short}"[:38]] + safe_rows[:2]),
+        "quiz": ("कमेंट क्विज़", [quiz_q[:38], "पूरे घटक AyurVerse ऐप में"]),
+    }
+
+    lines = [
+        ("chhatra", f"गुरुजी, {hook_q}", "hook"),
+        ("vaid", f"यह है {name}! {form_hi} वर्ग का प्रसिद्ध शास्त्रीय योग, और इसका राजा घटक है {hero}।", "reveal"),
+        ("chhatri", "इसके मुख्य उपयोग और सावधानी क्या है?", "uses"),
+        ("vaid", f"यह {uses_short} में उपयोगी है। {safety}", "uses"),
+        ("chhatra2", "वाह, अब ये आसानी से याद रहेगा!", "uses"),
+        ("vaid", f"कमेंट में बताइए, {quiz_q} पूरे घटक आयुरवर्स ऐप में!", "quiz"),
     ]
 
-    # ALL Ingredients grouped cleanly (up to 10 herbs per card, spoken in groups of 4-5)
-    if herbs:
-        lines.append(("chhatri", "गुरुजी, इसमें कौन-कौन से मुख्य घटक पड़ते हैं?", "ing"))
-        total_n = len(ings)
-        if total_n >= 4:
-            lines.append(("vaid", f"सुनिए, इसमें कुल {num_words(total_n)} घटक द्रव्य बताए गए हैं।", "ing"))
-        for idx in range(0, len(herbs), 8):
-            chunk = herbs[idx: idx + 8]
-            part = (idx // 8) + 1
-            ckey = "ing" if part == 1 else f"ing_{part}"
-            ctitle = "मुख्य घटक" if part == 1 else f"मुख्य घटक ({part})"
-            cards[ckey] = (ctitle, _rows_join(chunk, limit=4, width=36) or ["घटक ग्रंथ में देखें"])
-            for j in range(0, len(chunk), 3):
-                sub = chunk[j: j + 3]
-                if len(sub) == 1:
-                    lines.append(("vaid", f"इसमें {sub[0]} भी प्रमुख घटक है।", ckey))
-                else:
-                    lines.append(("vaid", f"इसमें {', '.join(sub[:-1])} और {sub[-1]} पड़ते हैं।", ckey))
-            if idx + 8 < len(herbs):
-                lines.append(("chhatra2", "वाह गुरुजी, और कौन से द्रव्य मिलाए जाते हैं?", ckey))
-        t_code, t_rows = ghatak_trick(herbs, max_n=6)
-        if t_code and len(herbs) >= 2:
-            cards["trick"] = ("घटक याद ट्रिक", t_rows)
-            sample_pairs = ", ".join(
-                f"{_first_akshar(h)} से {h}" for h in herbs[:4] if _first_akshar(h)
-            )
-            lines.append(("chhatri", "गुरुजी, इतने सारे घटक कैसे याद रखें? कोई आसान ट्रिक बताइए!", "trick"))
-            lines.append(("vaid", f"बहुत आसान ट्रिक है — {t_code} याद रखो! जैसे {sample_pairs}।", "trick"))
-    else:
-        cards["ing"] = ("मुख्य घटक", ["घटक ग्रंथ में देखें"])
-        lines.append(("vaid", "इसके सभी घटक ग्रंथ में विस्तार से लिखे गए हैं।", "ing"))
-
-    # ALL Classical Uses grouped cleanly (4 per card)
-    lines.append(("chhatra2", rng.choice(ASK_USE), "uses"))
-    ext = " में बाहरी रूप से" if rec["form"] in ("taila", "lepa", "netra") else " में"
-    if uses:
-        for idx in range(0, len(uses), 3):
-            chunk = uses[idx: idx + 3]
-            part = (idx // 4) + 1
-            ckey = "uses" if part == 1 else f"uses_{part}"
-            ctitle = "ग्रंथों में उपयोग" if part == 1 else f"ग्रंथों में उपयोग ({part})"
-            cards[ckey] = (ctitle, [u[:38] for u in chunk])
-            if len(chunk) == 1:
-                lines.append(("vaid", f"ग्रंथों में इसे {chunk[0]} जैसी स्थिति{ext} बताया गया है।", ckey))
-            else:
-                lines.append(("vaid", f"ग्रंथों में इसे {', '.join(chunk[:-1])} और {chunk[-1]}{ext} उपयोगी बताया गया है।", ckey))
-        if len(uses) > 4:
-            lines.append(("chhatri", "अरे वाह! इसके उपयोग तो बहुत व्यापक हैं!", "uses"))
-    else:
-        cards["uses"] = ("ग्रंथों में उपयोग", ["सूची वैद्य परखते हैं"])
-        lines.append(("vaid", "इसके प्रयोग की सूची लंबी है, और उसे वैद्य ही परखकर तय करते हैं।", "uses"))
-
-    # Safety & Supervision
-    lines.append(("chhatri", rng.choice(REACT2), "safe"))
-    if rec.get("supervised"):
-        safe_txt = "नहीं! ऐसे योग में शुद्धि और विशेष विधि लगती है। इसे घर पर कभी न बनाएँ, केवल वैद्य की देखरेख में लें।"
-        safe_rows = ["घर पर कभी न बनाएँ", "विशेष शुद्धि ज़रूरी", "केवल वैद्य की देखरेख में"]
-    elif rec.get("external_only") or rec["form"] in ("lepa", "netra"):
-        safe_txt = "नहीं! यह बाहरी प्रयोग का योग है, और विधि सावधानी माँगती है। वैद्य की सलाह से ही लगाएँ।"
-        safe_rows = ["केवल बाहरी प्रयोग", "खाने के लिए नहीं", "वैद्य की सलाह से ही"]
-    else:
-        safe_txt = "नहीं! मात्रा, अनुपान और अवधि व्यक्ति की प्रकृति पर निर्भर करती है। इसलिए वैद्य की सलाह से ही लें।"
-        safe_rows = ["मात्रा व अनुपान महत्वपूर्ण", "अपने आप न शुरू करें", "वैद्य की सलाह ज़रूरी"]
-    cards["safe"] = ("सावधानी", safe_rows)
-    lines.append(("vaid", safe_txt, "safe"))
-    lines.append(("vaid", f"यही है {name} का पूरा शास्त्रीय परिचय, इसे अच्छे से याद रखिए।", "intro"))
+    caption = (
+        f"{hook_q}\n\n"
+        f"{name} ({form_hi})\n"
+        f"मुख्य घटक: {hero}\n"
+        f"उपयोग: {uses_short}\n"
+        f"सावधानी: {safety}\n\n"
+        f"कमेंट क्विज़: {quiz_q}\n"
+        f"पूरे घटक और नोट्स AyurVerse ऐप में!\n\n"
+        f"शैक्षिक जानकारी, चिकित्सकीय सलाह नहीं।\n"
+        f"#Ayurveda #AyurVerse #AyurvedicYog #BAMS #ClassicalAyurveda"
+    )
 
     return {
         "id": "yog_" + rec["id"].replace(":", "_"),
@@ -433,10 +394,8 @@ def build_full(rec: dict, seed: int = 0, avoid_hooks: set | None = None) -> dict
         "subtitle": form_hi[:34],
         "hook_text": hook_banner,
         "hook_tag": rng.choice(TAGS),
-        "board_art": "form_" + rec["form"],
+        "board_art": f"form_{rec['form']}",
         "cards": cards,
         "lines": lines,
-        "hook_id": pid,
-        "caption": f"{name} ({form_hi}) — घटक याद ट्रिक ({ghatak_trick(herbs, 6)[0] or 'ग्रंथ अनुसार'}), सभी घटक, उपयोग और सावधानियाँ।",
-        "hashtags": ["#आयुर्वेद", "#आयुर्वेदिकऔषधि", f[5], "#आयुर्वेदज्ञान"],
+        "caption": caption,
     }
