@@ -67,9 +67,16 @@ ALLOWED_BGM = {"calm", "warm", "bright", "mystic"}
 SR = 24000
 LEAD_IN, GAP, TAIL = 0.45, 0.28, 0.9
 MAX_REEL_SECONDS = 58.0
-CTA_HIGHLIGHT = "कमेंट में अपनी राय लिखिए, वीडियो सेव करें, और जुड़िए आयुर्वेद के मल्टीवर्स से — आज ही आयुरवर्स ऐप डाउनलोड करें!"
-CTA_FULL = "कमेंट में अपनी राय लिखिए और वीडियो सेव कर लीजिए! इसके संपूर्ण नोट्स हमारे यूट्यूब चैनल पर हैं। जुड़िए आयुर्वेद के मल्टीवर्स से — चैनल सब्सक्राइब करें और आज ही आयुरवर्स ऐप डाउनलोड करें!"
-BRAND = {"yog": "YouTube & AyurVerse  |  शास्त्रीय योग", "gyan": "YouTube & AyurVerse  |  आयुर्वेद ज्ञान", "tips": "YouTube & AyurVerse  |  घरेलू सुझाव", "pharma": "YouTube & AyurVerse  |  फार्मा ट्रिक"}
+CTA_HIGHLIGHT = "कमेंट में अपनी राय लिखें और अगली वीडियो के लिए फॉलो करें!"
+CTA_FULL = "इसे सेव कर लें और अगले भाग के लिए फॉलो करें!"
+CTA_BAMS = "एग्ज़ाम और ओपीडी रिवीज़न के लिए सेव करें, और पूरे नोट्स के लिए आयुरवर्स ऐप डाउनलोड करें!"
+CTA_PUBLIC = "अगले भाग के लिए फॉलो करें, और इसे उस दोस्त को शेयर करें जिसे यह जानना ज़रूरी है!"
+BRAND = {
+    "yog": "AyurVerse  |  शास्त्रीय योग (BAMS)",
+    "gyan": "AyurVerse  |  आयुर्वेद ज्ञान",
+    "tips": "AyurVerse  |  सरल स्वास्थ्य सुझाव",
+    "pharma": "AyurVerse  |  फार्मा ट्रिक (BAMS)",
+}
 EMOJI = {"yog": "🪔", "gyan": "📖", "tips": "🌿", "pharma": "💊"}
 
 
@@ -116,14 +123,24 @@ def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random
         if not hits:
             raise SystemExit(f"'{q}' ke liye koi gyan/tips/yog nahi mila.")
         return hits[0]
-    if kind == "rotate":
+    if kind == "ig_bams":
+        order = ["pharma", "yog", "gyan"]
+        prev = history["_batch"][-1] if history.get("_batch") else (history["made"][-1]["kind"] if history["made"] else None)
+        kind = order[(order.index(prev) + 1) % len(order)] if prev in order else "pharma"
+    elif kind == "yt_public":
+        order = ["tips", "gyan"]
+        prev = history["_batch"][-1] if history.get("_batch") else (history["made"][-1]["kind"] if history["made"] else None)
+        kind = order[(order.index(prev) + 1) % len(order)] if prev in order else "tips"
+    elif kind == "growth":
+        kind = rng.choices(["tips", "gyan"], weights=[70, 30])[0]
+    elif kind == "rotate":
         order = ["yog", "gyan", "tips", "pharma"]
         last = history["made"][-1]["kind"] if history["made"] else None
         kind = order[(order.index(last) + 1) % len(order)] if last in order else "yog"
         if len(history.get("_batch", [])):  # count>1 in one run: keep rotating
             kind = order[(order.index(history["_batch"][-1]) + 1) % len(order)]
     elif kind == "random":
-        kind = rng.choices(["yog", "gyan", "tips", "pharma"], weights=[4, 2, 2, 3])[0]
+        kind = rng.choices(["yog", "gyan", "tips", "pharma"], weights=[3, 2, 3, 3])[0]
     items = cat[kind]
     done = [m["id"] for m in history["made"] if m.get("kind") == kind]
     if mode == "next":
@@ -132,6 +149,14 @@ def pick(kind: str, cat: dict, history: dict, query: str, mode: str, rng: random
     fresh = [it for it in items if item_id(kind, it) not in done]
     if not fresh:
         fresh = [it for it in items if item_id(kind, it) not in done[-max(1, len(items) // 2):]] or items
+    # If any fresh item belongs to a numbered series, pick the next episode in sequence.
+    def _ep_num(it):
+        m = re.match(r"^(\d+)", str(it.get("series_ep", "")).strip())
+        return int(m.group(1)) if m else 9999
+    series_fresh = [it for it in fresh if it.get("series") and it.get("series_ep")]
+    if series_fresh:
+        series_fresh.sort(key=lambda it: (str(it.get("series")), _ep_num(it)))
+        return kind, series_fresh[0]
     return kind, rng.choice(fresh)
 
 
@@ -488,37 +513,17 @@ def send_to_telegram(video: Path, caption: str) -> None:
 
 # ---------------------------------------------------------------- full script builder + one reel
 def build_full_gyan_or_tips(item: dict) -> dict:
-    """Expand a gyan/tips script into an attractive, hooky multi-minute full informative class."""
+    """Clean 4-beat non-repetitive gyan/tips script (zero mechanical card-row echoing)."""
     s = dict(item)
-    base_lines = list(item["lines"])
-    cards = dict(item["cards"])
-    lines = list(base_lines)
-
-    # Add deep-dive walkthrough for every card after intro so every point is explained clearly
-    covered_cards = {c for _, _, c in base_lines if c}
-    extra_prompts = [
-        ("chhatra2", "गुरुजी, यही बात तो ज़्यादातर लोग नज़रअंदाज़ करते हैं — इसे विस्तार से समझाइए!"),
-        ("chhatri", "वाह! इसके मुख्य बिंदु एक बार फिर सरल भाषा में बताइए गुरुजी।"),
-        ("chhatra", "गुरुजी, इसे याद रखने का आसान तरीका भी बताइए!"),
-    ]
-    turn = 0
-    for ckey, (ctitle, rows) in cards.items():
-        if ckey == "intro":
-            continue
-        who_q, q_txt = extra_prompts[turn % len(extra_prompts)]
-        turn += 1
-        lines.append((who_q, f"गुरुजी, {ctitle} के मुख्य बिंदु विस्तार से समझाइए?", ckey))
-        for r in rows:
-            clean_r = re.sub(r"[A-Za-z]+", "", str(r)).strip(" :;-•")
-            if clean_r:
-                lines.append(("vaid", f"ध्यान से सुनिए, {clean_r}।", ckey))
-
-    lines.append(("chhatri", f"वाह गुरुजी! मतलब {item['title']} का ये नियम अपनाकर हम बड़ी गलती से बच सकते हैं।", "intro"))
-    lines.append(("vaid", f"बिल्कुल सही! यही {item['title']} का असली सार है। वीडियो सेव कर लीजिए और कमेंट में बताइए — आप आज से क्या बदलने वाले हैं?", "intro"))
+    lines = list(item["lines"])
+    title = item["title"]
+    # Keep dialogue crisp and story-led; add at most 1 short takeaway line if under 6 lines.
+    if len(lines) < 6:
+        last_card = lines[-1][2] if lines else "intro"
+        lines.append(("chhatri", f"वाह गुरुजी! मतलब {title} का यह सूत्र रोज़ की ज़िंदगी में बहुत काम का है।", last_card))
     s["lines"] = lines
-    s["caption"] = f"{item['title']} — संपूर्ण विस्तृत जानकारी और मुख्य बिंदु।"
+    s.setdefault("caption", f"{title} — सरल हिंदी में शास्त्रीय जानकारी।")
     return s
-
 
 def _ensure_telegram_size(video_path: Path, max_mb: float = 48.0) -> None:
     limit = int(max_mb * 1024 * 1024)
@@ -567,7 +572,12 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
     th = themes.THEMES[theme]
     print(f"theme={theme}")
 
-    cta = CTA_HIGHLIGHT if is_highlight else CTA_FULL
+    if script["kind"] in ("pharma", "yog"):
+        cta = CTA_BAMS
+    elif script["kind"] == "tips":
+        cta = CTA_PUBLIC
+    else:
+        cta = CTA_HIGHLIGHT if is_highlight else CTA_FULL
     lines = [{"who": w, "text": t, "card": c} for (w, t, c) in script["lines"]] + [{"who": "vaid", "text": cta, "card": "cta"}]
     lines, ai_bgm = ai_direct_lines(script, lines)
     for l in lines:
@@ -589,6 +599,13 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
     line_objs = [animator.LineT(who=l["who"], start=s, end=e, card=l.get("card", ""), phrases=plan_phrases(l["text"], s, e))
                  for (l, s, e) in timeline]
     card_imgs = {k: V.make_card(t, rows) for k, (t, rows) in script["cards"].items()}
+    if script.get("source_ref"):
+        for ck, base_card in list(card_imgs.items()):
+            stamp = V.make_citation_stamp(script["source_ref"], script.get("series_ep", ""), target_w=base_card.width)
+            merged = Image.new("RGBA", (base_card.width, base_card.height + stamp.height), (0, 0, 0, 0))
+            merged.paste(base_card, (0, 0), base_card)
+            merged.paste(stamp, (0, base_card.height), stamp)
+            card_imgs[ck] = merged
     card_imgs.setdefault("intro", V.make_card("आज का पाठ", [script["title"]]))
     pics = card_pictures(script)
     pics.setdefault("intro", board_image(script["board_art"]))
@@ -600,7 +617,11 @@ def _render_variant(kind: str, item: dict, history: dict, seed: int, variant_typ
     scene = animator.Scene(
         lines=line_objs, envelope=env, duration=duration, background=theme_background(theme), herb=pics["intro"],
         title_layer=V.make_title(script["title"], script.get("subtitle", ""), ""),
-        hook_layer=V.make_hook_banner(script["hook_text"], script.get("hook_tag") or "रुकिए! क्या आप जानते हैं?"),
+        hook_layer=(
+            V.make_editorial_hook_banner(script["hook_text"], script.get("hook_tag") or "शास्त्रीय सूत्र")
+            if (theme in ("manuscript", "clinical") or script.get("source_ref"))
+            else V.make_hook_banner(script["hook_text"], script.get("hook_tag") or "रुकिए! क्या आप जानते हैं?")
+        ),
         cards=card_imgs, cta_images=app_images() or [pics["intro"]], cta_card=cta_card, cta_start=timeline[-1][1],
         brand=BRAND.get(script["kind"], "YouTube & AyurVerse"), props=th.get("props"), card_pics=pics, fx=fx if fx and "dust" not in fx else None,
     )
@@ -638,7 +659,14 @@ def make_reel(kind: str, item: dict, history: dict, seed: int) -> list[Path]:
         for out, cap in produced:
             send_to_telegram(out, cap)
         sid = last_script["id"]
-        history["made"] = (history["made"] + [{"id": sid, "kind": last_script["kind"], "utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}])[-400:]
+        entry = {"id": sid, "kind": last_script["kind"], "utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}
+        if last_script.get("hook_type"):
+            entry["hook_type"] = last_script["hook_type"]
+        if last_script.get("series"):
+            entry["series"] = last_script["series"]
+        if last_script.get("series_ep"):
+            entry["series_ep"] = last_script["series_ep"]
+        history["made"] = (history["made"] + [entry])[-400:]
         history["recent_hooks"] = (history["recent_hooks"] + [last_script["hook_text"]])[-30:]
         if last_script["kind"] in history["next_index"]:
             history["next_index"][last_script["kind"]] += 1
@@ -651,7 +679,7 @@ def main() -> None:
     mode = (args[0] if args else os.getenv("MODE", "rotate")).strip().lower() or "rotate"
     query = (args[1] if len(args) > 1 else os.getenv("QUERY", "")).strip()
     count = max(1, min(int(os.getenv("COUNT", "1") or 1), 5))
-    if mode not in ("rotate", "random", "yog", "gyan", "tips", "pharma", "next"):
+    if mode not in ("rotate", "random", "yog", "gyan", "tips", "pharma", "ig_bams", "yt_public", "growth", "next"):
         query, mode = mode, "rotate"  # a bare name/number
     if not (ASSETS / "characters" / "vaid_head.png").exists():
         print("Character sprites missing, generating...")

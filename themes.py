@@ -29,6 +29,12 @@ THEMES = {
     "dawn": dict(bg="dawn.png", fx="golden_sparkle_dust.png", props=[
         ("sunrise_sun.png", (260, 580), 0.55), ("copper_tumbler.png", (40, 1120), 0.7), ("wall_clock.png", (20, 720), 0.6),
         ("sundial.png", (870, 1100), 0.7), ("floor_cushion.png", (860, 1330), 0.7), ("leaf_sprig_a.png", (30, 1290), 0.7)]),
+    "manuscript": dict(bg="gurukul_warm.png", fx=None, props=[
+        ("palm_leaf_manuscript.png", (30, 1280), 0.72),
+    ]),
+    "clinical": dict(bg="aushadhalaya.png", fx=None, props=[
+        ("pestle_kharal.png", (880, 1295), 0.65),
+    ]),
 }
 THEME_KEYS = list(THEMES)
 

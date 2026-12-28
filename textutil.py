@@ -215,3 +215,5 @@ def check_module(scripts: list[dict], kind: str) -> int:
             print("\n".join(errs))
     print(f"{len(scripts)} scripts, {bad} with problems")
     return bad
+
+OPTIONAL_SCRIPT_META = ("source_ref", "series", "series_ep", "hook_type", "theme")

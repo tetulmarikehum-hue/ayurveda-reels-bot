@@ -279,3 +279,51 @@ def procedural_background() -> Image.Image:
 
 def procedural_herb(name: str = "द्रव्य", idx: int = 0) -> Image.Image:
     return make_fallback_herb(name)
+
+
+def make_editorial_hook_banner(text: str, tag: str = "शास्त्रीय सूत्र") -> Image.Image:
+    """Clean manuscript/editorial hook banner — charcoal ink + terracotta accent + cream parchment."""
+    layer = Image.new("RGBA", (W, 540), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    tf = font(42)
+    tw = d.textlength(tag, font=tf)
+    pill_w = max(300, int(tw + 76))
+    px1 = (W - pill_w) // 2
+    d.rounded_rectangle([px1, 24, px1 + pill_w, 96], radius=16,
+                        fill=(139, 44, 44, 245), outline=(244, 232, 206, 220), width=3)
+    d.text(((W - tw) / 2, 34), tag, font=tf, fill=(252, 246, 232, 255))
+
+    f, lines, size = fit_text(d, text, 900, 3, (88, 80, 72, 64))
+    lh = int(size * 1.36)
+    box_h = lh * len(lines) + 64
+    top = 120
+    d.rounded_rectangle([54, top + 6, W - 54, top + box_h + 6], radius=24, fill=(32, 22, 14, 70))
+    d.rounded_rectangle([54, top, W - 54, top + box_h], radius=24,
+                        fill=(250, 242, 224, 248), outline=(139, 44, 44, 230), width=5)
+    y = top + 30
+    for line in lines:
+        lw = d.textlength(line, font=f)
+        d.text(((W - lw) / 2, y), line, font=f, fill=(38, 28, 20, 255))
+        y += lh
+    return layer.crop((0, 0, W, min(540, top + box_h + 24)))
+
+
+def make_citation_stamp(source_ref: str, series_label: str = "", target_w: int = CARD_W) -> Image.Image:
+    """Crisp manuscript citation badge rendered at native target_w so text stays legible on mobile."""
+    text = f"संदर्भ: {source_ref}"
+    if series_label:
+        text = f"{series_label}  |  {text}"
+    h = 64
+    layer = Image.new("RGBA", (target_w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    f, lines, size = fit_text(d, text, target_w - 36, 1, (26, 24, 22, 20, 18))
+    line = lines[0] if lines else text[:42]
+    tw = d.textlength(line, font=f)
+    pad_x = 18
+    bx1 = max(4, int((target_w - tw) / 2 - pad_x))
+    bx2 = min(target_w - 4, int((target_w + tw) / 2 + pad_x))
+    d.rounded_rectangle([bx1, 6, bx2, h - 6], radius=14,
+                        fill=(248, 239, 218, 245), outline=(139, 44, 44, 225), width=3)
+    ty = (h - int(size * 1.15)) // 2 - 2
+    d.text(((target_w - tw) / 2, ty), line, font=f, fill=(52, 30, 18, 255))
+    return layer
