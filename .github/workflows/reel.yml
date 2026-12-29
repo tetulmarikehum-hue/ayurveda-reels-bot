@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "rotate = ek yog, ek gyan, ek tip baari baari se"
-        default: "rotate"
+        description: "ig_bams = BAMS/Doctors | yt_public = General Public | growth = 70/30 tips/gyan"
+        default: "ig_bams"
         type: choice
-        options: [rotate, yog, gyan, tips, random, next]
+        options: [ig_bams, yt_public, growth, pharma, yog, gyan, tips, rotate, random, next]
       query:
         description: "Optional: naam ya id (jaise अभयारिष्ट, yog_1_1, gyan_005). Khali = auto pick"
         required: false
